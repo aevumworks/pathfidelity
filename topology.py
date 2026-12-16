@@ -61,7 +61,20 @@ def displacement_squared(source, target):
     return max(((qx-px)**2+(qy-py)**2
                 for s,t in zip(source,target) for (px,py),(qx,qy) in zip(s,t)),default=Fraction(0))
 
-def verify(source, target, budget):
+def _check_directions(source, target):
+    # Vertex counts have already been checked. Compare to the source, not
+    # the last accepted step: several small turns could add up to a reversal.
+    for original, candidate in zip(source, target):
+        for (a, b), (c, d) in zip(edges(original), edges(candidate)):
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            ex, ey = d[0] - c[0], d[1] - c[1]
+            if dx * ex + dy * ey <= 0:
+                raise ValueError("edge rotated by at least 90 degrees")
+            if (dx == 0 and ex != 0) or (dy == 0 and ey != 0):
+                raise ValueError("axis-aligned edge tilted")
+
+
+def verify(source, target, budget, *, keep_directions=False):
     """Compare corresponding vertices and preserve simple-ring fill structure."""
     if budget<0:
         raise ValueError("negative displacement budget")
@@ -71,4 +84,6 @@ def verify(source, target, budget):
     drift=displacement_squared(source,target)
     if drift>budget**2:
         raise ValueError("displacement budget exceeded")
+    if keep_directions:
+        _check_directions(source, target)
     return drift

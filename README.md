@@ -49,6 +49,27 @@ python3 -B calibrate.py --budget .0071 'M1 0L9.0049 .0049L9 9.1054L1 9.1054ZM1.0
   in screen space. Do not infer that topology and vertex error protect
   directions or pixel fidelity.
 
+## Optional edge-direction checks
+
+Run `python3 -B direction_witness.py` offline to reproduce both Bootstrap
+cases, or add `--keep-directions` to `calibrate.py`. The switch applies to
+all candidates in the report. It requires an exact horizontal or vertical
+edge to stay on the same axis and each output edge to have positive dot
+product with its original edge, including the closing one. The search moves
+equal source x coordinates together and equal source y coordinates together,
+even across contours. This can constrain unrelated vertices; it need not
+produce shorter paths. Without the switch the original search is unchanged.
+
+In the divided-by-16 stress case the short edge in the second ring becomes
+`(.79,.28) → (.79,.278)` by default but `(.788,.28) → (.79,.28)` with
+grouped moves, preserving its left-to-right direction. Both paths are 122
+bytes with maximum squared vertex displacement `29/640000`. This is one
+control, **not pixel fidelity**: diagonal edges may still rotate by less
+than 90 degrees, edge lengths can change, and rendering is not measured.
+Counts use expanded absolute-path serialization, not the original compact
+SVG syntax. The adapted fixture and upstream MIT notice are in
+[direction_witness.py](direction_witness.py).
+
 ## Boundaries
 
 Input is a `d` attribute, not a full SVG file: closed uppercase M/L/Z
