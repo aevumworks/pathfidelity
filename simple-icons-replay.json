@@ -1,0 +1,26 @@
+{
+  "contour_vertex_counts": [
+    8,
+    4,
+    4
+  ],
+  "normalized_source_path_bytes": 205,
+  "uniform_2": {
+    "path_bytes": 177,
+    "max_squared": "1/40000",
+    "mean_squared": "31/2000000",
+    "classification": "contact_only"
+  },
+  "changed_scalar_coordinates": 28,
+  "retained_pairs_examined": 378,
+  "matched_group": {
+    "path_bytes": 179,
+    "max_squared": "1/40000",
+    "mean_squared": "23/1600000",
+    "allocations": 91,
+    "valid": 4,
+    "contact_only": 64,
+    "proper_crossing": 23,
+    "other_rejection": 0
+  }
+}

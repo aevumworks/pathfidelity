@@ -49,6 +49,38 @@ python3 -B calibrate.py --budget .0071 'M1 0L9.0049 .0049L9 9.1054L1 9.1054ZM1.0
   in screen space. Do not infer that topology and vertex error protect
   directions or pixel fidelity.
 
+## Optional replay: a complete three-contour icon
+
+Download the [pinned Simple Icons source](https://github.com/simple-icons/simple-icons/blob/5a24a8d9a23d62363d58df84e54682efb53eaa7c/icons/paloaltonetworks.svg)
+as raw bytes, not the GitHub HTML page. The replay runs offline and verifies
+the file's SHA-256 before parsing it. No copy of the icon is in this repo.
+
+```sh
+curl -fLsS -o paloaltonetworks.svg https://raw.githubusercontent.com/simple-icons/simple-icons/5a24a8d9a23d62363d58df84e54682efb53eaa7c/icons/paloaltonetworks.svg
+python3 -B replay_simple_icons.py paloaltonetworks.svg
+```
+
+Expected result (see [the full JSON](simple-icons-replay.json)):
+
+| Encoding | Normalized path bytes | Topology |
+| --- | ---: | --- |
+| Source, all three contours | 205 | Valid |
+| Uniform rounding to two decimals | 177 | Contours touch |
+| Matched group (91 allocations) | 179 each | 4 valid, 64 contact only, 23 with a proper crossing |
+
+The script expands relative lines and removes the redundant closing points
+from each contour. It then starts with uniform two-decimal
+rounding and enumerates all 378 ways to keep exactly two of the 28 changed
+scalar coordinates at their source values. The reported group fixes both
+size and error: 179 path bytes, maximum displacement 0.005, and mean
+squared displacement `23/1600000` (RMS about 0.00379144). A proper crossing
+means the interiors of two edges intersect transversely; that candidate may
+also have contacts. It is the verifier's rejection, not a count of visually
+missing shapes. These are exact comparisons at native coordinates using
+one serializer. This is a selected case and a selected matched group, not
+a compression benchmark, an optimizer result, a corpus estimate, or a
+claim about rendering or perceived fidelity.
+
 ## Optional edge-direction checks
 
 Run `python3 -B direction_witness.py` offline to reproduce both Bootstrap
