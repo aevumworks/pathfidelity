@@ -1,0 +1,74 @@
+"""Exact topology checks for disjoint simple polygonal rings."""
+from fractions import Fraction
+
+def orient(a, b, c):
+    return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+
+def between(a, b, p):
+    return all(min(a[i],b[i]) <= p[i] <= max(a[i],b[i]) for i in range(2))
+
+def intersects(a,b,c,d):
+    u,v,w,x = orient(a,b,c),orient(a,b,d),orient(c,d,a),orient(c,d,b)
+    return ((u*v<0 and w*x<0) or (u==0 and between(a,b,c))
+            or (v==0 and between(a,b,d)) or (w==0 and between(c,d,a))
+            or (x==0 and between(c,d,b)))
+
+def edges(ring):
+    return list(zip(ring, ring[1:]+ring[:1]))
+
+def inside(p, edge_list):
+    x,y=p
+    n=0
+    for a,b in edge_list:
+        if (a[1]>y)!=(b[1]>y):
+            o=orient(a,b,p)
+            if (b[1]>a[1] and o>0) or (b[1]<a[1] and o<0):
+                n+=1
+    return bool(n%2)
+
+def signature(rings):
+    """Return per-ring winding and containment, or reject unsupported topology."""
+    if not rings:
+        raise ValueError("empty path")
+    all_edges=[]
+    winding=[]
+    for ring in rings:
+        if len(ring)<3 or len(set(ring))!=len(ring):
+            raise ValueError("short ring or duplicate vertex")
+        ring_edges=edges(ring)
+        area=sum(a[0]*b[1]-b[0]*a[1] for a,b in ring_edges)
+        if not area:
+            raise ValueError("zero signed area")
+        for i,(a,b) in enumerate(ring_edges):
+            prev=ring[i-1]
+            if not orient(prev,a,b) and (between(prev,a,b) or between(a,b,prev)):
+                raise ValueError("adjacent edges backtrack")
+            for j,(c,d) in enumerate(ring_edges[i+1:],i+1):
+                if j!=i+1 and not (i==0 and j==len(ring)-1) and intersects(a,b,c,d):
+                    raise ValueError("self-intersecting ring")
+            for other in all_edges:
+                if any(intersects(a,b,c,d) for c,d in other):
+                    raise ValueError("rings touch or cross")
+        all_edges.append(ring_edges)
+        winding.append(1 if area>0 else -1)
+    nesting=tuple(tuple(j!=i and inside(ring[0], other)
+                        for j,other in enumerate(all_edges)) for i,ring in enumerate(rings))
+    return tuple(winding),nesting
+
+def displacement_squared(source, target):
+    if tuple(map(len,source))!=tuple(map(len,target)):
+        raise ValueError("unequal vertex counts")
+    return max(((qx-px)**2+(qy-py)**2
+                for s,t in zip(source,target) for (px,py),(qx,qy) in zip(s,t)),default=Fraction(0))
+
+def verify(source, target, budget):
+    """Compare corresponding vertices and preserve simple-ring fill structure."""
+    if budget<0:
+        raise ValueError("negative displacement budget")
+    before,after=signature(source),signature(target)
+    if before!=after:
+        raise ValueError("winding or nesting changed")
+    drift=displacement_squared(source,target)
+    if drift>budget**2:
+        raise ValueError("displacement budget exceeded")
+    return drift

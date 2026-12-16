@@ -1,2 +1,71 @@
-# pathfidelity
-Measure when SVG path rounding breaks holes, even at the same size and displacement.
+# PathFidelity
+
+**An SVG path can stay the same size and move by the same amount, yet lose a hole.**
+
+PathFidelity is a zero-dependency research prototype for precision reduction of
+simple, closed, straight-line SVG paths. It compares fixed decimal rounding
+with a local search that checks every candidate for contour contact, nesting,
+winding, and a hard Euclidean vertex-displacement limit.
+
+```sh
+python3 -B -m unittest -q
+python3 -B witness.py
+python3 -B sweep.py | diff -u development-results.json -
+python3 -B calibrate.py --budget .0071 'M1 0L9.0049 .0049L9 9.1054L1 9.1054ZM1.004 2L1.004 8L7.0054 8L7.0054 2Z'
+```
+
+## Evidence and counterexamples
+
+* **Exact matched control.** At 46 ASCII path bytes, both encodings have squared
+  maximum displacement `2401/50000000` and mean squared displacement
+  `8233/400000000`. Yet two-decimal rounding joins the inner ring to the
+  outside boundary. The manually matched local allocation retains the
+  0.004-unit gap. It is a controlled witness, not the output of the greedy
+  optimizer or a claim about compression of complete artwork.
+* **Seeded development sweep.** At a common 0.0071-unit displacement limit,
+  21 of 40 cases pass uniform two-decimal rounding; all 40 pass uniform three
+  decimals and local search. Against the shortest passing uniform result per
+  path (2, 3, or 4 decimals, or unchanged), local search wins on 35/40:
+  1,859 versus 2,275 bytes. These are synthetic near-contact paths tuned for
+  development. No claim of the same savings on arbitrary icons, gzip, or
+  installed site bundles. Raw two-decimal totals include invalid paths and
+  are not a quality-matched comparison.
+* **Real asset, negative result for the proposed optimizer.** The first ring
+  of [OSMIC's CC0 shelter icon](https://github.com/gmgeo/osmic/blob/94b418619c72fd2caa0edfa08c7a959ac3f48b2a/outdoor/shelter-14.svg)
+  collapses when rounded to integers. At 0.49 units of permitted movement,
+  one-decimal rounding and local search both return the same 21-byte valid
+  path. The fixture normalizes the close command and omits its redundant
+  final copy of the start vertex. This is one extracted ring, not the entire
+  icon, and zero decimal places is deliberate stress, not a typical default.
+
+* **Not visual equivalence.** On the [Bootstrap Icons v1.13.1 type-h1
+  asset](https://github.com/twbs/icons/blob/ce0e49dd063243118a115f17ad1fe1fe7576d552/icons/type-h1.svg),
+  we expanded the input to absolute linear commands and applied the same
+  serializer to all outputs. In native coordinates, two decimals and
+  local search tie at 163 bytes. In a separate stress case obtained by
+  dividing coordinates by 16 before applying the same numeric limit,
+  two decimals fail; local search passes at 122 bytes but turns a short
+  horizontal segment into a vertical one. These are distinct error budgets
+  in screen space. Do not infer that topology and vertex error protect
+  directions or pixel fidelity.
+
+## Boundaries
+
+Input is a `d` attribute, not a full SVG file: closed uppercase M/L/Z
+(including implicit lineto pairs), decimal coordinates, distinct vertices,
+and non-touching simple rings only. Numbers are rational, not floating point.
+The verifier compares the complete nesting matrix and signed winding, which
+preserves the fill structure for both SVG evenodd and nonzero on this subset.
+Same-winding nested contours do not necessarily form holes under nonzero.
+Displacement is measured in input coordinate units, not screen pixels.
+Curves, arcs, transforms, stroke joins, antialiasing, viewport clipping,
+compression of full SVG documents, and joint global byte optimality are out
+of scope. The local search can be slow on large rings and has no performance
+guarantee; it can always keep the original when nothing shorter passes.
+
+Relevant prior work: [SVG 2 fill rules](https://www.w3.org/TR/SVG2/painting.html#FillRuleProperty),
+[SVGO convertPathData](https://svgo.dev/docs/plugins/convertPathData/),
+and [JTS GeometryPrecisionReducer](https://locationtech.github.io/jts/javadoc/org/locationtech/jts/precision/GeometryPrecisionReducer.html).
+The measured baseline is our same-serializer uniform rounding, not an
+SVGO/JTS run. The narrow claim is the matched byte/error counterexample
+and this reproducible calibration, not a new general topology algorithm.

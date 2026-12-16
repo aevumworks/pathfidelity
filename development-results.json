@@ -1,0 +1,31 @@
+{
+  "adaptive_wins_against_best_passing_uniform": 35,
+  "best_passing_uniform_2_to_4_or_original_bytes": 2275,
+  "budget": "71/10000",
+  "cases": 40,
+  "comparison_pairs_3dp": 40,
+  "results": {
+    "adaptive": {
+      "bytes_all": 1859,
+      "bytes_in_valid_pairs": 1859,
+      "passes": 40
+    },
+    "uniform-2": {
+      "bytes_all": 1837,
+      "bytes_in_valid_pairs": 0,
+      "passes": 21
+    },
+    "uniform-3": {
+      "bytes_all": 2635,
+      "bytes_in_valid_pairs": 2635,
+      "passes": 40
+    },
+    "uniform-4": {
+      "bytes_all": 3023,
+      "bytes_in_valid_pairs": 0,
+      "passes": 40
+    }
+  },
+  "same_size_or_smaller_rescues_relative_to_2dp": 0,
+  "seed": 616
+}
