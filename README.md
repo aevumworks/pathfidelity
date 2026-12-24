@@ -276,3 +276,9 @@ and no other changed presentation properties. It does not certify stroke,
 markers, paths with arcs or curves, transforms, CSS, or general SVG
 visual equivalence. The original precision-reduction verifier and its
 vertex displacement contract remain unchanged.
+
+The [exact bounding-box pruning replay](BOUNDING-BOX-PRUNE.md) measures
+the topology-checking stage on separated rational-coordinate rings and checks
+8,561 configurations against the original orientation-only predicate.
+The strict rejection preserves endpoint contacts; it does not change
+the compression objective or introduce a raster-quality guarantee.

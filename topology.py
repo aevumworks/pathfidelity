@@ -8,6 +8,12 @@ def between(a, b, p):
     return all(min(a[i],b[i]) <= p[i] <= max(a[i],b[i]) for i in range(2))
 
 def intersects(a,b,c,d):
+    # Disjoint closed coordinate intervals cannot intersect. Strict separation
+    # is essential: a shared endpoint or touching boundary still needs the
+    # exact orientation predicate.
+    if any(max(a[i], b[i]) < min(c[i], d[i]) or
+           max(c[i], d[i]) < min(a[i], b[i]) for i in range(2)):
+        return False
     u,v,w,x = orient(a,b,c),orient(a,b,d),orient(c,d,a),orient(c,d,b)
     return ((u*v<0 and w*x<0) or (u==0 and between(a,b,c))
             or (v==0 and between(a,b,d)) or (w==0 and between(c,d,a))
