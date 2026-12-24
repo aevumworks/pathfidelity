@@ -282,3 +282,8 @@ the topology-checking stage on separated rational-coordinate rings and checks
 8,561 configurations against the original orientation-only predicate.
 The strict rejection preserves endpoint contacts; it does not change
 the compression objective or introduce a raster-quality guarantee.
+
+The [explicit affine path flattener](AFFINE-PATH.md) composes selected
+rational SVG transforms before linear path analysis, preserving the
+exact directed vertices. The native raster control covers a nested
+translation/scale/quarter-turn case, not arbitrary SVG documents.
