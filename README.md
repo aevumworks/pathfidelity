@@ -117,6 +117,43 @@ specific stress comparison with explicit lower precision. The existing
 exact topology check independently decodes the actual emitted line
 commands; unsupported shapes or unequal vertex counts are refused.
 
+## Optional raster observation: pixel checks answer a different question
+
+The exact topology witness above does not establish the visual magnitude
+of the change. On the same pinned icon and the ordinary plugin settings,
+we separately rendered the original, precision-two and precision-three
+outputs in Inkscape 1.4 (e7c3feb100). This optional experiment requires
+Inkscape on PATH, the pinned SVGO package, and Python image dependencies:
+
+```sh
+python3 -m pip install Pillow==13.0.0 numpy==2.3.5 scipy==1.17.0
+python3 -B replay_raster.py paloaltonetworks.svg
+```
+
+The script renders transparent-background PNGs in a temporary directory
+with an isolated Inkscape profile. It prints aggregate alpha-mask
+measurements only; no raster or icon is distributed. For the precision-two
+path, compared to the original:
+
+| Square raster size | Pixels with changed alpha | Pixels changed at alpha ≥128 | Largest alpha difference (0–255) |
+| --- | ---: | ---: | ---: |
+| 24 px | 54 | 0 | 8 |
+| 96 px | 270 | 0 | 12 |
+| 384 px | 2,152 | 29 | 50 |
+| 1,536 px | 10,687 | 689 | 183 |
+
+The precision-three control has identical alpha values at all four sizes.
+Although precision two violates exact contour separation, the binary masks
+at 24 and 96 px are identical. At 384 and 1,536 px the thresholded original
+has one connected foreground component while precision two has two, using
+either four- or eight-neighbor adjacency. The continuous source has three
+separate simple rings; digital connectivity is a property of rendering,
+resolution, threshold and adjacency, not the analytic fill topology.
+Even equal binary masks do not imply equal antialiasing. This is one
+renderer and one selected asset, not a perceptual metric, visual judgement,
+or browser compatibility claim. The core exact verifier remains independent
+of these optional packages and never asserts pixel equivalence.
+
 ## Optional edge-direction checks
 
 Run `python3 -B direction_witness.py` offline to reproduce both Bootstrap
