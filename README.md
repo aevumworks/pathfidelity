@@ -81,6 +81,42 @@ one serializer. This is a selected case and a selected matched group, not
 a compression benchmark, an optimizer result, a corpus estimate, or a
 claim about rendering or perceived fidelity.
 
+## Actual SVGO plugin comparison on the pinned icon
+
+The earlier matched groups use our uniform serializer, not an SVGO run.
+To test a real optimizer instead, use a disposable checkout with Node and
+[SVGO 4.0.0](https://svgo.dev/docs/plugins/convertPathData/). The script
+requires the exact same pinned asset SHA-256 as the earlier replay. It
+runs only `convertPathData`, not the entire default preset, and does not
+bundle or redistribute the icon:
+
+```sh
+npm install --no-save --ignore-scripts svgo@4.0.0
+python3 -B replay_svgo.py paloaltonetworks.svg
+```
+
+Actual Node 24.24.0 / SVGO 4.0.0 results, with a separately stated vertex
+movement limit of 0.02 input units:
+
+| Plugin precision | Command options | Actual `d` bytes | Normalized bytes | Max squared movement | Topology |
+| --- | --- | ---: | ---: | --- | --- |
+| 2 | Ordinary plugin settings | 159 | 177 | `113/1000000` | Rings touch or cross |
+| 2 | Forced absolute, no shorthand/collapse/useless removal | 177 | 177 | `113/1000000` | Rings touch or cross |
+| 3 | Ordinary plugin settings | 192 | 205 | `0` | Valid |
+| 3 | Forced absolute, no shorthand/collapse/useless removal | 205 | 205 | `0` | Valid |
+
+All four outputs preserve the ring vertex counts (8, 4, 4), and their
+maximum vertex movement stays within 0.02. The precision-two ordinary
+and absolute cases have the same normalized length but different
+coordinate allocations and mean squared movements. Neither preserves the
+required ring separation; the precision-three outputs preserve the exact
+source vertices. This does not establish that SVGO's ordinary default
+precision fails, that the full optimizer has this behavior on arbitrary
+SVGs, or that our optimizer is superior at equal budgets. It is a
+specific stress comparison with explicit lower precision. The existing
+exact topology check independently decodes the actual emitted line
+commands; unsupported shapes or unequal vertex counts are refused.
+
 ## Optional edge-direction checks
 
 Run `python3 -B direction_witness.py` offline to reproduce both Bootstrap
@@ -119,8 +155,9 @@ guarantee; it can always keep the original when nothing shorter passes.
 Relevant prior work: [SVG 2 fill rules](https://www.w3.org/TR/SVG2/painting.html#FillRuleProperty),
 [SVGO convertPathData](https://svgo.dev/docs/plugins/convertPathData/),
 and [JTS GeometryPrecisionReducer](https://locationtech.github.io/jts/javadoc/org/locationtech/jts/precision/GeometryPrecisionReducer.html).
-The measured baseline is our same-serializer uniform rounding, not an
-SVGO/JTS run. The narrow claim is the matched byte/error counterexample
+The main matched-byte baseline is our same-serializer uniform rounding;
+the optional SVGO replay above is a separate optimizer experiment. No JTS
+run is claimed. The narrow claim is the matched byte/error counterexample
 and this reproducible calibration, not a new general topology algorithm.
 
 ## Topology and displacement do not preserve filled area
