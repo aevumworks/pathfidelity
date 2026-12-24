@@ -239,3 +239,40 @@ Source area for both rules: 2280951/12500. These are four selected
 allocations in one existing matched group, not estimates of image
 quality or typical compression. The audit is a separate read-only
 report; it does not select area tolerances or modify the optimizer.
+
+## Exact boundary equality after removing redundant vertices
+
+The displacement verifier intentionally needs corresponding vertex counts
+and order. An optimizer may instead remove intermediate collinear vertices
+without moving the filled boundary at all. For the same validated simple,
+disjoint polygonal rings, this separate zero-dependency check removes
+only points exactly on the segment between their adjacent vertices,
+chooses a canonical cyclic starting vertex and sorts rings. It validates
+the original rings first, so it cannot silently simplify away a crossing,
+touch or backtracking edge.
+
+```sh
+python boundary_equivalence.py \
+  'M0 0L2 0L4 0L4 2L4 4L0 4L0 2ZM1 1L1 2L1 3L3 3L3 1Z' \
+  'M0 0L4 0L4 4L0 4L0 2ZM1 1L1 3L3 3L3 1Z'
+```
+
+Actual SVGO 4.0.0 `convertPathData` on this original synthetic two-ring
+SVG (viewBox 0 0 4 4, precision 3, ordinary plugin settings) emitted
+`M0 0h4v4H0V2Zm1 1v2h2V1Z`. The second argument above is its exact
+absolute M/L/Z expansion, not a new approximation. The ordinary
+correspondence-based verifier refuses 12 versus 9 vertices; this check
+finds eight identical directed corners in both. Inkscape 1.4 also
+rendered the initial SVG, actual plugin output and manually expanded
+absolute output into identical RGBA pixels at 24, 96 and 384 px in
+this fixture. That raster comparison is additional evidence, not the
+basis of the analytic test.
+
+Exit 0 means exact directed boundary equality within the declared grammar,
+1 means different canonical boundaries, and 2 means invalid input. Directed
+winding is preserved; a reversal fails conservatively, even if an unchanged
+even-odd fill would look identical. The check assumes the same fill rule
+and no other changed presentation properties. It does not certify stroke,
+markers, paths with arcs or curves, transforms, CSS, or general SVG
+visual equivalence. The original precision-reduction verifier and its
+vertex displacement contract remain unchanged.
