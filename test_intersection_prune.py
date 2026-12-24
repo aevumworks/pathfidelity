@@ -2,6 +2,7 @@ from fractions import Fraction
 from itertools import product
 import random
 import unittest
+from unittest.mock import patch
 
 from topology import between, intersects, orient
 
@@ -25,3 +26,19 @@ class IntersectionPruneTests(unittest.TestCase):
             points = [tuple(Fraction(rng.randint(-10,10), rng.randint(1,7))
                             for _ in range(2)) for _ in range(4)]
             self.assertEqual(intersects(*points), reference(*points), points)
+
+
+    def test_complete_compressor_reports_on_near_contact_fixtures(self):
+        from calibrate import compress, report, uniform
+        from sweep import cases
+        budget = Fraction(71, 10000)
+
+        def reports(source):
+            return [report(source, source, budget),
+                    *[report(source, uniform(source, p), budget) for p in (2, 3, 4)],
+                    report(source, compress(source, budget, 4), budget)]
+
+        for source in cases(count=4):
+            with patch("topology.intersects", reference):
+                expected = reports(source)
+            self.assertEqual(reports(source), expected)

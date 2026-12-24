@@ -43,3 +43,36 @@ python benchmark_prune.py
 python -m unittest test_intersection_prune -v
 python -m unittest discover -v
 ```
+
+## Full compressor regression in separate checkouts
+
+The pre-pruning source `9f12c69b0b357b0237e83a5b14a6e7f0483c152a`
+and the pruned source `fd26a5770bdc02952c3a113b37bc89a964570342`
+were run in separate local Python processes using the same 40 existing
+seeded near-contact development fixtures. We compared every complete
+report (original, three uniform precisions and adaptive), including
+emitted path strings, byte counts, squared displacement and rejection
+reasons, not just aggregate scores.
+
+| Run order | Prior wall time | Pruned wall time |
+| --- | ---: | ---: |
+| Baseline first | 1.514 s | 0.772 s |
+| Current first | 1.589 s | 0.763 s |
+
+All 200 report objects serialize to identical bytes in each run;
+the SHA-256 of the returned report array is
+`f8d5c414f955e873f8adeb0d6fef07ff3ce588f8a28c8123810b58869f207e45`.
+All 40 adaptive cases still pass. The two orders suggest about a
+twofold end-to-end speedup on these small, development-tuned paths,
+not on arbitrary artwork or real-world SVG workloads.
+
+Run from the current checkout, supplying an already available, trusted
+local pre-pruning source checkout:
+
+```sh
+python replay_prune_compressor.py /path/to/baseline
+python replay_prune_compressor.py /path/to/baseline --current-first
+```
+
+The comparison executes local source only, generates the existing
+synthetic fixtures, and does not alter either checkout.
