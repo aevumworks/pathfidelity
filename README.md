@@ -122,3 +122,46 @@ and [JTS GeometryPrecisionReducer](https://locationtech.github.io/jts/javadoc/or
 The measured baseline is our same-serializer uniform rounding, not an
 SVGO/JTS run. The narrow claim is the matched byte/error counterexample
 and this reproducible calibration, not a new general topology algorithm.
+
+## Topology and displacement do not preserve filled area
+
+The optional area audit measures exact **continuous** filled area in
+path coordinate units squared, using the existing simple, non-touching
+ring contract. It reports both SVG fill rules and per-ring area.
+An exact rational signed shoelace area is weighted by the change in
+inside/outside fill state at each ring; the nonzero rule uses ancestor
+windings, while evenodd uses ancestor parity. No rasterizer or area
+measurement from a drawing's stated engineering scale is involved.
+
+```sh
+python area_witness.py 'M0 0L.0149 0L.0149 1L0 1Z' 'M0 0L.01 0L.01 1L0 1Z' --budget .005 --keep-directions
+```
+
+This synthetic narrow rectangle passes topology, vertex movement,
+and direction checks. The filled area nevertheless drops from
+0.0149 to 0.0100 (exactly 49/149, about 32.9% loss). A separate
+two-rectangle regression preserves total fill area while individual
+ring areas change in opposite directions. Neither quantity alone
+is a substitute for pixel fidelity or an engineering measurement.
+
+The previously pinned Simple Icons experiment gives a real-asset
+control. Reuse the downloaded raw icon from the matched-group study:
+
+```sh
+python replay_area.py paloaltonetworks.svg
+```
+
+All four valid candidates have the same 179 bytes, same maximum and
+mean squared vertex displacement, and original topology. Their
+filled area changes are not equal:
+
+| Candidate multiplicity | Both fill rules' exact area change | Relative change (approx.) |
+| --- | ---: | ---: |
+| 1 | -13901/100000 | -0.0762% |
+| 2 | -22651/200000 | -0.0621% |
+| 1 | -7/80 | -0.0480% |
+
+Source area for both rules: 2280951/12500. These are four selected
+allocations in one existing matched group, not estimates of image
+quality or typical compression. The audit is a separate read-only
+report; it does not select area tolerances or modify the optimizer.
