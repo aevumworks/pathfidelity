@@ -333,3 +333,42 @@ python -m unittest test_dash_phase -v
 
 The optional raster test needs Inkscape and Pillow; the exact
 phase calculation uses only Python's standard library.
+
+## Vertex-marker positions: a geometry-preserving edit can remove a symbol
+
+[SVG 2 vertex markers](https://www.w3.org/TR/SVG2/painting.html#MarkerProperties)
+depend on the supplied vertices, not just the boundary of the shape.
+For a single valid closed M/L/Z polygon, compare exact positions by
+marker role (start, mid, end) before removing redundant points:
+
+```sh
+python marker_sites.py 'M0 0L10 0L20 0L20 10L0 10Z' 'M0 0L20 0L20 10L0 10Z'
+```
+
+This reports a missing mid marker at (10, 0). The actual paint may
+have no marker there; this tool assumes the caller has established
+which paint properties are relevant. It does not parse SVG/XML,
+resolve CSS, orient markers, or certify visual equivalence.
+
+Actual Inkscape 1.4, synthetic rectangle at 240×140 px, unchanged
+black stroke, fixed-angle colored circle markers (start/mid/end):
+
+| Geometry-preserving edit | Changed RGBA pixels without markers | With markers |
+| --- | ---: | ---: |
+| Equivalent command serialization | 0 | 0 |
+| Remove intermediate collinear vertex | 0 | 344 |
+| Move intermediate vertex along same edge | 0 | 688 |
+| Rotate start to another corner | 0 | 1,512 |
+
+The moved case preserves both marker count and directed boundary,
+but not the marker locations. The rotated case changes role
+assignments even when the set of vertices stays identical. These
+are deliberately constructed cases; they are not evidence that a
+particular SVG optimizer removes active markers.
+
+Exit 0 means the role-labelled site sets agree, 1 means they differ,
+and 2 means the input is outside this narrow contract. Multiple rings,
+explicit duplicate closing points, zero-length segments, and
+nonidentical directed boundaries are not accepted. Tests are
+`python -m unittest test_marker_sites -v`; the renderer observation
+requires Inkscape and Pillow.
