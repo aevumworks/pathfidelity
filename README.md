@@ -402,3 +402,50 @@ python -m unittest test_gradient_transform_replay -v
 The optional renderer test requires Inkscape and Pillow. This is a
 specific counterexample to visual equivalence inferred only from geometry
 or masks, not a claim that a particular optimizer performs this rewrite.
+
+### Compute an exact object-bounding-box gradient mapping after flattening
+
+The source-only `gradient_map.py` companion handles explicitly supplied
+closed straight-line path geometry and affine transforms in the existing
+`affine_path` subset. For a gradient already independently established as
+`gradientUnits="objectBoundingBox"`, retain its coordinate mapping:
+
+```sh
+python gradient_map.py 'M20 20L80 20L80 60L20 60Z' --transform 'matrix(1 0 1 1 0 0)' --gradient-transform 'translate(.25 0)'
+```
+
+If `B` and `B'` map normalized bounding-box coordinates to the original
+and flattened path bounds, `T` is the explicit path transform and `G`
+the existing gradient transform, the new gradient transform is exactly
+`B'⁻¹ T B G`. The example reports `matrix(.6 0 .4 1 .15 0)` and the
+flattened path. Missing `--gradient-transform` means identity. Returned
+rational coefficients are exact. If any coefficient cannot be represented
+by a finite decimal, or the literal exceeds 2,048 characters,
+`svg_gradient_transform` is null (exit 1); no
+approximate SVG is silently emitted. Invalid or singular inputs exit 2.
+This computes coordinates, not an XML rewrite, and does not resolve CSS,
+paint servers, inheritance, viewport transforms, strokes, filters,
+patterns, curve bounds or general visual equivalence. Keep all other
+relevant presentation properties unchanged.
+
+Native Inkscape 1.4 measured four authored linear-gradient controls at
+180 × 180 pixels. Dropping the transform alone changed RGBA pixels;
+the exact computed mapping restored byte-identical decoded RGBA in
+these specific fixtures:
+
+| Transform | Naive changed pixels | Corrected changed pixels |
+| --- | ---: | ---: |
+| Square quarter-turn | 3,540 | 0 |
+| Nonsquare quarter-turn | 2,400 | 0 |
+| Shear plus existing gradient translation | 2,140 | 0 |
+| Reflection | 2,400 | 0 |
+
+The independent rational point oracle verifies the nonsquare shear
+mapping. A different rectangular shear requires coefficients 1/3 and 2/3;
+that example reports the exact fractions but refuses finite decimal SVG
+output. These are bounded linear-gradient render controls, not universal
+renderer-conformance or radial-gradient rendering evidence.
+
+```sh
+python -m unittest test_gradient_map -v
+```
