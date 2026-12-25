@@ -449,3 +449,12 @@ renderer-conformance or radial-gradient rendering evidence.
 ```sh
 python -m unittest test_gradient_map -v
 ```
+
+### Opacity and subpixel support
+
+[Group-opacity replay](OPACITY-GROUP-REPLAY.md) shows actual RGBA
+differences after distributing group opacity onto unchanged rectangle
+fills. Even a positive 0.1 px geometric gap can share 40 raster cells
+and change 40 pixels in Inkscape. The exact shared-cell witness flags
+this limited case without treating path geometry or a binary alpha mask
+as proof of visual equivalence.
