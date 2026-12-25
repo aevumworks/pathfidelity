@@ -95,3 +95,30 @@ removal. Nonempty rendering and the seven-shape coverage are
 required; the changed-pixel counts are observations, not hardcoded
 expected visual results. Browser output is pending until the real
 job has been inspected.
+
+### Real Chrome results
+
+The exact captured fixture at commit `e1814b542799269589958afeb23cde1a9d4fbb46`
+ran in [hosted Chrome 159.0.8154.58](https://github.com/aevumworks/pathfidelity/actions/runs/51756500463/job/160001393996)
+and the job succeeded. Counts below are the number of differing alpha
+pixels out of 4,800 in the original 120×40 image for each shape.
+
+| Shape | Default vs original | Only attribute-removal plugin vs original | Keep override vs original | Default vs isolated plugin |
+|---|---:|---:|---:|---:|
+| path | 0 | 0 | 0 | 0 |
+| line | 200 | 200 | 0 | 0 |
+| rect | 480 | 480 | 0 | 0 |
+| circle | 320 | 320 | 0 | 0 |
+| ellipse | 575 | 575 | 0 | 0 |
+| polyline | 275 | 275 | 0 | 0 |
+| polygon | 625 | 625 | 0 | 0 |
+
+For this exact fixture and version, default optimization changes visible
+alpha on six of seven shapes. Moreover the **entire alpha masks** of the
+default and isolated attribute-removal outputs agree for every shape:
+the isolated plugin reproduces the observed default difference. The
+attribute-preserving override matches the approved original alpha mask
+for all seven shapes. These actual browser results are narrower than
+semantic or cross-renderer equivalence; RGB colors, animated states,
+filters and other SVG content are not measured. Do not generalize the
+workaround to other optimization contracts without testing them.
