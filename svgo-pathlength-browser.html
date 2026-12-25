@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Captured SVGO calibration replay</title>
+<pre id="result">pending</pre>
+<script>
+const fixtures=__CAPTURED_FIXTURES__;
+async function alpha(svg) {
+  const img=new Image();
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  await img.decode();
+  const canvas=document.createElement("canvas");
+  canvas.width=120; canvas.height=40;
+  const ctx=canvas.getContext("2d");
+  ctx.drawImage(img,0,0);
+  const data=ctx.getImageData(0,0,120,40).data;
+  return Array.from(data.filter((_,i)=>i%4===3));
+}
+const different=(a,b)=>a.reduce((n,x,i)=>n+(x!==b[i]),0);
+(async()=>{
+  try {
+    const result=[];
+    for(const row of fixtures) {
+      const [original,standard,attributeOnly,kept]=await Promise.all(
+        [row.source,row.default,row.attributeOnly,row.keep].map(alpha));
+      if(![original,standard,attributeOnly,kept].every(a=>a.some(x=>x>0)))
+        throw Error("empty rendered control");
+      result.push({shape:row.shape,default_changed:different(original,standard),
+        attribute_only_changed:different(original,attributeOnly),
+        keep_changed:different(original,kept),
+        default_vs_attribute_only:different(standard,attributeOnly)});
+    }
+    document.getElementById("result").textContent=JSON.stringify(result);
+  } catch(e) { document.getElementById("result").textContent=JSON.stringify({error:String(e)}); }
+})();
+</script>
+</html>

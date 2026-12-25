@@ -76,3 +76,22 @@ for (const [name,shape] of Object.entries(shapes)) {
 }
 
 ```
+
+## Actual browser comparison of captured optimizer outputs
+
+The [capture script](capture_svgo_pathlength.mjs) generates the
+[28 synthetic SVG inputs and outputs](svgo-pathlength-captured.json)
+with SVGO 4.1.0. All 21 optimized alternatives were verified
+byte-identical to the previous actual optimizer outputs, not
+hand-written approximations.
+
+    python replay_svgo_pathlength_browser.py --browser google-chrome
+
+The dedicated Chrome CI job compares alpha pixels of the original,
+default result, isolated attribute-removal result, and the
+attribute-preserving default override, for each of the seven shapes.
+It also compares the default output to the isolated attribute
+removal. Nonempty rendering and the seven-shape coverage are
+required; the changed-pixel counts are observations, not hardcoded
+expected visual results. Browser output is pending until the real
+job has been inspected.
