@@ -1,0 +1,78 @@
+# SVG length calibration can disappear in a default optimizer pipeline
+
+The [previous three-renderer experiment](PATHLENGTH-RENDER-REPLAY.md)
+showed a real Chrome raster difference from removing `pathLength`
+while Inkscape and resvg did not exhibit that difference for the
+original calibrated path. We next investigated the actual optimizer
+output on seven original primitive shapes. This complements the
+already open [SVGO circle issue #2310](https://github.com/svg/svgo/issues/2310);
+it is not a claim of newly discovering that upstream issue.
+
+## Actual published package comparison
+
+Node 24.24.0, published SVGO versions 4.0.0 and 4.1.0 were installed
+separately with package scripts disabled. Each test used identical
+original stroke styling, `pathLength="50"` and dash array 10/10.
+Five policies were evaluated for each of path, line, rect, circle,
+ellipse, polyline, polygon. Two separate executions of each version
+returned byte-identical reports, 35 cases per version.
+
+| Policy | 4.0.0 retained value 50 | 4.1.0 retained value 50 |
+| --- | ---: | ---: |
+| Default | 1/7 (path only) | 1/7 (path only) |
+| Default multipass | 1/7 (path only) | 1/7 (path only) |
+| removeUnknownsAndDefaults only | 1/7 (path only) | 1/7 (path only) |
+| Default preset disabling removeUnknownsAndDefaults | 7/7 | 7/7 |
+| Deliberate removeAttrs control | 0/7 | 0/7 |
+
+For both default packages, the original line is converted to a path
+with the same straight centerline and dashed stroke but without
+`pathLength`. The isolated plugin also drops it without converting
+the line, identifying the attribute-removal boundary in these examples.
+
+These are attribute-preservation checks on synthetic inputs, not a
+full raster comparison of all seven optimized shapes. Disabling an
+optimizer plugin is a useful control, **not proof that every other
+property or image remains equivalent**. The earlier actual Chrome
+path experiment explains why a renderer-aware follow-up is needed.
+Do not file a duplicate issue based on the known attribute removal.
+
+## Reproduce
+
+Install each specified SVGO version in its own empty directory,
+with scripts disabled. Run this source as an ES module. It prints
+only the invented SVG outputs and retained calibration values.
+
+```js
+import {optimize} from 'svgo';
+import assert from 'node:assert/strict';
+
+const shapes = {
+  path: '<path d="M 10 20 H 110"/>',
+  line: '<line x1="10" y1="20" x2="110" y2="20"/>',
+  rect: '<rect x="10" y="10" width="100" height="20"/>',
+  circle: '<circle cx="60" cy="20" r="15"/>',
+  ellipse: '<ellipse cx="60" cy="20" rx="40" ry="12"/>',
+  polyline: '<polyline points="10,20 60,20 110,30"/>',
+  polygon: '<polygon points="10,20 60,10 110,30"/>'
+};
+const policies = [
+  ['default', {}],
+  ['multipass', {multipass:true}],
+  ['unknown-default-only', {plugins:['removeUnknownsAndDefaults']}],
+  ['keep-unknown-defaults', {plugins:[{name:'preset-default',params:{overrides:{removeUnknownsAndDefaults:false}}}]}],
+  ['deliberate-removal', {plugins:[{name:'removeAttrs',params:{attrs:'pathLength'}}]}],
+];
+for (const [name,shape] of Object.entries(shapes)) {
+  const before = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="40">' +
+    shape.replace('/>',' pathLength="50" fill="none" stroke="black" stroke-width="4" stroke-dasharray="10 10"/>') +
+    '</svg>';
+  for (const [label,config] of policies) {
+    const after = optimize(before,config).data;
+    const values = [...after.matchAll(/\bpathLength="([^"]+)"/g)].map(m=>m[1]);
+    if(label==='deliberate-removal') assert.equal(values.length,0);
+    console.log(JSON.stringify({shape:name,policy:label,values,after}));
+  }
+}
+
+```
