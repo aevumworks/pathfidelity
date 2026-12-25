@@ -287,3 +287,49 @@ The [explicit affine path flattener](AFFINE-PATH.md) composes selected
 rational SVG transforms before linear path analysis, preserving the
 exact directed vertices. The native raster control covers a nested
 translation/scale/quarter-turn case, not arbitrary SVG documents.
+
+## Equal filled boundaries can have different dash phase
+
+An exact directed closed boundary may be serialized with a different
+cyclic starting vertex. This does not change the continuous fill but
+can change a dashed stroke. The [SVG dashing specification](https://www.w3.org/TR/SVG2/painting.html#StrokeDashing)
+defines the alternating dash and gap along the path.
+
+The separate optional `dash_phase.py` check is deliberately restricted
+to one identical directed, axis-aligned simple polygon and two
+positive exact dash/gap lengths, with unchanged zero dash offset,
+no pathLength adjustment or transform. It finds the candidate's
+starting point along the source boundary using exact rectilinear
+arc length, and compares the shift modulo the dash period. If the
+perimeter is not an integer multiple of the period it returns
+unmeasured rather than claiming equivalence across the closing seam.
+
+```sh
+python dash_phase.py 'M0 0L20 0L20 10L0 10Z' 'M2 0L20 0L20 10L0 10L0 0Z' --dash 3 --gap 2
+```
+
+The invented rectangle's perimeter is exactly 60 and dash period
+5. Actual Inkscape 1.4 rendered the same stroke style (black, width 1,
+butt caps) at 240×140 px. All three paths have exactly the same
+directed boundary:
+
+| Start shift | Arc-length dash phase | RGBA pixels differing from source |
+| ---: | --- | ---: |
+| 0 | same | 0 |
+| 5 | same | 0 |
+| 2 | differs | 4,600 |
+
+Exit 0 means equal arc-length phase within this subset; 1 means
+different phase; 2 means unmeasured/unsupported. The equal-phase
+verdict is **not** a general stroke rendering proof, and the
+Inkscape result only corroborates the specific synthetic case.
+The test uses unchanged paint, no markers, no arbitrary CSS, no
+different transforms or cap/join properties. The primary boundary
+and compression checks remain unchanged.
+
+```sh
+python -m unittest test_dash_phase -v
+```
+
+The optional raster test needs Inkscape and Pillow; the exact
+phase calculation uses only Python's standard library.
