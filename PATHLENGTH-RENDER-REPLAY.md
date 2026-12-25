@@ -94,3 +94,16 @@ for(const [name,cal,dash] of [['calibrated',50,'10 10'],['omitted',null,'10 10']
  writeFileSync(name+'.png',new Resvg(svg).render().asPng());
 }
 ```
+
+## Real browser replay (separate from rasterizer controls)
+
+Run the original [local browser fixture](pathlength-browser-fixture.html) with an installed Chrome executable:
+
+    python replay_pathlength_browser.py --browser google-chrome
+
+The script loads only the authored fixture and compares actual RGBA-derived
+alpha masks in a browser canvas. The omitted, explicit-dash and neutral
+positive/negative controls must pass. The calibrated result is reported
+as observed rather than asserted in advance. A dedicated Ubuntu GitHub
+Actions job runs this check. Browser results are not claimed until the
+actual job output has been inspected.
