@@ -372,3 +372,33 @@ explicit duplicate closing points, zero-length segments, and
 nonidentical directed boundaries are not accepted. Tests are
 `python -m unittest test_marker_sites -v`; the renderer observation
 requires Inkscape and Pillow.
+
+## Gradient direction: even an identical alpha mask can miss a paint change
+
+For one authored square, a quarter-turn about its center leaves the exact
+filled boundary unchanged. Flattening the path coordinates and dropping
+that transform also leaves all 3,600 opaque pixels in place, but the
+object-bounding-box linear gradient no longer rotates with the original
+shape. In a native Inkscape 1.4 render at 100 × 100 px we observed:
+
+| Variant | Changed RGBA pixels vs. corresponding source | Changed alpha pixels |
+| --- | ---: | ---: |
+| Flattened gradient path, original paint mapping | 3,540 | 0 |
+| Flattened path, explicit 90° gradient rotation about (.5, .5) | 0 | 0 |
+| Flattened solid-color path | 0 | 0 |
+
+The first result changes a vertical red-to-blue assignment into a
+horizontal one. The analytical square coverage is 60 × 60, confirmed
+independently from the rendered alpha channel. The corrected gradient
+mapping in this fixture reproduces the RGBA result exactly. It does not
+establish a general paint-transform algorithm for nonsquare bounds,
+other gradient units, nested transforms, CSS, filters or patterns.
+
+```sh
+python gradient_transform_replay.py
+python -m unittest test_gradient_transform_replay -v
+```
+
+The optional renderer test requires Inkscape and Pillow. This is a
+specific counterexample to visual equivalence inferred only from geometry
+or masks, not a claim that a particular optimizer performs this rewrite.
