@@ -107,3 +107,21 @@ positive/negative controls must pass. The calibrated result is reported
 as observed rather than asserted in advance. A dedicated Ubuntu GitHub
 Actions job runs this check. Browser results are not claimed until the
 actual job output has been inspected.
+
+### Observed Chrome result, independently hosted
+
+The actual [hosted Chrome job](https://github.com/aevumworks/pathfidelity/actions/runs/51754483458/job/159994791865)
+ran commit `d9fe952406d99123f6403d11a3fcbea9d3c00c3d` with Google Chrome
+159.0.8154.58 and exited successfully. Unlike the two offline renderers,
+Chrome painted the calibrated fixture as three 20-pixel runs at
+[10,30), [50,70), [90,110). The full alpha mask matched the explicit
+20/20 control and **did not** match the omitted-attribute mask. The
+neutral and all other controls passed.
+
+Thus the same `pathLength` removal appears harmless in the tested
+Inkscape/resvg rasterizations but changes the rendered result in the
+actual tested Chrome build. These measurements are within each renderer
+on this original straight path, not a universal cross-renderer
+conformance statement. In particular, matching pixels in an export
+engine that ignores a presentation feature cannot justify deleting it
+from an SVG intended for a browser.
