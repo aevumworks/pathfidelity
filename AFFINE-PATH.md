@@ -167,3 +167,39 @@ The script prints explicit transform retention, width, witness result
 and differing pixels. It generates temporary original SVGs; no artwork
 is downloaded. The additional native test skips if the pinned optimizer
 or renderer is unavailable.
+
+## Non-scaling stroke must survive a responsive viewport change
+
+The middle-edge width witness above assumes an ordinary stroke unless
+the caller explicitly supplies the already-resolved vector effect:
+
+```sh
+python stroke_width_witness.py 'M20 20L60 20L60 60L20 60Z' --transform 'scale(2 1)' --vector-effect non-scaling-stroke
+python non_scaling_stroke_replay.py
+python -m unittest test_non_scaling_stroke_replay -v
+```
+
+For this explicit mode the bounded centerline is still flattened, but
+the required scale-squared for the declared non-scaling stroke width is
+1, with the vector effect preserved, rather than the ordinary stroke's
+affine width ratio. This is a necessary middle-edge width condition
+under the same host viewport semantics, not a full CSS/SVG cascade,
+stroke outline, dash, marker or renderer-equivalence proof.
+
+Native Inkscape 1.4 synthetic miter rectangle, `scale(2 1)`, width 4,
+unchanged viewBox and two actual SVG viewport sizes:
+
+| Viewport | Flattened candidate | Vertical / horizontal middle width | RGBA pixels different from native non-scaling source |
+| --- | --- | --- | ---: |
+| 180 × 150 | Effect preserved | 4 / 4 | 0 |
+| 180 × 150 | Effect dropped | 4 / 4 | 0 |
+| 360 × 300 | Effect preserved | 4 / 4 | 0 |
+| 360 × 300 | Effect dropped | 8 / 8 | 1,920 |
+
+An ordinary transformed-stroke control additionally differs at both
+sizes. This changes the SVG width/height rather than just the raster
+export resolution. One approved-size screenshot can therefore miss a
+responsive stroke regression in this concrete fixture. Preserve the
+resolved effect and check separately chosen destination viewport sizes;
+the evidence does not establish behavior in arbitrary SVG renderers,
+cascades or complex paths.
