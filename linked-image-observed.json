@@ -1,0 +1,44 @@
+{
+  "approved_resource_sha256": "399f08eb7d6831874c05d42a5ff36d90028ad9fc8d8d4bfec19cc2c726840a6c",
+  "cases": {
+    "approved": {
+      "changed_rgba_pixels": 0,
+      "raster_sha256": "b3e5548a156956ecbc85b5f595267c0be478db56daab003611adde2cdae89beb",
+      "renderer_exit": 0,
+      "resource_bytes": 3172,
+      "resource_matches_independent_approved_bytes": true,
+      "resource_sha256": "399f08eb7d6831874c05d42a5ff36d90028ad9fc8d8d4bfec19cc2c726840a6c",
+      "svg_sha256": "a079b7a74c8dc3e26b8c60f40beec4d8895f390cc43b23307e942d13de61b410"
+    },
+    "embedded": {
+      "changed_rgba_pixels": 0,
+      "raster_sha256": "b3e5548a156956ecbc85b5f595267c0be478db56daab003611adde2cdae89beb",
+      "renderer_exit": 0,
+      "resource_bytes": null,
+      "resource_matches_independent_approved_bytes": false,
+      "resource_sha256": null,
+      "svg_sha256": "385d9c43b7c42699d733acb609c13699b8b1406829440dae5aa5bde734a8daa5"
+    },
+    "missing": {
+      "changed_rgba_pixels": 1024,
+      "raster_sha256": "f36ef6c2b5f428086a4c55a3e220b6e6a6a3e6bb97baad9758278259de5ad80b",
+      "renderer_exit": 0,
+      "resource_bytes": null,
+      "resource_matches_independent_approved_bytes": false,
+      "resource_sha256": null,
+      "svg_sha256": "a079b7a74c8dc3e26b8c60f40beec4d8895f390cc43b23307e942d13de61b410"
+    },
+    "substituted": {
+      "changed_rgba_pixels": 1024,
+      "raster_sha256": "9edf50772e8d2c0ada3c663fbafb8d94e87d25c7a5dba61789a16a42f8ed6bcc",
+      "renderer_exit": 0,
+      "resource_bytes": 3172,
+      "resource_matches_independent_approved_bytes": false,
+      "resource_sha256": "b15463fec9c9518dbd823ddcc04cbfa69934a589751a58bb09e69b07a596df1f",
+      "svg_sha256": "a079b7a74c8dc3e26b8c60f40beec4d8895f390cc43b23307e942d13de61b410"
+    }
+  },
+  "frame_pixels": 3072,
+  "inkscape": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+  "pillow": "13.0.0"
+}
