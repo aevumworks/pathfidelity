@@ -592,3 +592,44 @@ pattern viewBox, external references, nested viewports, arbitrary
 content or filter/mask interactions. It does not modify source files.
 
 - [Explicit user-space mask mapping](MASK-MAP.md): preserve both mask region and content when flattening axis-aligned affine maps; reject shear.
+
+### A filter offset is a vector, but its filter region is not
+
+For a closed linear filled path with one explicit
+`filterUnits="userSpaceOnUse"`, `primitiveUnits="userSpaceOnUse"` filter
+containing **only** `feOffset in="SourceGraphic"` and default primitive
+subregion, the [offset mapping pilot](offset_filter_map.py) separates the
+translation-free map of `(dx,dy)` from the coordinate map of the rectangular
+filter region. It accepts positive axis-aligned scaling and translation
+only; other transforms are refused.
+
+```sh
+python offset_filter_map.py 'M20 20L70 20L70 60L20 60Z' --transform 'scale(1.5 1.25)' --region 15 15 65 60 --offset 12 5
+python offset_filter_replay.py
+python -m unittest test_offset_filter_map -v
+```
+
+For example the mapped offset is (18, 6.25), and the explicit filter
+region becomes (22.5,18.75,97.5,75). Translation changes the filter region
+but not the offset vector. Native Inkscape 1.4 rendered authored
+150×150 RGBA controls:
+
+| Transform | Naive changed pixels | Offset-only | Map region and offset |
+| --- | ---: | ---: | ---: |
+| Translation | 600 | 600 | 0 |
+| Positive nonuniform scale | 2598 | 2264 | 0 |
+| Quarter turn (diagnostic candidate only) | 250 | 1392 | 1592 |
+| Reflection (diagnostic candidate only) | 1000 | 2440 | 1560 |
+
+All four unfiltered solid controls match exactly. The last two rows
+deliberately test the geometric candidate outside the accepted
+transformation family. It does **not** reproduce the reference raster
+in this renderer, even though the vector and geometric region
+calculations are exact. The CLI therefore refuses these transforms
+rather than treating the geometry calculation as proof of filter
+equivalence. The observations concern this Inkscape version and invented
+fixtures, not all SVG engines. This is not a general filter optimizer,
+document rewrite, rendering guarantee, or analysis of blur, CSS,
+non-default primitive subregions, additional primitives or shared
+filter references. Inspect actual rendered output before accepting any
+transformation.
