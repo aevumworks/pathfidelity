@@ -203,3 +203,16 @@ responsive stroke regression in this concrete fixture. Preserve the
 resolved effect and check separately chosen destination viewport sizes;
 the evidence does not establish behavior in arbitrary SVG renderers,
 cascades or complex paths.
+
+The same generated SVG fixtures can also be checked in a real Chrome
+image renderer (via SVG image decode and canvas pixel readback):
+
+```sh
+python -B replay_non_scaling_browser.py
+```
+
+This command records actual browser pixel observations before checking
+the fixed rectangle's expected controls. It is included in the existing
+hosted browser workflow; script syntax checks alone are not renderer
+evidence. The CSS width and height of the SVG images change, as in the
+Inkscape fixture, rather than simply increasing export resolution.

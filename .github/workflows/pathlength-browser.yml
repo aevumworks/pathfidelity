@@ -16,3 +16,4 @@ jobs:
           google-chrome --version
           python3 -B replay_pathlength_browser.py
           python3 -B replay_svgo_pathlength_browser.py
+          python3 -B replay_non_scaling_browser.py
