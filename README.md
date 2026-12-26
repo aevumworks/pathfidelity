@@ -539,3 +539,54 @@ need separate checks.
 python symbol_viewport_replay.py
 python -m unittest test_symbol_map -v
 ```
+
+## User-space patterns: preserve tile coordinates, not just path geometry
+
+When flattening a path that uses an explicitly user-space pattern, the
+unmodified paint server can stay anchored to the old coordinate system.
+This is independent of geometric equality and alpha-mask equality.
+
+The source-only [pattern mapping tool](pattern_map.py) assumes you have
+already established `patternUnits="userSpaceOnUse"` and
+`patternContentUnits="userSpaceOnUse"`, explicit tile dimensions,
+no viewBox, and a static pattern with its own known existing transform.
+For a supported linear path and an explicitly supplied transform list:
+
+```sh
+python pattern_map.py 'M20 20L80 20L80 80L20 80Z' --transform 'rotate(90 50 50)' --pattern-transform 'translate(2 3)'
+```
+
+The new pattern transform is the exact matrix product of the removed
+path transform and the existing pattern transform, in that order.
+The example returns `matrix(0 1 -1 0 97 2)` and the transformed path.
+The tool returns exact matrix values and an SVG decimal literal if
+representable; it refuses singular transforms and reports a null
+literal when exact serializing is unavailable. If different paths use
+the same original paint server, do not blindly mutate the shared
+definition: each transformed instance may require its own mapping.
+
+### Native rendering evidence
+
+A 120×120 RGBA native Inkscape 1.4 replay used an invented rectangular,
+multicolor opaque tile, an authored square, and four path transforms.
+All solid controls matched the flattened path and all pattern alpha
+channels agreed; the naïve unmapped version nevertheless changed
+the following colors.
+
+| Transform | RGBA pixels differing, unmapped | Mapped |
+| --- | ---: | ---: |
+| 90° rotation | 2,304 | 0 |
+| Translation (7,3) | 2,700 | 0 |
+| 90° rotation with existing pattern translation | 2,304 | 0 |
+| Scale 1.25 | 4,062 | 0 |
+
+```sh
+python pattern_transform_replay.py
+python -m unittest test_pattern_map -v
+```
+
+This is a fixed synthetic visual control, not a general optimizer
+defect or an SVG rendering-conformance claim. The mapping does not
+resolve inherited styles, object-bounding-box pattern units,
+pattern viewBox, external references, nested viewports, arbitrary
+content or filter/mask interactions. It does not modify source files.
