@@ -130,3 +130,40 @@ general outline conversion is claimed.
 ```sh
 python -m unittest test_stroke_width_witness -v
 ```
+
+### Negative control: real SVGO keeps nonuniform stroked transforms
+
+The exact-width witness does not imply that an existing optimizer is
+broken. Using actual SVGO 4.0.0's `convertPathData` plugin alone, we
+compared the same four integer-coordinate synthetic stroke fixtures
+with `applyTransformsStroked` enabled and disabled. Native Inkscape 1.4
+decoded all eight outputs with **zero differing RGBA pixels** from
+their corresponding originals.
+
+| Explicit transform | Stroked transform enabled | Disabled |
+| --- | --- | --- |
+| Uniform scale 2 | Flattened, width 8 | Retained, width 4 |
+| Nonuniform scale (2,1) | Retained, width 4 | Retained, width 4 |
+| Shear | Retained, width 4 | Retained, width 4 |
+| 90° rotation | Flattened, width 4 | Retained, width 4 |
+
+The two retain/flatten decisions in the enabled mode agree with the
+exact necessary middle-edge width condition on this rectangle. The
+disabled mode conservatively retains all four. This is a specific
+positive/negative control, not proof of all SVGO configurations,
+stroke styles or renderers. No upstream bug or comparative accuracy
+claim is made.
+
+In a disposable source checkout with Node 24, Inkscape and Pillow,
+install the pinned optional optimizer and run:
+
+```sh
+npm install --no-save --ignore-scripts --no-audit svgo@4.0.0
+python stroke_optimizer_replay.py
+python -m unittest test_stroke_optimizer_replay -v
+```
+
+The script prints explicit transform retention, width, witness result
+and differing pixels. It generates temporary original SVGs; no artwork
+is downloaded. The additional native test skips if the pinned optimizer
+or renderer is unavailable.
