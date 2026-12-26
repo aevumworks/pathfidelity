@@ -499,3 +499,43 @@ This is a calculator for one untransformed closed linear clip child;
 it does not parse or rewrite SVG documents, handle nested clips, curves,
 masks, multiple clip children, inheritance, or certify general rendering.
 The optional raster replay requires Inkscape and Pillow.
+
+## Symbol viewport mapping: a path can be correct but instantiated incorrectly
+
+A declared SVG symbol viewBox is mapped into the instance's width and height
+by preserveAspectRatio, before the instance's x/y placement. Copying just
+the identical path and translating it by x/y loses that mapping.
+
+Use the read-only, exact-rational mapping helper for a single explicit
+symbol viewport (fixed-point numeric attributes only):
+
+```sh
+python symbol_map.py --viewbox "10 20 20 10" --aspect "xMidYMid meet" --x 15 --y 18 --width 80 --height 60
+```
+
+The six numbers are SVG affine matrix components represented as rational
+strings, not necessarily direct SVG numeric syntax. The command does not
+parse or expand arbitrary use references, resolve CSS or style inheritance,
+map percentages, emulate an enclosing transform, or determine clipping.
+
+Actual Inkscape 1.4, one synthetic asymmetrical straight path in a symbol
+with explicit visible overflow, compared with the same path under the
+computed explicit matrix at 120×100 RGBA pixels:
+
+| preserveAspectRatio | Translation-only differing pixels | Exact mapping differing pixels |
+| --- | ---: | ---: |
+| xMidYMid meet | 1,410 | 0 |
+| none | 2,162 | 0 |
+| xMaxYMin slice | 2,000 | 0 |
+
+For the slice control, adding an explicit viewport clip to the mapped
+path changed 690 pixels relative to that visible-overflow instance.
+Mapping coordinates does not establish clipping equivalence. Restrict
+this evidence to the synthetic visible-overflow cases and renderer;
+nested viewports, hidden overflow, paint servers, references and text
+need separate checks.
+
+```sh
+python symbol_viewport_replay.py
+python -m unittest test_symbol_map -v
+```
