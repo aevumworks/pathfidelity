@@ -633,3 +633,50 @@ document rewrite, rendering guarantee, or analysis of blur, CSS,
 non-default primitive subregions, additional primitives or shared
 filter references. Inspect actual rendered output before accepting any
 transformation.
+
+## Paint order can change colors without changing any filled-pixel support
+
+A path's coordinates, winding, stroke and marker geometry can stay fixed
+while the order of painting fill, stroke and markers changes its result.
+The narrow [paint-order witness](paint_order_witness.py) compares explicit
+lowercase SVG keyword declarations after completing missing keywords in
+normal fill/stroke/markers order:
+
+```sh
+python paint_order_witness.py 'stroke' 'stroke fill markers'  # exit 0
+python paint_order_witness.py 'stroke' 'normal'              # exit 1
+```
+
+Exit 0 means the explicit normalized order agrees, 1 means it differs,
+2 means the input is unsupported. It does not resolve a CSS cascade,
+inheritance, comments, variable expansion, computed style or whether
+these paint layers actually overlap. An omitted argument in the Python
+API means the assumed normal order, not an inferred inherited value.
+Use only independently known literal declarations. The command never
+changes an SVG and does not prove visual equivalence by itself.
+
+A reproducible native raster experiment uses one closed square, a red
+fill, green stroke and blue start marker at the corner. Inkscape 1.4
+rendered `normal` and every one-, two- or three-keyword declaration
+(16 total), each at 100×100. All 16 matched their completed order
+pixel-for-pixel, yielding six distinct RGBA raster byte arrays:
+
+| Completed order | RGBA pixels differing from normal | Nonzero-alpha support changed |
+| --- | ---: | ---: |
+| fill stroke markers | 0 | 0 |
+| fill markers stroke | 156 | 0 |
+| stroke fill markers | 659 | 0 |
+| stroke markers fill | 703 | 0 |
+| markers fill stroke | 159 | 0 |
+| markers stroke fill | 806 | 0 |
+
+A geometry-only or nonzero-alpha-mask check cannot distinguish these
+paint-order choices. This is a synthetic controlled single-renderer
+result, not a claim that every such reorder affects a real graphic or
+that other renderers have identical antialiasing. The fixture uses no
+external resources and only writes temporary SVG/PNG files.
+
+```sh
+python -B paint_order_replay.py
+python -B -m unittest test_paint_order_witness -v
+```
