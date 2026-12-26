@@ -80,3 +80,53 @@ other than these simple mitered rectangle corners, dash arrays,
 vector effects, markers and other rendering properties remain outside
 the guarantee. This is one controlled raster, not visual equivalence
 for every scale or renderer. No external asset is used or altered.
+
+### An exact necessary condition for a single flattened stroke width
+
+For an ordinary solid centered stroke on a straight nonzero edge with
+direction vector `t`, let `A` be the linear part of its explicit affine
+transform. The squared ratio between transformed middle-edge width and
+original width is
+
+```
+r² = det(A)² * (t · t) / ((A t) · (A t)).
+```
+
+This follows by comparing the area of the transformed parallelogram to
+the transformed edge length. Translation cannot change it. If different
+edges yield different ratios, no single constant stroke width can
+preserve all of their middle widths after flattening the centerline.
+
+```sh
+python stroke_width_witness.py 'M20 20L60 20L60 60L20 60Z' --transform 'matrix(1 0 1 1 0 0)'
+```
+
+The result lists exact rational **squared** scales (not rounded pixel
+widths), `1, 1/2, 1, 1/2` in this example, so the command exits 1.
+Exit 0 means all nonzero edges agree on a single squared scale (a
+necessary condition only); exit 2 means unsupported input.
+The command uses the existing bounded closed-linear-ring parser and
+explicit affine transform subset. It does not generate stroke outlines,
+validate joins, dashes, caps, vector-effect/non-scaling-stroke or paint;
+equal edge widths do not in general prove RGBA equivalence. In particular,
+a nonuniform transform can have equal factors on a limited set of
+directions without being a similarity.
+
+The independent oracle transformed perpendicular offset points and
+projected them onto the transformed edge normals, checking 688
+edge/matrix combinations with exact arithmetic. All matched. Inkscape
+1.4 rendered a synthetic sheared rectangle:
+
+| Variant | Alpha samples differing from the original |
+| --- | ---: |
+| Keep flattened centerline and width 4 | 320 |
+| Keep flattened centerline and width 3 | 478 |
+| Transform the known original rectangle stroke outline | 0 |
+
+This is separate from the earlier nonuniform scaling experiment. The
+outline was exact for the authored miter-joined rectangle only. No
+general outline conversion is claimed.
+
+```sh
+python -m unittest test_stroke_width_witness -v
+```
