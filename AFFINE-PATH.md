@@ -216,3 +216,12 @@ the fixed rectangle's expected controls. It is included in the existing
 hosted browser workflow; script syntax checks alone are not renderer
 evidence. The CSS width and height of the SVG images change, as in the
 Inkscape fixture, rather than simply increasing export resolution.
+
+Actual hosted [Chrome 159.0.8154.58 run](https://github.com/aevumworks/pathfidelity/actions/runs/51957592367)
+matched the Inkscape fixture's eight width/difference measurements exactly:
+zero RGBA differences for preserving the effect in both viewports, and
+1,920 differences when dropping it at the larger viewport. The ordinary
+source controls differed by 320 and 3,200 pixels. The [captured browser
+observation](non-scaling-browser-observed.json) records the measured
+source commit, workflow run and job. These are two native-renderer controls,
+not a guarantee of equivalence in other SVG contexts.
