@@ -590,3 +590,5 @@ defect or an SVG rendering-conformance claim. The mapping does not
 resolve inherited styles, object-bounding-box pattern units,
 pattern viewBox, external references, nested viewports, arbitrary
 content or filter/mask interactions. It does not modify source files.
+
+- [Explicit user-space mask mapping](MASK-MAP.md): preserve both mask region and content when flattening axis-aligned affine maps; reject shear.
