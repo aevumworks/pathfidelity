@@ -458,3 +458,44 @@ fills. Even a positive 0.1 px geometric gap can share 40 raster cells
 and change 40 pixels in Inkscape. The exact shared-cell witness flags
 this limited case without treating path geometry or a binary alpha mask
 as proof of visual equivalence.
+
+
+### An objectBoundingBox clip must follow the geometry coordinate change
+
+A flattened target can keep exactly the same outline while changing
+which portion is clipped. For a single explicitly declared straight-line
+closed clip child in objectBoundingBox coordinates, the [clip mapping
+calculator](clip_map.py) uses the same exact coordinate relation as the
+gradient case: new box × mapped child = target transform × old box ×
+original child. It outputs the mapped child transform (or no SVG literal
+when the matrix requires a repeating decimal) and, when representable,
+the already-flattened child path.
+
+```sh
+python -B clip_map.py "M20 20L80 20L80 80L20 80Z" "M0 0L.5 0L.5 1L0 1Z" --transform "rotate(90 50 50)"
+python -B clip_transform_replay.py
+```
+
+Actual Inkscape 1.4 rendered four invented target/clip pairs at 150 × 100
+pixels. The clip always starts as the left half of the source bounding
+box. The solid unclipped positive controls matched pixel for pixel.
+Without remapping, and with the calculated matrix on the clipPath
+parent in this renderer, the clip differed even though the geometry
+had been flattened exactly. Applying the matrix on the sole clip child
+or baking it into that child's path restored exact RGBA equality in
+all four fixtures.
+
+| Transform | Naive alpha pixels changed | Matrix on clipPath parent | Matrix on clip child | Baked clip child |
+| --- | ---: | ---: | ---: | ---: |
+| Square, 90° | 1,800 | 1,800 | 0 | 0 |
+| Rectangle, 90° | 900 | 900 | 0 | 0 |
+| Reflection | 3,600 | 3,600 | 0 | 0 |
+| Shear | 460 | 460 | 0 | 0 |
+
+The parent-transform result is an observed Inkscape behavior, not a
+claim about every renderer or a bug report. Do not alter the definition
+of a shared clip in a real SVG without considering other references.
+This is a calculator for one untransformed closed linear clip child;
+it does not parse or rewrite SVG documents, handle nested clips, curves,
+masks, multiple clip children, inheritance, or certify general rendering.
+The optional raster replay requires Inkscape and Pillow.
