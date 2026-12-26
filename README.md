@@ -771,3 +771,5 @@ For reproducible delivery, independently freeze the document and its
 local image resources (including path and SHA-256), or explicitly choose
 and validate an embedded-image export. Do not treat exit 0, SVG digest,
 or resource length as proof of raster fidelity.
+
+The companion [PackReceipt direct SVG image manifest review](https://github.com/aevumworks/packreceipt/blob/7226e417aeded7c8e7ef3647b37d1599b8709d8d/examples/SVG-IMAGE-MANIFEST-REVIEW.md) turns this into a scoped delivery check using independently approved SVG and resource receipts, with no URI fetching. Its three new checks ran successfully on Linux and Windows in [hosted CI](https://github.com/aevumworks/packreceipt/actions/runs/51990488563). It verifies recorded file identity, not rendered pixels or general SVG dependencies.
