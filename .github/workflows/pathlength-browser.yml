@@ -17,3 +17,4 @@ jobs:
           python3 -B replay_pathlength_browser.py
           python3 -B replay_svgo_pathlength_browser.py
           python3 -B replay_non_scaling_browser.py
+          python3 -B replay_rotation_origin_browser.py

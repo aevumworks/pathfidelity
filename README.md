@@ -680,3 +680,51 @@ external resources and only writes temporary SVG/PNG files.
 python -B paint_order_replay.py
 python -B -m unittest test_paint_order_witness -v
 ```
+
+### Static SVG rotation origin: explicit reference box matters
+
+A percentage transform origin is relative to a reference box, not
+necessarily the page origin. For an independently known box in the same
+user-coordinate system, resolve a static CSS rotation to the numeric
+SVG rotation attribute:
+
+```sh
+python rotation_origin_witness.py --box 20 20 40 20 --origin-percent 50 50 --angle 90
+# {"origin": ["40", "30"], "transform": "rotate(90 40 30)"}
+```
+
+This narrow decimal calculator requires an explicit resolved box. It does
+not parse CSS, infer fill/stroke/view boxes, implement transform lists,
+flatten nested transforms, preserve animated CSS, or mutate an SVG.
+Replace only the independently known single static rotation when its
+reference box and percentage origin are established.
+
+A 100×100 authored rectangle path (20,20) to (60,40) has a fill-box
+center (40,30) and its synthetic root view-box center (50,50). Both
+CSS forms claim a 90-degree rotation. Explicit SVG attributes produce
+different correct geometric controls:
+
+| Variant | Expected alpha bounds (x0,y0,x1,y1) |
+| --- | --- |
+| Unrotated | 20,20,60,40 |
+| Explicit rotation about fill box | 30,10,50,50 |
+| Explicit rotation about view box | 60,20,80,60 |
+| Dropped origin (0,0) | outside canvas |
+
+Actual **Inkscape 1.4 (e7c3feb100)** exported both CSS forms unrotated in
+this fixture, with 800 and 1600 differing RGBA pixels versus their
+explicit attribute controls, respectively. Both explicit attributes
+matched the independently calculated bounds. This is an observed
+renderer/version limitation, not a claim about all CSS or Inkscape versions.
+
+```sh
+python rotation_origin_replay.py
+python -m unittest test_rotation_origin_witness -v
+python replay_rotation_origin_browser.py
+```
+
+The final command is a separate native Chrome raster check of the
+same generated fixtures, with a predeclared contract that CSS and its
+explicit attribute equivalent have identical RGBA pixels. Its actual
+browser result is measured by the required CI step, not assumed from
+Inkscape or the offline arithmetic. No user assets are modified.
