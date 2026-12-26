@@ -1,4 +1,6 @@
 from importlib.util import find_spec
+import json
+from pathlib import Path
 import shutil
 import unittest
 
@@ -28,3 +30,9 @@ class RotationOriginTests(unittest.TestCase):
             for name in ("fill_box_css","view_box_css"):
                 self.assertEqual(rows[name]["alpha_bounds"],[20,20,60,40])
                 self.assertGreater(rows[name]["different_from_attribute_pixels"],0)
+
+    def test_recorded_hosted_chrome_rotation_origin(self):
+        from replay_rotation_origin_browser import verify
+        record=json.loads(Path(__file__).with_name("observed-rotation-origin.json").read_bytes())
+        self.assertEqual(record["chrome"],"159.0.8154.58")
+        verify(record)

@@ -1,0 +1,60 @@
+{
+  "chrome": "159.0.8154.58",
+  "rows": [
+    {
+      "variant": "unrotated",
+      "alpha_bounds": [
+        20,
+        20,
+        60,
+        40
+      ],
+      "different_from_attribute_pixels": 0
+    },
+    {
+      "variant": "origin_zero",
+      "alpha_bounds": null,
+      "different_from_attribute_pixels": 0
+    },
+    {
+      "variant": "fill_box_css",
+      "alpha_bounds": [
+        30,
+        10,
+        50,
+        50
+      ],
+      "different_from_attribute_pixels": 0
+    },
+    {
+      "variant": "fill_box_attribute",
+      "alpha_bounds": [
+        30,
+        10,
+        50,
+        50
+      ],
+      "different_from_attribute_pixels": 0
+    },
+    {
+      "variant": "view_box_css",
+      "alpha_bounds": [
+        60,
+        20,
+        80,
+        60
+      ],
+      "different_from_attribute_pixels": 0
+    },
+    {
+      "variant": "view_box_attribute",
+      "alpha_bounds": [
+        60,
+        20,
+        80,
+        60
+      ],
+      "different_from_attribute_pixels": 0
+    }
+  ]
+}

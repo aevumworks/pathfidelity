@@ -728,3 +728,12 @@ same generated fixtures, with a predeclared contract that CSS and its
 explicit attribute equivalent have identical RGBA pixels. Its actual
 browser result is measured by the required CI step, not assumed from
 Inkscape or the offline arithmetic. No user assets are modified.
+
+The [actual hosted Chrome 159.0.8154.58 replay](https://github.com/aevumworks/pathfidelity/actions/runs/51963565467/job/160662101444)
+confirmed the CSS fill-box and view-box outputs at the independently
+computed bounds (30,10,50,50 and 60,20,80,60). Both CSS variants differed
+by **zero RGBA pixels** from their explicit SVG attribute equivalents.
+This cross-renderer control isolates the observed Inkscape 1.4 behavior:
+the numeric attribute worked in both tested renderers, while CSS
+rotation was ignored in the Inkscape fixture. [Actual Chrome observations](observed-rotation-origin.json)
+are validated offline by the predeclared verifier.
