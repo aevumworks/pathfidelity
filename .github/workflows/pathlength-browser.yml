@@ -33,3 +33,9 @@ jobs:
         run: |
           python3 -S -B build_inline_ids_demo.py --check
           python3 -B verify_inline_ids_demo.py
+      - name: Compare actual browser rendered PNG gamma declarations
+        run: |
+          python3 -B -m unittest test_png_colour_receipt -v
+          python3 -B png_gamma_replay.py > /tmp/png-gamma-ci.json
+          cat /tmp/png-gamma-ci.json
+          python3 -B -c 'import json; a=json.load(open("/tmp/png-gamma-ci.json")); b=json.load(open("observed-png-gamma.json")); assert a["raw_rgb"]==b["raw_rgb"] and a["receipts"]==b["receipts"] and a["linear_browser_changed_pixels"]>0'

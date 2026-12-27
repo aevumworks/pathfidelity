@@ -1,0 +1,194 @@
+{
+  "browser_rgba": {
+    "gamma45": [
+      100,
+      120,
+      150,
+      255,
+      150,
+      100,
+      50,
+      255,
+      32,
+      32,
+      32,
+      255,
+      192,
+      192,
+      192,
+      255
+    ],
+    "linear": [
+      168,
+      183,
+      202,
+      255,
+      202,
+      168,
+      122,
+      255,
+      99,
+      99,
+      99,
+      255,
+      225,
+      225,
+      225,
+      255
+    ],
+    "untagged": [
+      100,
+      120,
+      150,
+      255,
+      150,
+      100,
+      50,
+      255,
+      32,
+      32,
+      32,
+      255,
+      192,
+      192,
+      192,
+      255
+    ]
+  },
+  "chrome": "151.0.7922.34",
+  "inkscape": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+  "inkscape_rgba": {
+    "gamma45": [
+      100,
+      120,
+      150,
+      255,
+      150,
+      100,
+      50,
+      255,
+      32,
+      32,
+      32,
+      255,
+      192,
+      192,
+      192,
+      255
+    ],
+    "linear": [
+      100,
+      120,
+      150,
+      255,
+      150,
+      100,
+      50,
+      255,
+      32,
+      32,
+      32,
+      255,
+      192,
+      192,
+      192,
+      255
+    ],
+    "untagged": [
+      100,
+      120,
+      150,
+      255,
+      150,
+      100,
+      50,
+      255,
+      32,
+      32,
+      32,
+      255,
+      192,
+      192,
+      192,
+      255
+    ]
+  },
+  "linear_browser_changed_pixels": 4,
+  "raw_rgb": {
+    "gamma45": [
+      100,
+      120,
+      150,
+      150,
+      100,
+      50,
+      32,
+      32,
+      32,
+      192,
+      192,
+      192
+    ],
+    "linear": [
+      100,
+      120,
+      150,
+      150,
+      100,
+      50,
+      32,
+      32,
+      32,
+      192,
+      192,
+      192
+    ],
+    "untagged": [
+      100,
+      120,
+      150,
+      150,
+      100,
+      50,
+      32,
+      32,
+      32,
+      192,
+      192,
+      192
+    ]
+  },
+  "receipts": {
+    "gamma45": {
+      "changed_colour_chunks": [
+        "gAMA"
+      ],
+      "colour_declarations_match": false,
+      "compressed_idat_matches": true,
+      "header_matches": true,
+      "matches": false,
+      "palette_transparency_matches": true,
+      "scope": "static_png_selected_chunk_and_compressed_sample_stream_bytes"
+    },
+    "linear": {
+      "changed_colour_chunks": [
+        "gAMA"
+      ],
+      "colour_declarations_match": false,
+      "compressed_idat_matches": true,
+      "header_matches": true,
+      "matches": false,
+      "palette_transparency_matches": true,
+      "scope": "static_png_selected_chunk_and_compressed_sample_stream_bytes"
+    },
+    "untagged": {
+      "changed_colour_chunks": [],
+      "colour_declarations_match": true,
+      "compressed_idat_matches": true,
+      "header_matches": true,
+      "matches": true,
+      "palette_transparency_matches": true,
+      "scope": "static_png_selected_chunk_and_compressed_sample_stream_bytes"
+    }
+  }
+}

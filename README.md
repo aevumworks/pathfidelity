@@ -847,3 +847,43 @@ The generated page uses the captured SVGs, no scripts or remote assets.
 The CI checks the exact generated file and samples the visible colors
 in all six swatches in Chrome; this enlarged demo is not the original
 24×24 exact-pixel experiment.
+
+### Identical PNG compressed samples can change the rendered SVG image
+
+The [PNG specification](https://www.w3.org/TR/png/) defines separate
+colour-space declarations. [This native replay](png_gamma_replay.py)
+constructs three invented static PNGs with the same IHDR and exact
+compressed IDAT payload: untagged, gAMA 45455 and gAMA 100000.
+Pillow's raw RGB decode is identical. Embedded in SVG and drawn on
+an sRGB canvas in Chrome 151, the linear declaration changed all four
+sample pixels (the RGB 32 grey became RGB 99). Inkscape 1.4 exported
+the same four pixels for all three configurations in this run.
+This is observed renderer-specific behaviour, not a PNG-conformance,
+universal colour-fidelity or monitor-colour claim.
+
+```sh
+python -B png_gamma_replay.py
+python -B png_gamma_replay.py --inkscape
+```
+
+ChromeDriver/Selenium and Pillow are needed for browser replay;
+Playwright with `--playwright --browser /path/to/chrome` is an alternative.
+The [retained local evidence](observed-png-gamma.json) includes the actual
+RGBA samples, raw RGB, selected chunk receipts and the optional native
+Inkscape result. The no-dependency receipt can instead compare selected
+source declarations:
+
+```sh
+python -B png_colour_receipt.py approved.png delivered.png
+```
+
+This compares CRC-checked static PNG IHDR, concatenated compressed IDAT,
+palette/transparency and selected standard colour chunks (gAMA, cHRM,
+sRGB, iCCP, cICP, mDCV, cLLI) by raw payload identity. Exit 0 means those
+selected bytes agree, 1 means difference, 2 means unavailable. It
+refuses APNG, oversized inputs, malformed chunk boundaries, unknown
+critical chunks and duplicate/misplaced selected chunks. It does not
+decode arbitrary PNGs, validate embedded colour profiles, establish
+pixel equivalence across different compressions, compare ignored
+metadata, or assert that equal declarations imply equal display
+appearance.
