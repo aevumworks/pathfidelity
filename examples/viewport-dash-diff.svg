@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img">
+<title>Exact horizontal dash coverage difference</title>
+<desc>Teal: common. Red: removed 20 units. Blue: added 20 units. Geometry only.</desc>
+<path id="common" fill="#0f766e" fill-rule="nonzero" d="M10 48H15V52H10Z M30 48H35V52H30Z M50 48H55V52H50Z M70 48H75V52H70Z"/>
+<path id="removed" fill="#dc2626" fill-rule="nonzero" d="M15 48H20V52H15Z M35 48H40V52H35Z M55 48H60V52H55Z M75 48H80V52H75Z"/>
+<path id="added" fill="#2563eb" fill-rule="nonzero" d="M25 48H30V52H25Z M45 48H50V52H45Z M65 48H70V52H65Z M85 48H90V52H85Z"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160">
+  <svg width="100" height="100">
+    <path d="M10 50 H90" fill="none" stroke="#000" stroke-width="4" stroke-linecap="butt" stroke-dasharray="10% 10%" stroke-dashoffset="5%"/>
+  </svg>
+</svg>

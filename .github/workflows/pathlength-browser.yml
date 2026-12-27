@@ -70,4 +70,4 @@ jobs:
           python3 -B -c 'import shutil,PIL,unittest; assert shutil.which("inkscape"); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(["test_clip_rule_receipt","test_clip_union_receipt"])); assert r.wasSuccessful() and r.testsRun==7 and not r.skipped'
       - name: Verify native nested viewport percent dash length and phase
         run: |
-          python3 -B -c 'import shutil,PIL,unittest; assert shutil.which("inkscape"); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName("test_viewport_dash_receipt")); assert r.wasSuccessful() and r.testsRun==3 and not r.skipped'
+          python3 -B -c 'import shutil,PIL,unittest; assert shutil.which("inkscape"); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName("test_viewport_dash_receipt")); assert r.wasSuccessful() and r.testsRun==4 and not r.skipped'

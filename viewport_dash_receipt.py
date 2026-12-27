@@ -6,6 +6,7 @@ from math import isqrt
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
+from pathsyntax import decimal_token
 
 S="{http://www.w3.org/2000/svg}"
 NUMBER=re.compile(r"-?(?:0|[1-9][0-9]{0,5})(?:\.[0-9]{1,8})?")
@@ -82,32 +83,69 @@ def read(path):
     return {"geometry":(outer,x,y,end,sw),"view":(w,h),"dash":dash,"gap":gap,"offset":offset,"spans":spans}
 
 
-def compare(approved,received):
-    a,b=read(approved),read(received)
+def difference_intervals(a,b):
     if a["geometry"]!=b["geometry"]:raise ValueError("only unchanged root canvas/path/stroke geometry supported")
-    def summary(r):
-        spans=r["spans"]
-        return {"viewport":[str(x) for x in r["view"]],"dash":str(r["dash"]),"gap":str(r["gap"]),
-                "offset":str(r["offset"]),"intervals":len(spans),"painted_length":str(sum((hi-lo for lo,hi in spans),Q(0)))}
-    # Sweeping all endpoints computes the exact one-dimensional difference.
     events={}
     for k,r in enumerate((a,b)):
         for lo,hi in r["spans"]:
             events.setdefault(lo,[0,0])[k]+=1;events.setdefault(hi,[0,0])[k]-=1
-    active=[0,0];prior=None;lost=added=Q(0)
+    active=[0,0];prior=None
+    kinds={(1,0):"removed",(0,1):"added",(1,1):"common"}
     for coordinate,delta in sorted(events.items()):
-        if prior is not None:
-            if active==[1,0]:lost+=coordinate-prior
-            if active==[0,1]:added+=coordinate-prior
+        kind=kinds.get(tuple(active))
+        if prior is not None and kind is not None:
+            yield prior,coordinate,kind
         active=[x+y for x,y in zip(active,delta)];prior=coordinate
+
+
+def report(a,b):
+    def summary(r):
+        spans=r["spans"]
+        return {"viewport":[str(x) for x in r["view"]],"dash":str(r["dash"]),"gap":str(r["gap"]),
+                "offset":str(r["offset"]),"intervals":len(spans),"painted_length":str(sum((hi-lo for lo,hi in spans),Q(0)))}
+    lengths={kind:Q(0) for kind in ("common","removed","added")}
+    for lo,hi,kind in difference_intervals(a,b):
+        lengths[kind]+=hi-lo
+    lost,added=lengths["removed"],lengths["added"]
     return {"scope":"unchanged_horizontal_butt_stroke_exact_dash_intervals","matches":lost==added==0,
             "reference":summary(a),"delivery":summary(b),"removed_length":str(lost),"added_length":str(added)}
 
 
+def compare(approved,received):
+    return report(read(approved),read(received))
+
+
+def render_diff(a,b,result):
+    """Standalone exact geometry, not embedded source SVG or raster proof."""
+    (w,h),_,y,_,sw=a["geometry"]
+    width,height,top,bottom=map(decimal_token,(w,h,y-sw/2,y+sw/2))
+    paths={kind:[] for kind in ("common","removed","added")}
+    for lo,hi,kind in difference_intervals(a,b):
+        x0,x1=map(decimal_token,(lo,hi))
+        paths[kind].append(f"M{x0} {top}H{x1}V{bottom}H{x0}Z")
+    colors={"common":"#0f766e","removed":"#dc2626","added":"#2563eb"}
+    parts=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
+           '<title>Exact horizontal dash coverage difference</title>',
+           f'<desc>Teal: common. Red: removed {result["removed_length"]} units. Blue: added {result["added_length"]} units. Geometry only.</desc>']
+    for kind,color in colors.items():
+        if paths[kind]:
+            parts.append(f'<path id="{kind}" fill="{color}" fill-rule="nonzero" d="{" ".join(paths[kind])}"/>')
+    parts.append("</svg>")
+    return ("\n".join(parts)+"\n").encode("utf8")
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("approved",type=Path);p.add_argument("received",type=Path);a=p.parse_args()
-    try:r=compare(a.approved,a.received)
+    p.add_argument("approved",type=Path);p.add_argument("received",type=Path)
+    p.add_argument("--diff-svg",type=Path,help="new standalone geometry difference SVG; never overwrites")
+    a=p.parse_args()
+    try:
+        old,new=read(a.approved),read(a.received)
+        r=report(old,new)
+        if a.diff_svg is not None:
+            if a.diff_svg.suffix.lower()!=".svg":raise ValueError("new SVG output required")
+            overlay=render_diff(old,new,r)
+            with a.diff_svg.open("xb") as f:f.write(overlay)
     except (OSError,ValueError,TypeError,ET.ParseError,ZeroDivisionError):
         p.exit(2,"viewport dash evidence unavailable\n")
     print(json.dumps(r,sort_keys=True));return int(not r["matches"])

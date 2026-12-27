@@ -1111,3 +1111,31 @@ differing RGBA pixel on these integer-coordinate fixtures.
 ```sh
 python -B -m unittest test_viewport_dash_receipt -v
 ```
+
+### Highlight exactly what moved
+
+A phase change can preserve *total* painted length while moving half the
+dashes. Generate a standalone geometric overlay:
+
+```sh
+python -B viewport_dash_receipt.py examples/viewport-dash-approved.svg examples/viewport-dash-candidate.svg --diff-svg report.svg
+```
+
+[Approved fixture](examples/viewport-dash-approved.svg) ·
+[Shifted candidate](examples/viewport-dash-candidate.svg) ·
+[Exact overlay](examples/viewport-dash-diff.svg)
+
+Teal is common coverage; red is removed; blue is added. No original SVG
+XML, scripts or styles are embedded. The overlay uses exact finite decimal
+coordinates on the original canvas, even for fractional dash lengths.
+The command retains its JSON and exit status (0 matching, 1 different,
+2 unavailable). It requires a new SVG output path and never overwrites
+either input or an existing report.
+
+In the example, 20 units are removed and 20 added: a 4-unit stroke
+therefore changes 160 pixels in the integer-coordinate Inkscape replay.
+The native tests render overlays for all seven fixtures and verify every
+visible RGBA pixel and transparent location against the independent
+approved/delivered raster masks (invisible RGB is ignored).
+This is a scoped continuous-geometry diagnostic, not arbitrary SVG
+rendering equivalence.
