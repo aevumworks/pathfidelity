@@ -999,3 +999,45 @@ differs, 2 unavailable. No inherited parent clip rules, transformed
 children, CSS, external resources, masks, multiple children, path curves
 or general raster equivalence are inferred. Both artifacts are
 read-only and the optional approved-file pin compares exact bytes.
+
+### Merging separate clip children is not the same as changing one fill rule
+
+The [SVG clipping specification](https://www.w3.org/TR/SVG11/masking.html#ClipPathElement)
+combines separate clipping children by union. Merging their outlines
+into a compound path can instead apply a winding or parity rule across
+the outlines. Two overlapping rectangular clip children with unchanged
+coordinates make this distinction observable.
+
+| Actual Inkscape rendering at 100 × 100 | Clipped area / nontransparent pixels |
+| --- | ---: |
+| Separate path children, same direction | 4600 |
+| Separate rectangle children | 4600 |
+| Separate path children, opposite directions | 4600 |
+| Merged path, same direction and nonzero | 4600 |
+| Merged path, evenodd | 3700 |
+| Merged path, opposite directions and nonzero | 3700 |
+
+The overlap is 900 square units. The two merged negative controls
+discard exactly those 900 previously visible pixels. A separate
+translation control retains identical area but moves 70 units in and
+70 units out, which an area-only comparison misses.
+
+The [rectangular clip-coverage receipt](clip_union_receipt.py) evaluates
+the exact rational rectangular arrangement and the union of each
+child's interpreted shape. It independently compares covered regions
+and reports continuous removed and added area, not merely total area.
+
+```sh
+python -B clip_union_receipt.py approved.svg received.svg --require-approved-sha256 "$APPROVED_SHA256"
+python -B -m unittest test_clip_union_receipt -v
+```
+
+The bounded scope is one explicit user-space clip with up to 32
+axis-aligned rectangles (rectangle elements or four-corner closed
+linear path rings), within an identity viewport over an opaque
+full-viewport rectangle. Child rules are explicit/default nonzero
+or evenodd; inherited rules, transforms, CSS, other shapes and
+external resources are unavailable. The command is read-only, checks
+exact geometry coverage rather than renderer antialiasing and returns
+0 for match, 1 for difference, 2 when unavailable. The test suite
+also compares 64 arrangements to an independent integer-cell oracle.

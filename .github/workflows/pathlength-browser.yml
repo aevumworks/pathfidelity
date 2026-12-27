@@ -67,4 +67,4 @@ jobs:
           python3 -m pip install Pillow==13.0.0
       - name: Verify explicit clip rule and real raster difference
         run: |
-          python3 -B -c 'import shutil,PIL,unittest; assert shutil.which("inkscape"); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName("test_clip_rule_receipt")); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped'
+          python3 -B -c 'import shutil,PIL,unittest; assert shutil.which("inkscape"); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(["test_clip_rule_receipt","test_clip_union_receipt"])); assert r.wasSuccessful() and r.testsRun==5 and not r.skipped'

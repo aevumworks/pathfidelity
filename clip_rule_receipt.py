@@ -21,7 +21,7 @@ def number(value):
     return Fraction(value)
 
 
-def read(path):
+def read_layout(path):
     p=Path(path)
     if p.is_symlink() or not p.is_file():raise ValueError("ordinary local SVG required")
     with p.open("rb") as f:raw=f.read(1_048_577)
@@ -42,22 +42,28 @@ def read(path):
     defs,target=node
     if defs.tag!=SVG+"defs" or defs.attrib or len(defs)!=1:raise ValueError("single local clip definition required")
     cp=defs[0]
-    if cp.tag!=SVG+"clipPath" or set(cp.attrib)-{"id","clipPathUnits"} or len(cp)!=1:
-        raise ValueError("only one explicit clip child; inherited parent rules unavailable")
+    if cp.tag!=SVG+"clipPath" or set(cp.attrib)-{"id","clipPathUnits"} or not 1<=len(cp)<=32:
+        raise ValueError("explicit clip children required; inherited parent rules unavailable")
     ident=cp.get("id","")
     if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]{0,63}",ident) or cp.get("clipPathUnits","userSpaceOnUse")!="userSpaceOnUse":
         raise ValueError("explicit local user-space clip required")
-    child=cp[0]
-    if child.tag!=SVG+"path" or set(child.attrib)-{"d","clip-rule","fill-rule"} or len(child):
-        raise ValueError("single linear clip path required")
-    if any(child.get(k,"nonzero") not in RULES for k in ("clip-rule","fill-rule")):
-        raise ValueError("unsupported child rule")
     if (target.tag!=SVG+"rect" or len(target) or set(target.attrib)-{"x","y","width","height","fill","clip-path","clip-rule","fill-rule"}
         or target.get("clip-path")!=f"url(#{ident})" or number(target.get("x","0"))!=0 or number(target.get("y","0"))!=0
         or number(target.get("width"))!=w or number(target.get("height"))!=h
         or not re.fullmatch(r"#[0-9a-fA-F]{6}",target.get("fill","")) or
         any(target.get(k,"nonzero") not in RULES for k in ("clip-rule","fill-rule"))):
         raise ValueError("one opaque full-viewport clipped rectangle required")
+    return cp,(w,h),target.get("fill").lower(),hashlib.sha256(raw).hexdigest()
+
+
+def read(path):
+    cp,(w,h),fill,sha=read_layout(path)
+    if len(cp)!=1:raise ValueError("single clip child required")
+    child=cp[0]
+    if child.tag!=SVG+"path" or set(child.attrib)-{"d","clip-rule","fill-rule"} or len(child):
+        raise ValueError("single linear clip path required")
+    if any(child.get(k,"nonzero") not in RULES for k in ("clip-rule","fill-rule")):
+        raise ValueError("unsupported child rule")
     d=child.get("d","")
     if len(d)>8192 or any(len(x)>64 for x in re.findall(r"[0-9.]+",d)):raise ValueError("path budget")
     rings=parse(d)
@@ -65,8 +71,8 @@ def read(path):
         raise ValueError("clip geometry outside bounded viewport")
     rule=child.get("clip-rule","nonzero")
     area=fill_areas(rings)[rule]
-    return {"rings":rings,"rule":rule,"viewport":(w,h),"fill":target.get("fill").lower(),"area":area,
-            "sha256":hashlib.sha256(raw).hexdigest()}
+    return {"rings":rings,"rule":rule,"viewport":(w,h),"fill":fill,"area":area,
+            "sha256":sha}
 
 
 def compare(a,b):
