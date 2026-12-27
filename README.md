@@ -926,3 +926,38 @@ it performs no colour conversion. Exit 0 means the compared samples
 and selected declarations agree, 1 means difference, 2 unavailable.
 Other metadata, monitor profile, colour-managed pixel identity on
 every renderer, and non-RGB8 images are outside the accepted claim.
+
+### Identical SVG delivery can have different appearance in an image context
+
+The [native loopback replay](svg_style_context_replay.py) serves three
+fictional 32×32 SVGs to Chrome, each loaded once in an iframe and once
+as an HTML image. It records the actual served SVG SHA-256, style
+request and every pixel of the native element screenshot (all pixels
+must have the expected uniform RGBA). The external stylesheet
+is present and reachable in both cases.
+
+| Style declaration | iframe document | image |
+| --- | --- | --- |
+| External XML stylesheet | red, CSS fetched | blue, no CSS request |
+| Inline equivalent | red | red |
+| No stylesheet | blue | blue |
+
+In the [six observed cases](observed-svg-style-context.json) Chrome
+151.0.7922.34 renders the exact same external-stylesheet SVG differently;
+all 1,024 pixels change. Inline and unstyled controls agree. This is
+consistent with SVG 2's [processing modes](https://www.w3.org/TR/SVG/latest/conform.html),
+which limit external resources in image contexts; it is not a Chrome bug.
+Accept a delivered asset in its actual embedding context, rather than
+only inspecting its source or opening the SVG in a browser tab.
+For this specific static stylesheet, the inline control preserves the
+target appearance; this is not general safe CSS inlining guidance.
+
+Run locally with Chrome, ChromeDriver, Pillow and Selenium installed:
+
+```sh
+python -B svg_style_context_replay.py
+```
+
+The optional `--playwright --browser /path/to/chrome` replay needs
+Playwright instead of Selenium. No remote resources, arbitrary SVG
+inputs, disabled browser security or private files are needed.

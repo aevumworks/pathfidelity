@@ -45,3 +45,8 @@ jobs:
           python3 -B png_save_gamma_replay.py > /tmp/png-save-gamma-ci.json
           cat /tmp/png-save-gamma-ci.json
           python3 -B -c 'import json; a=json.load(open("/tmp/png-save-gamma-ci.json"))["cases"]; assert a["pillow_default"]["receipt"]["decoded_rgb_matches"] and not a["pillow_default"]["render_matches"] and a["pillow_preserved_recompressed"]["render_matches"]'
+      - name: Require actual SVG document and image context comparison
+        run: |
+          python3 -B svg_style_context_replay.py > /tmp/svg-style-context-ci.json
+          cat /tmp/svg-style-context-ci.json
+          python3 -B -c 'import json; a=json.load(open("/tmp/svg-style-context-ci.json")); b=json.load(open("observed-svg-style-context.json")); assert a["cases"]==b["cases"]'

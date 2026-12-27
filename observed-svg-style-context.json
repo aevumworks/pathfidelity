@@ -1,0 +1,65 @@
+{
+  "cases": {
+    "external_document": {
+      "rgba": [
+        210,
+        30,
+        60,
+        255
+      ],
+      "stylesheet_requested": true,
+      "svg_sha256": "53ef89eace444e961f789925b9f57b29d740a8473a8353fe0606bc23c461aa63"
+    },
+    "external_image": {
+      "rgba": [
+        30,
+        60,
+        210,
+        255
+      ],
+      "stylesheet_requested": false,
+      "svg_sha256": "53ef89eace444e961f789925b9f57b29d740a8473a8353fe0606bc23c461aa63"
+    },
+    "inline_document": {
+      "rgba": [
+        210,
+        30,
+        60,
+        255
+      ],
+      "stylesheet_requested": false,
+      "svg_sha256": "599ddc2604e42e20a850d741475440d823e9b266b32b61d25f5886f170e1e26d"
+    },
+    "inline_image": {
+      "rgba": [
+        210,
+        30,
+        60,
+        255
+      ],
+      "stylesheet_requested": false,
+      "svg_sha256": "599ddc2604e42e20a850d741475440d823e9b266b32b61d25f5886f170e1e26d"
+    },
+    "plain_document": {
+      "rgba": [
+        30,
+        60,
+        210,
+        255
+      ],
+      "stylesheet_requested": false,
+      "svg_sha256": "c4bfafee0adae52206d1dde378c0d0e014af802c7f12369516ce8b6ceb07d473"
+    },
+    "plain_image": {
+      "rgba": [
+        30,
+        60,
+        210,
+        255
+      ],
+      "stylesheet_requested": false,
+      "svg_sha256": "c4bfafee0adae52206d1dde378c0d0e014af802c7f12369516ce8b6ceb07d473"
+    }
+  },
+  "chrome": "151.0.7922.34"
+}
