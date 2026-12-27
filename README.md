@@ -961,3 +961,41 @@ python -B svg_style_context_replay.py
 The optional `--playwright --browser /path/to/chrome` replay needs
 Playwright instead of Selenium. No remote resources, arbitrary SVG
 inputs, disabled browser security or private files are needed.
+
+## A clip hole can disappear while every path coordinate stays unchanged
+
+Clipping is not fill painting. [SVG 1.1's clip-rule definition](https://www.w3.org/TR/SVG11/masking.html#ClipRuleProperty)
+applies the rule to the graphics that define the clip, not the
+referencing element. In an original 100 × 100 SVG fixture, two nested
+same-direction square rings form the sole clipping child; the target
+is one opaque full-viewport rectangle.
+
+| Explicit declaration | Continuous clip area | Nontransparent pixels (Inkscape 1.4) |
+| --- | ---: | ---: |
+| Child clip-rule=evenodd | 5500 | 5500 |
+| Same child rule, identical control | 5500 | 5500 |
+| Child fill-rule=evenodd instead | 6400 | 6400 |
+| clip-rule=evenodd only on referencing rectangle | 6400 | 6400 |
+| No clip-rule | 6400 | 6400 |
+
+All clip paths have the exact same directed coordinates, target fill and
+viewport. Both actual native render and exact-rational contour witness
+find the 900-area/pixel hole loss. The separate
+[read-only SVG receipt](clip_rule_receipt.py) checks this explicit child
+rule and the referenced geometry without running the SVG:
+
+```sh
+python -B clip_rule_receipt.py approved.svg received.svg --require-approved-sha256 "$APPROVED_SHA256"
+python -B -m unittest test_clip_rule_receipt -v
+```
+
+The input must be a single local userSpaceOnUse clip definition with
+one closed straight-line path of individually simple non-touching rings
+inside an identity viewport, and one opaque full-viewport rectangular
+target directly referencing it. It compares directed boundaries, explicit
+clip-child rule, viewport, fill and exact continuous clipped area; a
+renamed but correctly referenced clip ID is fine. Exit 0 matches, 1
+differs, 2 unavailable. No inherited parent clip rules, transformed
+children, CSS, external resources, masks, multiple children, path curves
+or general raster equivalence are inferred. Both artifacts are
+read-only and the optional approved-file pin compares exact bytes.

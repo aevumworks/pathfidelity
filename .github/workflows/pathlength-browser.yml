@@ -50,3 +50,21 @@ jobs:
           python3 -B svg_style_context_replay.py > /tmp/svg-style-context-ci.json
           cat /tmp/svg-style-context-ci.json
           python3 -B -c 'import json; a=json.load(open("/tmp/svg-style-context-ci.json")); b=json.load(open("observed-svg-style-context.json")); assert a["cases"]==b["cases"]'
+  clip-rule-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require native SVG clipping renderer
+        run: |
+          if ! command -v inkscape >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends inkscape
+          fi
+          inkscape --version
+          python3 -m pip install Pillow==13.0.0
+      - name: Verify explicit clip rule and real raster difference
+        run: |
+          python3 -B -c 'import shutil,PIL,unittest; assert shutil.which("inkscape"); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName("test_clip_rule_receipt")); assert r.wasSuccessful() and r.testsRun==2 and not r.skipped'
