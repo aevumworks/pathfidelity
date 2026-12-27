@@ -797,8 +797,19 @@ and compares against the original independent images. A swapped-order
 collision and an identical repeated instance are separate controls.
 The latter may duplicate an ID without changing pixels. A duplicate
 ID is a structural observation, not necessarily a visual mismatch.
+The first native Chrome 159.0.8154.58 [run](https://github.com/aevumworks/pathfidelity/actions/runs/52040266208)
+produced exact standalone controls, and the equal-basename and
+normalized-basename inline cases each changed all 576 pixels of the
+second region; the explicit namespaces matched both regions. However,
+our initial swapped/repeated controls reused reference crops from the
+other screen position. The identical repeated control unexpectedly
+differed by 132 pixels, so the gate failed. We retain the
+[initial observations](inline-ids-initial-observed.json) rather than
+discarding the failure. The corrected experimental design renders the
+reference asset at each exact target position and records position-only
+differences separately, with an additional identical-artwork,
+distinct-instance-ID control. These corrected results are pending.
 The capture is limited to simple gradient-fill references, not
 arbitrary SVG/CSS/ARIA/JavaScript namespacing or all browser behavior.
-The browser result must be measured before claiming visual differences.
 See [SVGO cleanupIds guidance](https://svgo.dev/docs/plugins/cleanupIds/)
 for the independent-optimization collision warning.

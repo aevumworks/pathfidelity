@@ -54,19 +54,31 @@ def replay(captured):
                     pixels,ids=render(svgs,inline)
                     rows.append({"variant":name,"inline":inline,"id_counts":ids,
                                  "changed_pixels":[differences(p,r) for p,r in zip(pixels,original)]})
+            # Moving an otherwise identical gradient across the screenshot can
+            # change decoded RGB samples. Render source controls at each exact
+            # destination position rather than reusing/reversing a crop.
+            swapped_reference,_=render(list(reversed(variants["source"])),False)
+            repeated_reference,_=render([variants["source"][0]]*2,False)
+            red=variants["explicit_prefix"][0]
+            independent_red=red.replace("light-badge__a","second-badge__a")
             for name,svgs,reference in (
-                ("swapped_default",list(reversed(variants["default_prefix"])),list(reversed(original))),
-                ("repeated_explicit_identical",[variants["explicit_prefix"][0]]*2,[original[0]]*2)):
-                pixels,ids=render(svgs,True)
-                rows.append({"variant":name,"inline":True,"id_counts":ids,
-                             "changed_pixels":[differences(p,r) for p,r in zip(pixels,reference)]})
-            result={"browser":driver.capabilities["browserVersion"],"rows":rows}
+                ("swapped_default",list(reversed(variants["default_prefix"])),swapped_reference),
+                ("repeated_explicit_identical",[red]*2,repeated_reference),
+                ("repeated_unique_identical",[red,independent_red],repeated_reference)):
+                for inline in (False,True):
+                    pixels,ids=render(svgs,inline)
+                    rows.append({"variant":name,"inline":inline,"id_counts":ids,
+                                 "changed_pixels":[differences(p,r) for p,r in zip(pixels,reference)]})
+            result={"browser":driver.capabilities["browserVersion"],"rows":rows,
+                    "source_position_changed_pixels":{
+                        "blue_right_to_left":differences(original[1],swapped_reference[0]),
+                        "red_left_to_right":differences(original[0],repeated_reference[1])}}
     return result
 
 
 def verify(result):
     rows={(r["variant"],r["inline"]):r for r in result["rows"]}
-    assert len(rows)==len(result["rows"])==10
+    assert len(rows)==len(result["rows"])==14
     for name in ("source","default_prefix","explicit_prefix","normalized_basename"):
         standalone=rows[(name,False)]
         assert standalone["changed_pixels"]==[0,0] and not standalone["id_counts"]
@@ -77,8 +89,13 @@ def verify(result):
         else:
             assert sorted(inline["id_counts"].values())==[1,1]
             assert inline["changed_pixels"]==[0,0]
+    for name in ("swapped_default","repeated_explicit_identical","repeated_unique_identical"):
+        standalone=rows[(name,False)]
+        assert standalone["changed_pixels"]==[0,0] and not standalone["id_counts"]
     repeated=rows[("repeated_explicit_identical",True)]
     assert list(repeated["id_counts"].values())==[2] and repeated["changed_pixels"]==[0,0]
+    unique=rows[("repeated_unique_identical",True)]
+    assert sorted(unique["id_counts"].values())==[1,1] and unique["changed_pixels"]==[0,0]
     swapped=rows[("swapped_default",True)]
     assert list(swapped["id_counts"].values())==[2] and max(swapped["changed_pixels"])>0
 

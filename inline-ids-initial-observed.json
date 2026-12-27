@@ -1,0 +1,109 @@
+{
+  "browser": "159.0.8154.58",
+  "rows": [
+    {
+      "changed_pixels": [
+        0,
+        0
+      ],
+      "id_counts": {},
+      "inline": false,
+      "variant": "source"
+    },
+    {
+      "changed_pixels": [
+        0,
+        0
+      ],
+      "id_counts": {
+        "blue-gradient": 1,
+        "red-gradient": 1
+      },
+      "inline": true,
+      "variant": "source"
+    },
+    {
+      "changed_pixels": [
+        0,
+        0
+      ],
+      "id_counts": {},
+      "inline": false,
+      "variant": "default_prefix"
+    },
+    {
+      "changed_pixels": [
+        0,
+        576
+      ],
+      "id_counts": {
+        "badge_svg__a": 2
+      },
+      "inline": true,
+      "variant": "default_prefix"
+    },
+    {
+      "changed_pixels": [
+        0,
+        0
+      ],
+      "id_counts": {},
+      "inline": false,
+      "variant": "explicit_prefix"
+    },
+    {
+      "changed_pixels": [
+        0,
+        0
+      ],
+      "id_counts": {
+        "dark-badge__a": 1,
+        "light-badge__a": 1
+      },
+      "inline": true,
+      "variant": "explicit_prefix"
+    },
+    {
+      "changed_pixels": [
+        0,
+        0
+      ],
+      "id_counts": {},
+      "inline": false,
+      "variant": "normalized_basename"
+    },
+    {
+      "changed_pixels": [
+        0,
+        576
+      ],
+      "id_counts": {
+        "foo_bar_svg__a": 2
+      },
+      "inline": true,
+      "variant": "normalized_basename"
+    },
+    {
+      "changed_pixels": [
+        120,
+        576
+      ],
+      "id_counts": {
+        "badge_svg__a": 2
+      },
+      "inline": true,
+      "variant": "swapped_default"
+    },
+    {
+      "changed_pixels": [
+        0,
+        132
+      ],
+      "id_counts": {
+        "light-badge__a": 2
+      },
+      "inline": true,
+      "variant": "repeated_explicit_identical"
+    }
+  ]
+}
