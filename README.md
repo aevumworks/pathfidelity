@@ -1065,3 +1065,49 @@ JSON receipt remains unchanged. The image is a continuous geometric
 difference, not the source artwork or a perceptual renderer comparison.
 An equal-area translation also reveals both loss and gain: real Inkscape
 rendering of the generated overlay counts 70 red and 70 blue pixels.
+
+## Percentage dash lengths depend on the nested viewport
+
+A horizontal path can retain the same continuous geometry, stroke width,
+outer canvas and coordinates after an SVG viewport changes. Yet percentage
+dash lengths are relative to the normalized diagonal of the current viewport,
+not the path length. The [SVG stroke-dashing specification](https://www.w3.org/TR/SVG2/painting.html#StrokeDashing)
+defines this percentage basis. The new exact local receipt compares the
+resolved dash and gap, offset and painted intervals:
+
+```sh
+python -B viewport_dash_receipt.py approved.svg delivered.svg
+```
+
+One synthetic 80-unit black horizontal path with a 4-unit butt stroke was
+rendered in actual Inkscape 1.4 at an unchanged 160 × 160 root size. The
+reference nested viewport is 100 × 100, dash/gap 10% and offset 0.
+
+| Delivery | Resolved dash/gap | Removed/added centerline length | Differing RGBA pixels |
+| --- | --- | --- | ---: |
+| 140 × 20 viewport, same percentages | 10/10 | 0/0 | 0 |
+| 140 × 140 viewport, same percentages | 14/14 | 16/18 | 136 |
+| 140 × 140, absolute 10/10 | 10/10 | 0/0 | 0 |
+| 100 × 100, offset 5% | 10/10 | 20/20 | 160 |
+| 140 × 140, absolute 10/10 and offset 5 | 10/10 | 20/20 | 160 |
+| Full-period offset | 10/10 | 0/0 | 0 |
+
+The 140 × 20 viewport has the same normalized diagonal as 100 × 100.
+The five-unit phase shift changes placement with the same total painted
+length. Both an equivalent absolute declaration and an equivalent
+percentage basis are accepted. Two offset representations render the
+same full raster despite different viewport and declaration syntax.
+
+The scope is deliberately exact and narrow: one root canvas, one nested
+literal viewport (no viewBox, transforms, CSS or inherited paint), one
+canonical increasing horizontal M/H path, black opaque butt stroke,
+two positive dash/gap lengths, signed offset, no clipping. Percentage
+resolution requires an exactly rational normalized diagonal; otherwise
+the receipt returns 2 (unavailable). It compares 1-D visible stroke
+intervals only, not arbitrary SVG or raster equivalence. The actual
+native replay independently checks each fully painted column and every
+differing RGBA pixel on these integer-coordinate fixtures.
+
+```sh
+python -B -m unittest test_viewport_dash_receipt -v
+```
