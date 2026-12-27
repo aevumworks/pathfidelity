@@ -773,3 +773,32 @@ and validate an embedded-image export. Do not treat exit 0, SVG digest,
 or resource length as proof of raster fidelity.
 
 The companion [PackReceipt direct SVG image manifest review](https://github.com/aevumworks/packreceipt/blob/7226e417aeded7c8e7ef3647b37d1599b8709d8d/examples/SVG-IMAGE-MANIFEST-REVIEW.md) turns this into a scoped delivery check using independently approved SVG and resource receipts, with no URI fetching. Its three new checks ran successfully on Linux and Windows in [hosted CI](https://github.com/aevumworks/packreceipt/actions/runs/51990488563). It verifies recorded file identity, not rendered pixels or general SVG dependencies.
+
+### Inline SVG namespace replay (browser verification)
+
+Two separately optimized assets can retain correct local references
+but share an ID when used inline in one HTML document. The actual pinned
+SVGO 4.0.0 `cleanupIds` + `prefixIds` capture uses two authored 24×24
+gradients. Equal basenames `light/badge.svg`, `dark/badge.svg` produce
+`badge_svg__a` for both; distinct basenames `foo.bar.svg`, `foo_bar.svg`
+also collide after normalization. Explicit distinct prefixes keep the
+definitions and their fill references paired.
+
+```sh
+npm install --no-save --ignore-scripts svgo@4.0.0
+node capture_svgo_inline_ids.mjs > capture.json
+python -m pip install selenium==4.37.0 Pillow==13.0.0
+python -B replay_inline_ids_browser.py capture.json
+```
+
+The browser gate tests separate `img` renders versus inline rendering,
+captures both 24×24 screenshot regions and live document ID counts,
+and compares against the original independent images. A swapped-order
+collision and an identical repeated instance are separate controls.
+The latter may duplicate an ID without changing pixels. A duplicate
+ID is a structural observation, not necessarily a visual mismatch.
+The capture is limited to simple gradient-fill references, not
+arbitrary SVG/CSS/ARIA/JavaScript namespacing or all browser behavior.
+The browser result must be measured before claiming visual differences.
+See [SVGO cleanupIds guidance](https://svgo.dev/docs/plugins/cleanupIds/)
+for the independent-optimization collision warning.

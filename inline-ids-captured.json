@@ -1,0 +1,54 @@
+{
+  "variants": {
+    "source": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><defs><linearGradient id=\"red-gradient\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e01818\"/><stop offset=\"1\" stop-color=\"#ff9020\"/></linearGradient></defs><rect width=\"24\" height=\"24\" fill=\"url(#red-gradient)\"/></svg>",
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><defs><linearGradient id=\"blue-gradient\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#193dd7\"/><stop offset=\"1\" stop-color=\"#00beda\"/></linearGradient></defs><rect width=\"24\" height=\"24\" fill=\"url(#blue-gradient)\"/></svg>"
+    ],
+    "default_prefix": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><defs><linearGradient id=\"badge_svg__a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e01818\"/><stop offset=\"1\" stop-color=\"#ff9020\"/></linearGradient></defs><rect width=\"24\" height=\"24\" fill=\"url(#badge_svg__a)\"/></svg>",
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><defs><linearGradient id=\"badge_svg__a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#193dd7\"/><stop offset=\"1\" stop-color=\"#00beda\"/></linearGradient></defs><rect width=\"24\" height=\"24\" fill=\"url(#badge_svg__a)\"/></svg>"
+    ],
+    "explicit_prefix": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><defs><linearGradient id=\"light-badge__a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e01818\"/><stop offset=\"1\" stop-color=\"#ff9020\"/></linearGradient></defs><rect width=\"24\" height=\"24\" fill=\"url(#light-badge__a)\"/></svg>",
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><defs><linearGradient id=\"dark-badge__a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#193dd7\"/><stop offset=\"1\" stop-color=\"#00beda\"/></linearGradient></defs><rect width=\"24\" height=\"24\" fill=\"url(#dark-badge__a)\"/></svg>"
+    ],
+    "normalized_basename": [
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><defs><linearGradient id=\"foo_bar_svg__a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e01818\"/><stop offset=\"1\" stop-color=\"#ff9020\"/></linearGradient></defs><rect width=\"24\" height=\"24\" fill=\"url(#foo_bar_svg__a)\"/></svg>",
+      "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><defs><linearGradient id=\"foo_bar_svg__a\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#193dd7\"/><stop offset=\"1\" stop-color=\"#00beda\"/></linearGradient></defs><rect width=\"24\" height=\"24\" fill=\"url(#foo_bar_svg__a)\"/></svg>"
+    ]
+  },
+  "ids": {
+    "source": [
+      [
+        "red-gradient"
+      ],
+      [
+        "blue-gradient"
+      ]
+    ],
+    "default_prefix": [
+      [
+        "badge_svg__a"
+      ],
+      [
+        "badge_svg__a"
+      ]
+    ],
+    "explicit_prefix": [
+      [
+        "light-badge__a"
+      ],
+      [
+        "dark-badge__a"
+      ]
+    ],
+    "normalized_basename": [
+      [
+        "foo_bar_svg__a"
+      ],
+      [
+        "foo_bar_svg__a"
+      ]
+    ]
+  }
+}

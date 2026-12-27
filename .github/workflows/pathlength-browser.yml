@@ -18,3 +18,11 @@ jobs:
           python3 -B replay_svgo_pathlength_browser.py
           python3 -B replay_non_scaling_browser.py
           python3 -B replay_rotation_origin_browser.py
+      - name: Optimize actual SVGs with pinned SVGO and render shared inline IDs
+        run: |
+          npm install --no-audit --no-fund --ignore-scripts --no-save svgo@4.0.0
+          node capture_svgo_inline_ids.mjs > /tmp/inline-ids-captured.json
+          cat /tmp/inline-ids-captured.json
+          cmp inline-ids-captured.json /tmp/inline-ids-captured.json
+          python3 -m pip install selenium==4.37.0 Pillow==13.0.0
+          python3 -B replay_inline_ids_browser.py inline-ids-captured.json
