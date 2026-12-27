@@ -839,3 +839,11 @@ The capture is limited to simple gradient-fill references, not
 arbitrary SVG/CSS/ARIA/JavaScript namespacing or all browser behavior.
 See [SVGO cleanupIds guidance](https://svgo.dev/docs/plugins/cleanupIds/)
 for the independent-optimization collision warning.
+
+**Try without installing anything:** [download the standalone HTML demo](inline-ids-demo.html)
+and open it locally in a browser. Three isolated rows show separate
+images, colliding inline identifiers, and explicit namespaces.
+The generated page uses the captured SVGs, no scripts or remote assets.
+The CI checks the exact generated file and samples the visible colors
+in all six swatches in Chrome; this enlarged demo is not the original
+24×24 exact-pixel experiment.
