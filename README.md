@@ -808,7 +808,33 @@ differed by 132 pixels, so the gate failed. We retain the
 discarding the failure. The corrected experimental design renders the
 reference asset at each exact target position and records position-only
 differences separately, with an additional identical-artwork,
-distinct-instance-ID control. These corrected results are pending.
+distinct-instance-ID control.
+
+The [corrected run](https://github.com/aevumworks/pathfidelity/actions/runs/52040568720)
+used the same Chrome 159.0.8154.58. The diagnostic measured **120 blue
+pixels** when comparing the same asset right to left and **132 red
+pixels** left to right. These exactly account for the initial control
+differences. With position-matched reference crops, all seven standalone
+pairs match (0/0 changed pixels); inline results are:
+
+| Actual inline case | Left changed RGB pixels | Right changed RGB pixels | Duplicate ID |
+| --- | ---: | ---: | --- |
+| Original distinct IDs | 0 | 0 | No |
+| Same basename default prefix | 0 | 576 | Yes |
+| Normalized basename collision | 0 | 576 | Yes |
+| Explicit distinct namespaces | 0 | 0 | No |
+| Swapped default-prefix order | 0 | 576 | Yes |
+| Identical repeated asset | 0 | 0 | Yes |
+| Identical artwork, distinct instance IDs | 0 | 0 | No |
+
+The [corrected observed JSON](inline-ids-observed.json) is a measured
+fixture, not a general cross-browser promise. The hosted gate reruns
+the actual optimizer and renderer; if Chrome's version is the same,
+it also compares the complete observed result. A different version
+must satisfy structural/control invariants but is not represented as
+an exact replay of the archived version. A source-path-based explicit
+namespace avoids the tested basename collision; repeat instances
+with distinct definitions still need an appropriate distinct scope.
 The capture is limited to simple gradient-fill references, not
 arbitrary SVG/CSS/ARIA/JavaScript namespacing or all browser behavior.
 See [SVGO cleanupIds guidance](https://svgo.dev/docs/plugins/cleanupIds/)

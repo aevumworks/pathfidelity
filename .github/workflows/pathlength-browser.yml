@@ -25,4 +25,7 @@ jobs:
           cat /tmp/inline-ids-captured.json
           cmp inline-ids-captured.json /tmp/inline-ids-captured.json
           python3 -m pip install selenium==4.37.0 Pillow==13.0.0
-          python3 -B replay_inline_ids_browser.py inline-ids-captured.json
+          python3 -B -m unittest test_inline_ids_browser -v
+          python3 -B replay_inline_ids_browser.py inline-ids-captured.json > /tmp/inline-ids-observed.json
+          cat /tmp/inline-ids-observed.json
+          python3 -B -c 'import json; a=json.load(open("inline-ids-observed.json")); b=json.load(open("/tmp/inline-ids-observed.json")); print("same-browser exact replay" if a["browser"]==b["browser"] else "different browser version; structural invariants only"); assert a["browser"]!=b["browser"] or a==b'
