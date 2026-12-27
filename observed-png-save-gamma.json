@@ -1,0 +1,163 @@
+{
+  "cases": {
+    "approved": {
+      "receipt": {
+        "changed_colour_chunks": [],
+        "colour_declarations_match": true,
+        "compressed_idat_matches": true,
+        "decoded_rgb_matches": true,
+        "matches": true,
+        "sample_dimensions_match": true,
+        "scope": "native_pillow_raw_rgb8_and_selected_png_colour_declarations"
+      },
+      "render_matches": true,
+      "rgba": [
+        168,
+        183,
+        202,
+        255,
+        202,
+        168,
+        122,
+        255,
+        99,
+        99,
+        99,
+        255,
+        225,
+        225,
+        225,
+        255
+      ]
+    },
+    "magick_copy": {
+      "receipt": {
+        "changed_colour_chunks": [
+          "gAMA"
+        ],
+        "colour_declarations_match": false,
+        "compressed_idat_matches": false,
+        "decoded_rgb_matches": true,
+        "matches": false,
+        "sample_dimensions_match": true,
+        "scope": "native_pillow_raw_rgb8_and_selected_png_colour_declarations"
+      },
+      "render_matches": false,
+      "rgba": [
+        100,
+        120,
+        150,
+        255,
+        150,
+        100,
+        50,
+        255,
+        32,
+        32,
+        32,
+        255,
+        192,
+        192,
+        192,
+        255
+      ]
+    },
+    "magick_strip": {
+      "receipt": {
+        "changed_colour_chunks": [
+          "gAMA"
+        ],
+        "colour_declarations_match": false,
+        "compressed_idat_matches": false,
+        "decoded_rgb_matches": true,
+        "matches": false,
+        "sample_dimensions_match": true,
+        "scope": "native_pillow_raw_rgb8_and_selected_png_colour_declarations"
+      },
+      "render_matches": false,
+      "rgba": [
+        100,
+        120,
+        150,
+        255,
+        150,
+        100,
+        50,
+        255,
+        32,
+        32,
+        32,
+        255,
+        192,
+        192,
+        192,
+        255
+      ]
+    },
+    "pillow_default": {
+      "receipt": {
+        "changed_colour_chunks": [
+          "gAMA"
+        ],
+        "colour_declarations_match": false,
+        "compressed_idat_matches": true,
+        "decoded_rgb_matches": true,
+        "matches": false,
+        "sample_dimensions_match": true,
+        "scope": "native_pillow_raw_rgb8_and_selected_png_colour_declarations"
+      },
+      "render_matches": false,
+      "rgba": [
+        100,
+        120,
+        150,
+        255,
+        150,
+        100,
+        50,
+        255,
+        32,
+        32,
+        32,
+        255,
+        192,
+        192,
+        192,
+        255
+      ]
+    },
+    "pillow_preserved_recompressed": {
+      "receipt": {
+        "changed_colour_chunks": [],
+        "colour_declarations_match": true,
+        "compressed_idat_matches": false,
+        "decoded_rgb_matches": true,
+        "matches": true,
+        "sample_dimensions_match": true,
+        "scope": "native_pillow_raw_rgb8_and_selected_png_colour_declarations"
+      },
+      "render_matches": true,
+      "rgba": [
+        168,
+        183,
+        202,
+        255,
+        202,
+        168,
+        122,
+        255,
+        99,
+        99,
+        99,
+        255,
+        225,
+        225,
+        225,
+        255
+      ]
+    }
+  },
+  "chrome": "151.0.7922.34",
+  "imagemagick": "Version: ImageMagick 7.1.1-43 Q16 x86_64 22550 https://imagemagick.org",
+  "pillow": "13.0.0"
+}

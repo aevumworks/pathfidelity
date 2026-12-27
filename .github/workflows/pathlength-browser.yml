@@ -39,3 +39,9 @@ jobs:
           python3 -B png_gamma_replay.py > /tmp/png-gamma-ci.json
           cat /tmp/png-gamma-ci.json
           python3 -B -c 'import json; a=json.load(open("/tmp/png-gamma-ci.json")); b=json.load(open("observed-png-gamma.json")); assert a["raw_rgb"]==b["raw_rgb"] and a["receipts"]==b["receipts"] and a["linear_browser_changed_pixels"]>0'
+      - name: Reproduce actual Pillow PNG resave and native browser colour change
+        run: |
+          python3 -B -m unittest test_png_sample_receipt -v
+          python3 -B png_save_gamma_replay.py > /tmp/png-save-gamma-ci.json
+          cat /tmp/png-save-gamma-ci.json
+          python3 -B -c 'import json; a=json.load(open("/tmp/png-save-gamma-ci.json"))["cases"]; assert a["pillow_default"]["receipt"]["decoded_rgb_matches"] and not a["pillow_default"]["render_matches"] and a["pillow_preserved_recompressed"]["render_matches"]'

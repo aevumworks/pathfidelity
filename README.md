@@ -887,3 +887,42 @@ decode arbitrary PNGs, validate embedded colour profiles, establish
 pixel equivalence across different compressions, compare ignored
 metadata, or assert that equal declarations imply equal display
 appearance.
+
+### Real PNG save pipelines: samples preserved, appearance lost
+
+The [Pillow PNG save options](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#png)
+include explicit ancillary metadata. [ImageMagick documents](https://imagemagick.org/command-line-options/#strip)
+that stripping can remove colour declarations. The
+[actual save replay](png_save_gamma_replay.py) starts with the invented
+linear PNG above and writes it through real Pillow 13.0.0 and
+ImageMagick 7.1.1-43. Their outputs are embedded in SVG and decoded by
+native Chrome 151. The [observations](observed-png-save-gamma.json)
+distinguish raw sample bytes, compressed IDAT bytes, declared colour
+metadata, and actual canvas samples:
+
+| Tested pipeline | Same raw RGB | Same IDAT | Same selected colour declarations | Same Chrome RGBA |
+| --- | --- | --- | --- | --- |
+| Pillow default save | yes | yes | no | no |
+| Pillow explicit gAMA, compression 0 | yes | no | yes | yes |
+| ImageMagick PNG24 write | yes | no | no | no |
+| ImageMagick PNG24 with strip | yes | no | no | no |
+
+These are the observed settings and fixture, not universal claims about
+versions or all images. The explicit metadata control is appropriate
+for this deliberately known gamma; do not invent or copy a gamma tag
+onto arbitrary image samples without independent approval.
+
+```sh
+python -B png_sample_receipt.py approved.png received.png
+python -B png_save_gamma_replay.py
+python -B png_save_gamma_replay.py --magick magick
+```
+
+The new optional Pillow receipt accepts opaque noninterlaced RGB8 PNGs
+up to 4096 per axis and four million pixels (same bounded CRC checks as
+the chunk receipt). It compares decoded raw RGB identity and selected
+colour declaration identity independently of compressed stream identity;
+it performs no colour conversion. Exit 0 means the compared samples
+and selected declarations agree, 1 means difference, 2 unavailable.
+Other metadata, monitor profile, colour-managed pixel identity on
+every renderer, and non-RGB8 images are outside the accepted claim.
