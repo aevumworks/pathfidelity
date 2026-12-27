@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img">
+<title>Exact clipped-region difference</title>
+<desc>Teal: common. Red: removed 900 square units. Blue: added 0 square units. Geometry only.</desc>
+<path id="common" fill="#0f766e" fill-rule="nonzero" d="M10 10H40V30H10Z M10 30H40V60H10Z M40 10H70V30H40Z M40 60H70V80H40Z M70 30H90V60H70Z M70 60H90V80H70Z"/>
+<path id="removed" fill="#dc2626" fill-rule="nonzero" d="M40 30H70V60H40Z"/>
+</svg>

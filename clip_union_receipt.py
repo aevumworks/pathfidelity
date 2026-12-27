@@ -7,7 +7,7 @@ import re
 import xml.etree.ElementTree as ET
 
 from clip_rule_receipt import SVG,RULES,number,read_layout
-from pathsyntax import parse
+from pathsyntax import parse,decimal_token
 
 
 def rectangle_ring(ring):
@@ -55,20 +55,25 @@ def covered(children,x,y):
     return False
 
 
-def compare(a,b):
+def coverage_cells(a,b):
     all_rects=[rect for doc in (a,b) for _,rects in doc["children"] for rect in rects]
     xs=sorted({x for row in all_rects for x in (row[0],row[2])})
     ys=sorted({y for row in all_rects for y in (row[1],row[3])})
-    area_a=area_b=removed=added=Fraction(0)
     for x0,x1 in zip(xs,xs[1:]):
         for y0,y1 in zip(ys,ys[1:]):
             x,y=(x0+x1)/2,(y0+y1)/2
             left,right=covered(a["children"],x,y),covered(b["children"],x,y)
-            size=(x1-x0)*(y1-y0)
-            if left:area_a+=size
-            if right:area_b+=size
-            if left and not right:removed+=size
-            if right and not left:added+=size
+            if left or right:yield x0,y0,x1,y1,left,right
+
+
+def compare(a,b):
+    area_a=area_b=removed=added=Fraction(0)
+    for x0,y0,x1,y1,left,right in coverage_cells(a,b):
+        size=(x1-x0)*(y1-y0)
+        if left:area_a+=size
+        if right:area_b+=size
+        if left and not right:removed+=size
+        if right and not left:added+=size
     viewport=a["viewport"]==b["viewport"];fill=a["fill"]==b["fill"]
     return {"matches":viewport and fill and not(removed or added),
             "same_viewport":viewport,"same_opaque_fill":fill,
@@ -78,16 +83,44 @@ def compare(a,b):
             "approved_sha256":a["sha256"],"received_sha256":b["sha256"]}
 
 
+def render_diff(a,b,result):
+    """Safe standalone geometry overlay, not a rendering of the source SVG."""
+    width=decimal_token(max(a["viewport"][0],b["viewport"][0]))
+    height=decimal_token(max(a["viewport"][1],b["viewport"][1]))
+    paths={"common":[],"removed":[],"added":[]}
+    for x0,y0,x1,y1,left,right in coverage_cells(a,b):
+        kind="common" if left and right else "removed" if left else "added"
+        x0,y0,x1,y1=map(decimal_token,(x0,y0,x1,y1))
+        # Identically wound, disjoint rectangular cells combine with
+        # nonzero fill; no source XML/style/script is embedded.
+        paths[kind].append(f"M{x0} {y0}H{x1}V{y1}H{x0}Z")
+    colors={"common":"#0f766e","removed":"#dc2626","added":"#2563eb"}
+    parts=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
+           '<title>Exact clipped-region difference</title>',
+           f'<desc>Teal: common. Red: removed {result["removed_area"]} square units. Blue: added {result["added_area"]} square units. Geometry only.</desc>']
+    for kind in ("common","removed","added"):
+        if paths[kind]:
+            parts.append(f'<path id="{kind}" fill="{colors[kind]}" fill-rule="nonzero" d="{" ".join(paths[kind])}"/>')
+    parts.append("</svg>")
+    return ("\n".join(parts)+"\n").encode("utf8")
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("approved",type=Path);p.add_argument("received",type=Path)
     p.add_argument("--require-approved-sha256")
+    p.add_argument("--diff-svg",type=Path,help="new standalone geometry difference SVG; never overwrites")
     a=p.parse_args()
     try:
         old=read(a.approved)
         if a.require_approved_sha256 is not None and a.require_approved_sha256!=old["sha256"]:
             raise ValueError("approved hash mismatch")
-        r=compare(old,read(a.received))
+        received=read(a.received)
+        r=compare(old,received)
+        if a.diff_svg is not None:
+            if a.diff_svg.suffix.lower()!=".svg":raise ValueError("new SVG output required")
+            overlay=render_diff(old,received,r)
+            with a.diff_svg.open("xb") as f:f.write(overlay)
     except (OSError,ValueError,UnicodeError,ET.ParseError,RecursionError):
         p.exit(2,"Clip union evidence unavailable\n")
     print(json.dumps(r,sort_keys=True));return int(not r["matches"])

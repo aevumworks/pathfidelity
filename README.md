@@ -1041,3 +1041,27 @@ external resources are unavailable. The command is read-only, checks
 exact geometry coverage rather than renderer antialiasing and returns
 0 for match, 1 for difference, 2 when unavailable. The test suite
 also compares 64 arrangements to an independent integer-cell oracle.
+
+#### See the changed region, not just a number
+
+The same receipt optionally creates a standalone SVG overlay of the exact
+rectangular difference. Teal shows the common region, red the removed
+region and blue the added region. It embeds only newly generated geometry
+and fixed text, never the original SVG's XML, styling, links or scripts.
+
+![Exact clip coverage report: common teal, lost overlap red](examples/clip-coverage-diff.svg)
+
+Download the invented [approved clip](examples/clip-coverage-approved.svg)
+and [merged candidate](examples/clip-coverage-candidate.svg) to try it:
+
+```sh
+python -B clip_union_receipt.py examples/clip-coverage-approved.svg examples/clip-coverage-candidate.svg --diff-svg report.svg
+```
+
+The exit code is 1 because the exact approved coverage differs, but the
+report is still written. The output must be a new .svg path; existing
+files (including either input) are never overwritten. The original
+JSON receipt remains unchanged. The image is a continuous geometric
+difference, not the source artwork or a perceptual renderer comparison.
+An equal-area translation also reveals both loss and gain: real Inkscape
+rendering of the generated overlay counts 70 red and 70 blue pixels.

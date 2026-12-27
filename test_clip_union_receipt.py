@@ -70,6 +70,50 @@ class ClipUnionTests(unittest.TestCase):
                     self.assertEqual(int(r["removed_area"]),len(expected-actual))
                     self.assertEqual(int(r["added_area"]),len(actual-expected))
 
+    def test_report_generated_example_and_no_overwrite(self):
+        examples=Path(__file__).with_name("examples")
+        a=examples/"clip-coverage-approved.svg";b=examples/"clip-coverage-candidate.svg"
+        expected=examples/"clip-coverage-diff.svg"
+        before=(a.read_bytes(),b.read_bytes(),expected.read_bytes())
+        cli=str(Path(__file__).with_name("clip_union_receipt.py"))
+        pin=hashlib.sha256(before[0]).hexdigest()
+        with TemporaryDirectory() as tmp:
+            out=Path(tmp)/"report.svg"
+            cmd=[sys.executable,cli,str(a),str(b),"--require-approved-sha256",pin,"--diff-svg",str(out)]
+            r=subprocess.run(cmd,capture_output=True,timeout=15)
+            self.assertEqual(r.returncode,1,r.stderr)
+            self.assertEqual(out.read_bytes(),before[2])
+            self.assertEqual(json.loads(r.stdout)["removed_area"],"900")
+            self.assertEqual(subprocess.run(cmd,capture_output=True,timeout=15).returncode,2)
+            self.assertEqual(out.read_bytes(),before[2])
+            self.assertEqual(subprocess.run(cmd[:-1]+[str(a)],capture_output=True,timeout=15).returncode,2)
+            wrong=Path(tmp)/"wrong-pin.svg"
+            self.assertEqual(subprocess.run(cmd[:-3]+["0"*64,"--diff-svg",str(wrong)],capture_output=True,timeout=15).returncode,2)
+            self.assertFalse(wrong.exists())
+        self.assertEqual(before,(a.read_bytes(),b.read_bytes(),expected.read_bytes()))
+
+    @unittest.skipUnless(shutil.which("inkscape") and importlib.util.find_spec("PIL"),"native Inkscape and Pillow required")
+    def test_native_report_colors_correspond_to_region_differences(self):
+        from PIL import Image
+        from collections import Counter
+        from clip_union_receipt import render_diff
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp);old=root/"old.svg";fixture(old,CASES["separate"][0])
+            examples=[(CASES["merged_evenodd"][0],(3700,900,0)),
+                    ('<rect x="11" y="10" width="60" height="50"/><rect x="41" y="30" width="50" height="50"/>',(4530,70,70))]
+            colors=[(15,118,110,255),(220,38,38,255),(37,99,235,255)]
+            for i,(children,expected) in enumerate(examples):
+                p=root/f"input{i}.svg";fixture(p,children)
+                a,b=read(old),read(p)
+                diff=root/f"diff{i}.svg";diff.write_bytes(render_diff(a,b,compare(a,b)))
+                png=diff.with_suffix(".png")
+                subprocess.run(["inkscape",str(diff),"--export-filename="+str(png)],check=True,capture_output=True,timeout=30)
+                with Image.open(png) as im:
+                    data=im.convert("RGBA").tobytes()
+                actual=Counter(tuple(data[j:j+4]) for j in range(0,len(data),4))
+                self.assertEqual(tuple(actual[color] for color in colors),expected)
+            print("Actual overlay render: overlap loss 900 red; equal-area move 70 red and 70 blue")
+
     @unittest.skipUnless(shutil.which("inkscape") and importlib.util.find_spec("PIL"),"native Inkscape and Pillow required")
     def test_native_union_vs_compound_winding(self):
         from PIL import Image
