@@ -1,0 +1,386 @@
+{
+  "decisions": [
+    {
+      "halved": {
+        "dtype": "uint8",
+        "edges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "shape": [
+          5,
+          32
+        ]
+      },
+      "id": "optimized-off.extreme-l2",
+      "ipp_enabled": false,
+      "native": {
+        "dtype": "uint8",
+        "edges": [],
+        "shape": [
+          5,
+          32
+        ]
+      }
+    },
+    {
+      "halved": {
+        "dtype": "uint8",
+        "edges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "shape": [
+          5,
+          32
+        ]
+      },
+      "id": "optimized-off.extreme-l1",
+      "ipp_enabled": false,
+      "native": {
+        "dtype": "uint8",
+        "edges": [],
+        "shape": [
+          5,
+          32
+        ]
+      }
+    },
+    {
+      "halved": {
+        "dtype": "uint8",
+        "edges": [],
+        "shape": [
+          5,
+          32
+        ]
+      },
+      "id": "optimized-off.tie-l2",
+      "ipp_enabled": false,
+      "native": {
+        "dtype": "uint8",
+        "edges": [],
+        "shape": [
+          5,
+          32
+        ]
+      }
+    },
+    {
+      "halved": {
+        "dtype": "uint8",
+        "edges": [],
+        "shape": [
+          5,
+          32
+        ]
+      },
+      "id": "optimized-off.zero",
+      "ipp_enabled": false,
+      "native": {
+        "dtype": "uint8",
+        "edges": [],
+        "shape": [
+          5,
+          32
+        ]
+      }
+    },
+    {
+      "halved": {
+        "dtype": "uint8",
+        "edges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "shape": [
+          5,
+          32
+        ]
+      },
+      "id": "optimized-off.ordinary",
+      "ipp_enabled": false,
+      "native": {
+        "dtype": "uint8",
+        "edges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "shape": [
+          5,
+          32
+        ]
+      }
+    },
+    {
+      "halved": {
+        "dtype": "uint8",
+        "edges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "shape": [
+          5,
+          32
+        ]
+      },
+      "id": "optimized-ipp.extreme-l2",
+      "ipp_enabled": true,
+      "native": {
+        "dtype": "uint8",
+        "edges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "shape": [
+          5,
+          32
+        ]
+      }
+    },
+    {
+      "halved": {
+        "dtype": "uint8",
+        "edges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "shape": [
+          5,
+          32
+        ]
+      },
+      "id": "optimized-ipp.extreme-l1",
+      "ipp_enabled": true,
+      "native": {
+        "dtype": "uint8",
+        "edges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "shape": [
+          5,
+          32
+        ]
+      }
+    },
+    {
+      "halved": {
+        "dtype": "uint8",
+        "edges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "shape": [
+          5,
+          32
+        ]
+      },
+      "id": "optimized-ipp.tie-l2",
+      "ipp_enabled": true,
+      "native": {
+        "dtype": "uint8",
+        "edges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "shape": [
+          5,
+          32
+        ]
+      }
+    },
+    {
+      "halved": {
+        "dtype": "uint8",
+        "edges": [],
+        "shape": [
+          5,
+          32
+        ]
+      },
+      "id": "optimized-ipp.zero",
+      "ipp_enabled": true,
+      "native": {
+        "dtype": "uint8",
+        "edges": [],
+        "shape": [
+          5,
+          32
+        ]
+      }
+    },
+    {
+      "halved": {
+        "dtype": "uint8",
+        "edges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "shape": [
+          5,
+          32
+        ]
+      },
+      "id": "optimized-ipp.ordinary",
+      "ipp_enabled": true,
+      "native": {
+        "dtype": "uint8",
+        "edges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "shape": [
+          5,
+          32
+        ]
+      }
+    },
+    {
+      "halved": {
+        "dtype": "uint8",
+        "edges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "shape": [
+          5,
+          32
+        ]
+      },
+      "id": "optimized-noipp.extreme-l2",
+      "ipp_enabled": false,
+      "native": {
+        "dtype": "uint8",
+        "edges": [],
+        "shape": [
+          5,
+          32
+        ]
+      }
+    },
+    {
+      "halved": {
+        "dtype": "uint8",
+        "edges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "shape": [
+          5,
+          32
+        ]
+      },
+      "id": "optimized-noipp.extreme-l1",
+      "ipp_enabled": false,
+      "native": {
+        "dtype": "uint8",
+        "edges": [],
+        "shape": [
+          5,
+          32
+        ]
+      }
+    },
+    {
+      "halved": {
+        "dtype": "uint8",
+        "edges": [],
+        "shape": [
+          5,
+          32
+        ]
+      },
+      "id": "optimized-noipp.tie-l2",
+      "ipp_enabled": false,
+      "native": {
+        "dtype": "uint8",
+        "edges": [],
+        "shape": [
+          5,
+          32
+        ]
+      }
+    },
+    {
+      "halved": {
+        "dtype": "uint8",
+        "edges": [],
+        "shape": [
+          5,
+          32
+        ]
+      },
+      "id": "optimized-noipp.zero",
+      "ipp_enabled": false,
+      "native": {
+        "dtype": "uint8",
+        "edges": [],
+        "shape": [
+          5,
+          32
+        ]
+      }
+    },
+    {
+      "halved": {
+        "dtype": "uint8",
+        "edges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "shape": [
+          5,
+          32
+        ]
+      },
+      "id": "optimized-noipp.ordinary",
+      "ipp_enabled": false,
+      "native": {
+        "dtype": "uint8",
+        "edges": [
+          [
+            2,
+            16
+          ]
+        ],
+        "shape": [
+          5,
+          32
+        ]
+      }
+    }
+  ],
+  "plan_sha256": "fe042b27c8f305312abeb80dccd680aea0eb81970a4a60a3539dae3f284546d2",
+  "schema": "canny-isolated-output-v1"
+}

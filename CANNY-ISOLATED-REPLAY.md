@@ -69,3 +69,25 @@ reports: [4.14.0](canny-4.14.json), [5.1.0](canny-5.1.json).
 Native counts can depend on the CPU/backend dispatch, so the CI
 requires the explicit IPP-off control, not an identical count of
 overflow failures on every host.
+
+## Review a complete edge roster without installing OpenCV
+
+The selected plan covers five isolated rows in each of three backend
+modes. The two actual wheel captures each match the strict reference
+in 10/15 native outputs and 14/15 exactly halved controls. A correct
+count at the wrong pixel fails as well. The reviewer checks the pinned
+plan, exact ID roster, shape, dtype and canonical nonzero coordinates,
+not the claimed provenance of a JSON capture. Actual IPP state is
+reported separately from the requested mode.
+
+```sh
+python -S -B canny_review.py examples/canny/plan.json examples/canny/observed-5.1.json --approved-sha256 fe042b27c8f305312abeb80dccd680aea0eb81970a4a60a3539dae3f284546d2
+```
+
+Exit 1 means a difference from the explicitly strict oracle (expected
+for this actual sample); 0 means all match and 2 means invalid input.
+It does not indicate that all differences violate OpenCV's specification.
+For a fresh diagnostic capture, run
+`python -B capture_canny_review.py examples/canny/plan.json > candidate.json`
+in an isolated OpenCV environment. This is for the small synthetic
+fixture, not a production-backend configuration change.

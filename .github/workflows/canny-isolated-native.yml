@@ -7,6 +7,10 @@ on:
       - replay_canny_isolated.py
       - test_canny_isolated_receipt.py
       - 'canny-*.json'
+      - canny_review.py
+      - capture_canny_review.py
+      - test_canny_review.py
+      - 'examples/canny/**'
       - .github/workflows/canny-isolated-native.yml
   pull_request:
 permissions:
@@ -25,8 +29,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_canny_isolated_receipt
+      - run: python -S -B -m unittest test_canny_isolated_receipt test_canny_review
       - run: |
           python -m pip install --no-deps "opencv-python-headless==${{ matrix.opencv }}" numpy==2.3.5
           python -B replay_canny_isolated.py > /tmp/canny.json
           python -B -c 'import json; a=json.load(open("/tmp/canny.json"))["cases"]; assert sum(x["cases"] for x in a.values())==1944; assert all(not x["ipp_enabled"] and x["scaled_mismatch"]==0 for k,x in a.items() if k.startswith(("optimized-off/","optimized-noipp/"))); assert all(x["scaled_mismatch"]==x["scaled_tie_mismatch"] for x in a.values())'
+          python -B capture_canny_review.py examples/canny/plan.json > /tmp/canny-review.json
+          python -S -B -c 'from canny_review import review; from rect_quad_review import read; a=review(read("examples/canny/plan.json"),"fe042b27c8f305312abeb80dccd680aea0eb81970a4a60a3539dae3f284546d2",read("/tmp/canny-review.json")); assert a["cases"]==15; assert all(x["halved"] for x in a["rows"] if not x["id"].startswith("optimized-ipp."))'

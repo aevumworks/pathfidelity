@@ -1,0 +1,140 @@
+{
+  "cases": [
+    {
+      "dx": -32768,
+      "dy": -32768,
+      "id": "optimized-off.extreme-l2",
+      "l2": true,
+      "mode": "optimized-off",
+      "threshold": 30000,
+      "width": 32
+    },
+    {
+      "dx": -32768,
+      "dy": -32768,
+      "id": "optimized-off.extreme-l1",
+      "l2": false,
+      "mode": "optimized-off",
+      "threshold": 65534,
+      "width": 32
+    },
+    {
+      "dx": -32766,
+      "dy": 0,
+      "id": "optimized-off.tie-l2",
+      "l2": true,
+      "mode": "optimized-off",
+      "threshold": 32766,
+      "width": 32
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "id": "optimized-off.zero",
+      "l2": true,
+      "mode": "optimized-off",
+      "threshold": 0,
+      "width": 32
+    },
+    {
+      "dx": 20000,
+      "dy": 20000,
+      "id": "optimized-off.ordinary",
+      "l2": false,
+      "mode": "optimized-off",
+      "threshold": 30000,
+      "width": 32
+    },
+    {
+      "dx": -32768,
+      "dy": -32768,
+      "id": "optimized-ipp.extreme-l2",
+      "l2": true,
+      "mode": "optimized-ipp",
+      "threshold": 30000,
+      "width": 32
+    },
+    {
+      "dx": -32768,
+      "dy": -32768,
+      "id": "optimized-ipp.extreme-l1",
+      "l2": false,
+      "mode": "optimized-ipp",
+      "threshold": 65534,
+      "width": 32
+    },
+    {
+      "dx": -32766,
+      "dy": 0,
+      "id": "optimized-ipp.tie-l2",
+      "l2": true,
+      "mode": "optimized-ipp",
+      "threshold": 32766,
+      "width": 32
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "id": "optimized-ipp.zero",
+      "l2": true,
+      "mode": "optimized-ipp",
+      "threshold": 0,
+      "width": 32
+    },
+    {
+      "dx": 20000,
+      "dy": 20000,
+      "id": "optimized-ipp.ordinary",
+      "l2": false,
+      "mode": "optimized-ipp",
+      "threshold": 30000,
+      "width": 32
+    },
+    {
+      "dx": -32768,
+      "dy": -32768,
+      "id": "optimized-noipp.extreme-l2",
+      "l2": true,
+      "mode": "optimized-noipp",
+      "threshold": 30000,
+      "width": 32
+    },
+    {
+      "dx": -32768,
+      "dy": -32768,
+      "id": "optimized-noipp.extreme-l1",
+      "l2": false,
+      "mode": "optimized-noipp",
+      "threshold": 65534,
+      "width": 32
+    },
+    {
+      "dx": -32766,
+      "dy": 0,
+      "id": "optimized-noipp.tie-l2",
+      "l2": true,
+      "mode": "optimized-noipp",
+      "threshold": 32766,
+      "width": 32
+    },
+    {
+      "dx": 0,
+      "dy": 0,
+      "id": "optimized-noipp.zero",
+      "l2": true,
+      "mode": "optimized-noipp",
+      "threshold": 0,
+      "width": 32
+    },
+    {
+      "dx": 20000,
+      "dy": 20000,
+      "id": "optimized-noipp.ordinary",
+      "l2": false,
+      "mode": "optimized-noipp",
+      "threshold": 30000,
+      "width": 32
+    }
+  ],
+  "schema": "canny-isolated-plan-v1"
+}
