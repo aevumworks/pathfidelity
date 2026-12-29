@@ -5,6 +5,11 @@ on:
     paths:
       - rect_quad_receipt.py
       - replay_rect_quad.py
+      - rect_quad_review.py
+      - capture_rect_quad_batch.py
+      - test_rect_quad_review.py
+      - examples/rect-quad/**
+      - .gitattributes
       - test_rect_quad_receipt.py
       - 'quad-*.json'
       - topology.py
@@ -29,3 +34,19 @@ jobs:
           python3 -m pip install "pymupdf==${{ matrix.pymupdf }}"
           python3 -B replay_rect_quad.py > /tmp/quad.json
           diff -u "quad-${{ matrix.pymupdf }}.json" /tmp/quad.json
+      - name: Verify captured plan and full native decision roster
+        run: |
+          python3 -S -B -m unittest test_rect_quad_review -v
+          python3 -B capture_rect_quad_batch.py /tmp/quad-sample --sample
+          diff -r examples/rect-quad /tmp/quad-sample
+          python3 -B capture_rect_quad_batch.py /tmp/quad-full
+          pin=$(sha256sum /tmp/quad-full/plan.json | cut -d' ' -f1)
+          test "$pin" = f93a87bf90676d1f6ae693c7c0451ebaf72160ca7f213e644815f2ba8b70187f
+          set +e
+          python3 -S -B rect_quad_review.py /tmp/quad-full/plan.json "$pin" /tmp/quad-full/native.json > /tmp/quad-native-review.json
+          rc=$?
+          set -e
+          test "$rc" = 1
+          python3 -S -B -c 'import json; r=json.load(open("/tmp/quad-native-review.json")); assert r["checked"]==300 and len(r["mismatches"])==60'
+          python3 -S -B rect_quad_review.py /tmp/quad-full/plan.json "$pin" /tmp/quad-full/native-four-corner.json
+          python3 -S -B rect_quad_review.py /tmp/quad-full/plan.json "$pin" /tmp/quad-full/oracle.json

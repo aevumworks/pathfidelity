@@ -1,0 +1,54 @@
+{
+  "decisions": [
+    {
+      "contained": false,
+      "id": "diamond-000"
+    },
+    {
+      "contained": true,
+      "id": "diamond-004"
+    },
+    {
+      "contained": false,
+      "id": "diamond-006"
+    },
+    {
+      "contained": false,
+      "id": "diamond-008"
+    },
+    {
+      "contained": false,
+      "id": "trapezoid-000"
+    },
+    {
+      "contained": false,
+      "id": "trapezoid-077"
+    },
+    {
+      "contained": false,
+      "id": "trapezoid-078"
+    },
+    {
+      "contained": true,
+      "id": "trapezoid-097"
+    },
+    {
+      "contained": true,
+      "id": "irregular-000"
+    },
+    {
+      "contained": false,
+      "id": "irregular-003"
+    },
+    {
+      "contained": false,
+      "id": "irregular-006"
+    },
+    {
+      "contained": true,
+      "id": "irregular-044"
+    }
+  ],
+  "plan_sha256": "8e827729f1eb87bf2e45487c8d886fa4829fadf002e0f7b74227061b871c4446",
+  "schema": "rect-quad-decisions-v1"
+}

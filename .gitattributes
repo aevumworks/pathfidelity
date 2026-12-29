@@ -1,0 +1,2 @@
+# Approved raw-byte plan and captured producer decisions must survive checkout.
+examples/rect-quad/*.json -text

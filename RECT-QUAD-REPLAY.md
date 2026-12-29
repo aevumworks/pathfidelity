@@ -46,3 +46,45 @@ rectangle membership decisions; equivalent Rect.quad passed all sampled cases.
 The original single issue witness is additional. Results do not establish
 universal numeric behavior, PDF rendering equivalence or arbitrary concave
 region containment. No PDF data or upstream changes are required.
+
+## Review a producer's batch without installing PyMuPDF
+
+The small captured bundle contains a plan of twelve named rectangles, real
+producer outputs and an independent exact area oracle. The sample deliberately
+includes six observed errors, so its error rate is not representative.
+
+```sh
+python -S -B rect_quad_review.py examples/rect-quad/plan.json \
+  8e827729f1eb87bf2e45487c8d886fa4829fadf002e0f7b74227061b871c4446 \
+  examples/rect-quad/native.json
+# Exit 1; six mismatches, with outside corner coordinates.
+python -S -B rect_quad_review.py examples/rect-quad/plan.json \
+  8e827729f1eb87bf2e45487c8d886fa4829fadf002e0f7b74227061b871c4446 \
+  examples/rect-quad/native-four-corner.json
+# Exit 0; 12 matched.
+```
+
+For new input, independently approve the exact plan SHA-256 before running
+the producer. The producer supplies one Boolean decision per named case and
+references that same plan digest. The reviewer ignores order but rejects
+unapproved plans, missing/duplicate/unknown IDs, malformed/unsupported
+geometry, stale plan claims, duplicate object keys, nonfinite JSON and
+non-Boolean decisions (exit 2). Inputs are bounded to 2 MiB each, 10,000
+cases and integer coordinates of magnitude at most 10^15. It does not prove
+that a producer genuinely ran a particular algorithm.
+
+Reproduce on either PyMuPDF release using
+`python -B capture_rect_quad_batch.py /tmp/rect-quad-full`.
+The full grid includes a diamond, a non-parallelogram trapezoid and an
+irregular strictly convex quad. Each real version produced 300 decisions.
+The independent reference sums the absolute triangle areas around each
+rectangle corner, checking closed inclusion without using edge signs or
+the native membership operation. Per version, the legacy Rect path gave
+60 false positives; all 300 equivalent Rect.quad decisions and all 300
+exact-receipt decisions matched the area oracle. The full captures were
+byte-identical between the two versions. The compact twelve-case sample
+can be regenerated with `--sample` and compared to the committed bytes.
+
+The CLI works on geometry supplied in the approved plan; it does not parse
+PDF content, certify arbitrary measurements, or make floating-point or
+rendering guarantees.
