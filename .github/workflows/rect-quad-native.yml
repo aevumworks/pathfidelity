@@ -1,0 +1,31 @@
+name: Native rectangle quad receipt
+on:
+  push:
+    branches: [main]
+    paths:
+      - rect_quad_receipt.py
+      - replay_rect_quad.py
+      - test_rect_quad_receipt.py
+      - 'quad-*.json'
+      - topology.py
+      - .github/workflows/rect-quad-native.yml
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        pymupdf: ['1.26.6', '2.3']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run exact checker and pinned native package
+        run: |
+          python3 -S -B -m unittest test_rect_quad_receipt -v
+          python3 -m pip install "pymupdf==${{ matrix.pymupdf }}"
+          python3 -B replay_rect_quad.py > /tmp/quad.json
+          diff -u "quad-${{ matrix.pymupdf }}.json" /tmp/quad.json

@@ -16,6 +16,8 @@ python3 -B calibrate.py --budget .0071 'M1 0L9.0049 .0049L9 9.1054L1 9.1054ZM1.0
 
 ## Evidence and counterexamples
 
+* [Exact rectangle/convex-quad containment](RECT-QUAD-REPLAY.md): two native PyMuPDF releases, 10,368 lattice comparisons; four-corner receipt detects 400 false-positive native rectangle decisions.
+
 * **Exact matched control.** At 46 ASCII path bytes, both encodings have squared
   maximum displacement `2401/50000000` and mean squared displacement
   `8233/400000000`. Yet two-decimal rounding joins the inner ring to the

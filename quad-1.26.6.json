@@ -1,0 +1,52 @@
+{
+  "cases": {
+    "axis": {
+      "contained": 441,
+      "exact_mismatch": 0,
+      "quad_false_negative": 0,
+      "quad_false_positive": 0,
+      "rect_false_negative": 0,
+      "rect_false_positive": 0,
+      "total": 1296
+    },
+    "diamond": {
+      "contained": 51,
+      "exact_mismatch": 0,
+      "quad_false_negative": 0,
+      "quad_false_positive": 0,
+      "rect_false_negative": 0,
+      "rect_false_positive": 52,
+      "total": 1296
+    },
+    "reverse": {
+      "contained": 51,
+      "exact_mismatch": 0,
+      "quad_false_negative": 0,
+      "quad_false_positive": 0,
+      "rect_false_negative": 0,
+      "rect_false_positive": 52,
+      "total": 1296
+    },
+    "shear": {
+      "contained": 29,
+      "exact_mismatch": 0,
+      "quad_false_negative": 0,
+      "quad_false_positive": 0,
+      "rect_false_negative": 0,
+      "rect_false_positive": 96,
+      "total": 1296
+    }
+  },
+  "issue_5400": {
+    "contained": false,
+    "outside_corners": [
+      [
+        -8,
+        8
+      ]
+    ],
+    "quad": false,
+    "rect": true
+  },
+  "version": "1.26.6"
+}
