@@ -1,0 +1,168 @@
+{
+  "cases": {
+    "optimized-ipp/width=32/l2=0": {
+      "cases": 108,
+      "ipp_enabled": true,
+      "native_false_negative": 0,
+      "native_false_positive": 0,
+      "native_mismatch": 0,
+      "scaled_mismatch": 0,
+      "scaled_tie_mismatch": 0
+    },
+    "optimized-ipp/width=32/l2=1": {
+      "cases": 108,
+      "ipp_enabled": true,
+      "native_false_negative": 0,
+      "native_false_positive": 4,
+      "native_mismatch": 4,
+      "scaled_mismatch": 4,
+      "scaled_tie_mismatch": 4
+    },
+    "optimized-ipp/width=5/l2=0": {
+      "cases": 108,
+      "ipp_enabled": true,
+      "native_false_negative": 0,
+      "native_false_positive": 0,
+      "native_mismatch": 0,
+      "scaled_mismatch": 0,
+      "scaled_tie_mismatch": 0
+    },
+    "optimized-ipp/width=5/l2=1": {
+      "cases": 108,
+      "ipp_enabled": true,
+      "native_false_negative": 3,
+      "native_false_positive": 4,
+      "native_mismatch": 7,
+      "scaled_mismatch": 4,
+      "scaled_tie_mismatch": 4
+    },
+    "optimized-ipp/width=65/l2=0": {
+      "cases": 108,
+      "ipp_enabled": true,
+      "native_false_negative": 0,
+      "native_false_positive": 0,
+      "native_mismatch": 0,
+      "scaled_mismatch": 0,
+      "scaled_tie_mismatch": 0
+    },
+    "optimized-ipp/width=65/l2=1": {
+      "cases": 108,
+      "ipp_enabled": true,
+      "native_false_negative": 0,
+      "native_false_positive": 4,
+      "native_mismatch": 4,
+      "scaled_mismatch": 4,
+      "scaled_tie_mismatch": 4
+    },
+    "optimized-noipp/width=32/l2=0": {
+      "cases": 108,
+      "ipp_enabled": false,
+      "native_false_negative": 23,
+      "native_false_positive": 0,
+      "native_mismatch": 23,
+      "scaled_mismatch": 0,
+      "scaled_tie_mismatch": 0
+    },
+    "optimized-noipp/width=32/l2=1": {
+      "cases": 108,
+      "ipp_enabled": false,
+      "native_false_negative": 3,
+      "native_false_positive": 0,
+      "native_mismatch": 3,
+      "scaled_mismatch": 0,
+      "scaled_tie_mismatch": 0
+    },
+    "optimized-noipp/width=5/l2=0": {
+      "cases": 108,
+      "ipp_enabled": false,
+      "native_false_negative": 0,
+      "native_false_positive": 0,
+      "native_mismatch": 0,
+      "scaled_mismatch": 0,
+      "scaled_tie_mismatch": 0
+    },
+    "optimized-noipp/width=5/l2=1": {
+      "cases": 108,
+      "ipp_enabled": false,
+      "native_false_negative": 3,
+      "native_false_positive": 0,
+      "native_mismatch": 3,
+      "scaled_mismatch": 0,
+      "scaled_tie_mismatch": 0
+    },
+    "optimized-noipp/width=65/l2=0": {
+      "cases": 108,
+      "ipp_enabled": false,
+      "native_false_negative": 23,
+      "native_false_positive": 0,
+      "native_mismatch": 23,
+      "scaled_mismatch": 0,
+      "scaled_tie_mismatch": 0
+    },
+    "optimized-noipp/width=65/l2=1": {
+      "cases": 108,
+      "ipp_enabled": false,
+      "native_false_negative": 3,
+      "native_false_positive": 0,
+      "native_mismatch": 3,
+      "scaled_mismatch": 0,
+      "scaled_tie_mismatch": 0
+    },
+    "optimized-off/width=32/l2=0": {
+      "cases": 108,
+      "ipp_enabled": false,
+      "native_false_negative": 23,
+      "native_false_positive": 0,
+      "native_mismatch": 23,
+      "scaled_mismatch": 0,
+      "scaled_tie_mismatch": 0
+    },
+    "optimized-off/width=32/l2=1": {
+      "cases": 108,
+      "ipp_enabled": false,
+      "native_false_negative": 3,
+      "native_false_positive": 0,
+      "native_mismatch": 3,
+      "scaled_mismatch": 0,
+      "scaled_tie_mismatch": 0
+    },
+    "optimized-off/width=5/l2=0": {
+      "cases": 108,
+      "ipp_enabled": false,
+      "native_false_negative": 0,
+      "native_false_positive": 0,
+      "native_mismatch": 0,
+      "scaled_mismatch": 0,
+      "scaled_tie_mismatch": 0
+    },
+    "optimized-off/width=5/l2=1": {
+      "cases": 108,
+      "ipp_enabled": false,
+      "native_false_negative": 3,
+      "native_false_positive": 0,
+      "native_mismatch": 3,
+      "scaled_mismatch": 0,
+      "scaled_tie_mismatch": 0
+    },
+    "optimized-off/width=65/l2=0": {
+      "cases": 108,
+      "ipp_enabled": false,
+      "native_false_negative": 23,
+      "native_false_positive": 0,
+      "native_mismatch": 23,
+      "scaled_mismatch": 0,
+      "scaled_tie_mismatch": 0
+    },
+    "optimized-off/width=65/l2=1": {
+      "cases": 108,
+      "ipp_enabled": false,
+      "native_false_negative": 3,
+      "native_false_positive": 0,
+      "native_mismatch": 3,
+      "scaled_mismatch": 0,
+      "scaled_tie_mismatch": 0
+    }
+  },
+  "numpy": "2.3.5",
+  "opencv": "4.14.0"
+}

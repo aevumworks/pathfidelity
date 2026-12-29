@@ -1,0 +1,32 @@
+name: Native isolated Canny gradient witness
+on:
+  push:
+    branches: [main]
+    paths:
+      - canny_isolated_receipt.py
+      - replay_canny_isolated.py
+      - test_canny_isolated_receipt.py
+      - 'canny-*.json'
+      - .github/workflows/canny-isolated-native.yml
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        opencv: ['4.14.0.94','5.1.0.95']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_canny_isolated_receipt
+      - run: |
+          python -m pip install --no-deps "opencv-python-headless==${{ matrix.opencv }}" numpy==2.3.5
+          python -B replay_canny_isolated.py > /tmp/canny.json
+          python -B -c 'import json; a=json.load(open("/tmp/canny.json"))["cases"]; assert sum(x["cases"] for x in a.values())==1944; assert all(not x["ipp_enabled"] and x["scaled_mismatch"]==0 for k,x in a.items() if k.startswith(("optimized-off/","optimized-noipp/"))); assert all(x["scaled_mismatch"]==x["scaled_tie_mismatch"] for x in a.values())'
