@@ -1,0 +1,104 @@
+{
+  "cases": [
+    {
+      "advances_match": true,
+      "case": "original",
+      "changed_count": 0,
+      "extra_count": 0,
+      "matches": true,
+      "missing_count": 0,
+      "profile_matches": true,
+      "scope": "exact_ascii_mask_selected_renderer",
+      "size": 40
+    },
+    {
+      "advances_match": true,
+      "case": "original",
+      "changed_count": 0,
+      "extra_count": 0,
+      "matches": true,
+      "missing_count": 0,
+      "profile_matches": true,
+      "scope": "exact_ascii_mask_selected_renderer",
+      "size": 100
+    },
+    {
+      "advances_match": true,
+      "case": "original",
+      "changed_count": 0,
+      "extra_count": 0,
+      "matches": true,
+      "missing_count": 0,
+      "profile_matches": true,
+      "scope": "exact_ascii_mask_selected_renderer",
+      "size": 200
+    },
+    {
+      "advances_match": true,
+      "case": "swapped",
+      "changed_count": 3,
+      "extra_count": 0,
+      "matches": false,
+      "missing_count": 0,
+      "profile_matches": true,
+      "scope": "exact_ascii_mask_selected_renderer",
+      "size": 40
+    },
+    {
+      "advances_match": true,
+      "case": "swapped",
+      "changed_count": 3,
+      "extra_count": 0,
+      "matches": false,
+      "missing_count": 0,
+      "profile_matches": true,
+      "scope": "exact_ascii_mask_selected_renderer",
+      "size": 100
+    },
+    {
+      "advances_match": true,
+      "case": "swapped",
+      "changed_count": 3,
+      "extra_count": 0,
+      "matches": false,
+      "missing_count": 0,
+      "profile_matches": true,
+      "scope": "exact_ascii_mask_selected_renderer",
+      "size": 200
+    },
+    {
+      "advances_match": true,
+      "case": "missing_B",
+      "changed_count": 2,
+      "extra_count": 0,
+      "matches": false,
+      "missing_count": 0,
+      "profile_matches": true,
+      "scope": "exact_ascii_mask_selected_renderer",
+      "size": 40
+    },
+    {
+      "advances_match": true,
+      "case": "missing_B",
+      "changed_count": 2,
+      "extra_count": 0,
+      "matches": false,
+      "missing_count": 0,
+      "profile_matches": true,
+      "scope": "exact_ascii_mask_selected_renderer",
+      "size": 100
+    },
+    {
+      "advances_match": true,
+      "case": "missing_B",
+      "changed_count": 2,
+      "extra_count": 0,
+      "matches": false,
+      "missing_count": 0,
+      "profile_matches": true,
+      "scope": "exact_ascii_mask_selected_renderer",
+      "size": 200
+    }
+  ],
+  "matched": 3
+}

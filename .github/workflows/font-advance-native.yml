@@ -1,9 +1,9 @@
 name: Native font layout feature subset
 on:
   push:
-    paths: ['font_advance*.py','test_font_advance_receipt.py','font-advance-observed.json','font-advance-vertical-observed.json','FONT-ADVANCE-REVIEW.md','.github/workflows/font-advance-native.yml']
+    paths: ['font_advance*.py','font_raster*.py','test_font_raster_receipt.py','font-raster-observed.json','FONT-RASTER-RECEIPT.md','test_font_advance_receipt.py','font-advance-observed.json','font-advance-vertical-observed.json','FONT-ADVANCE-REVIEW.md','.github/workflows/font-advance-native.yml']
   pull_request:
-    paths: ['font_advance*.py','test_font_advance_receipt.py','font-advance-observed.json','font-advance-vertical-observed.json','FONT-ADVANCE-REVIEW.md','.github/workflows/font-advance-native.yml']
+    paths: ['font_advance*.py','font_raster*.py','test_font_raster_receipt.py','font-raster-observed.json','FONT-RASTER-RECEIPT.md','test_font_advance_receipt.py','font-advance-observed.json','font-advance-vertical-observed.json','FONT-ADVANCE-REVIEW.md','.github/workflows/font-advance-native.yml']
 permissions:
   contents: read
 jobs:
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -O -S -B -m unittest test_font_advance_receipt
+      - run: python -O -S -B -m unittest test_font_advance_receipt test_font_raster_receipt
   native:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -36,3 +36,5 @@ jobs:
           python -c "import json; a=json.load(open('actual.json')); b=json.load(open('font-advance-observed.json')); assert a['cases']==b['cases'] and a['matched']==3 and len(a['cases'])==9"
           python -B font_advance_vertical_replay.py > actual-vertical.json
           python -c "import json; a=json.load(open('actual-vertical.json')); b=json.load(open('font-advance-vertical-observed.json')); assert a['cases']==b['cases'] and a['matched']==12 and len(a['cases'])==18"
+          python -B font_raster_replay.py > actual-raster.json
+          python -c "import json; a=json.load(open('actual-raster.json')); b=json.load(open('font-raster-observed.json')); assert a==b"

@@ -1156,3 +1156,5 @@ rendering equivalence.
 samples; explicit filter/primitive color-space selection changes
 pixels, and six local linear samples exceed the fixed analytic
 two-level tolerance.
+
+[Exact shaped font mask receipt](FONT-RASTER-RECEIPT.md): equal outlines and advances can still render different text.
