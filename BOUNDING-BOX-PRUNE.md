@@ -107,3 +107,25 @@ replay remains byte-identical. To rerun the core regression:
 python -B -m unittest test_topology test_intersection_prune -v
 python -B replay_prune_compressor.py /path/to/dfa2545-checkout
 ```
+
+## Long-ring self-intersection broad phase
+
+Within a single ring, paths with at least 32 edges can use a sweep of
+closed edge rectangles sorted by minimum x. Strict separation discards
+a pair; closed overlaps, including endpoint contact, still go through
+the original exact segment predicate. Candidate pairs are sorted back
+into original edge order so diagnostic precedence is preserved.
+The sweep accounts for active-list comparisons and falls back to the
+original scan if its work exceeds 64 times the edge count. Thus dense
+overlap cannot grow the candidate list without bound.
+
+For a synthetic simple x-monotone zigzag ring with 512 top vertices
+`(i/3, (3+i%2)/5)` and two bottom corners, the complete topology
+signature is exactly unchanged. Local Python 3.12 median of three runs
+was 0.4392 s before, 0.0178 s after (about 24.7x); with 128 top
+vertices it was 0.0254 vs 0.00263 s. This is a deliberately sparse
+edge-bounds case, not a universal speed claim.
+
+The new tests independently enumerate closed-box candidate pairs for
+30 rational edge rosters, require dense fallback, preserve winding under
+ring rotation/reversal, and reject self-crossing long rings.

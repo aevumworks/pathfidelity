@@ -42,6 +42,31 @@ def _boxes_overlap(a, b):
     return not (a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1])
 
 
+def _self_candidates(ring_edges):
+    """Closed-box sweep with a bounded fallback for dense edge rosters.
+
+    Preserve original pair order for exact validation. A pair rejected
+    here is strictly separated on some axis; contact must be retained.
+    """
+    n=len(ring_edges)
+    if n<32:return None
+    boxes=[_bounds((a,b)) for a,b in ring_edges]
+    active=[];candidates=[[] for _ in boxes];work=0
+    for j in sorted(range(n),key=lambda i:boxes[i][0]):
+        box=boxes[j]
+        work+=len(active)
+        if work>64*n:return None
+        active=[i for i in active if boxes[i][2]>=box[0]]
+        for i in active:
+            low,high=sorted((i,j))
+            if high==low+1 or (low==0 and high==n-1):continue
+            if _boxes_overlap(boxes[i],box):
+                candidates[low].append(high)
+        active.append(j)
+    for group in candidates:group.sort()
+    return candidates
+
+
 def signature(rings):
     """Return per-ring winding and containment, or reject unsupported topology."""
     if not rings:
@@ -61,12 +86,15 @@ def signature(rings):
         # cross this ring. Preserve their order and exact edge predicates.
         overlapping = [other for other, box in zip(all_edges, all_bounds)
                        if _boxes_overlap(bounds, box)]
+        candidates=_self_candidates(ring_edges)
         for i,(a,b) in enumerate(ring_edges):
             prev=ring[i-1]
             if not orient(prev,a,b) and (between(prev,a,b) or between(a,b,prev)):
                 raise ValueError("adjacent edges backtrack")
-            for j,(c,d) in enumerate(ring_edges[i+1:],i+1):
-                if j!=i+1 and not (i==0 and j==len(ring)-1) and intersects(a,b,c,d):
+            indices=candidates[i] if candidates is not None else range(i+2,len(ring_edges))
+            for j in indices:
+                c,d=ring_edges[j]
+                if not (i==0 and j==len(ring)-1) and intersects(a,b,c,d):
                     raise ValueError("self-intersecting ring")
             for other in overlapping:
                 if any(intersects(a,b,c,d) for c,d in other):
