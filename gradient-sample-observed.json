@@ -1,0 +1,113 @@
+{
+  "cases": [
+    {
+      "end": "#ffffff",
+      "expected_rgb": [
+        128,
+        128,
+        128
+      ],
+      "matched": true,
+      "max_channel_delta": 0,
+      "mode": "sRGB",
+      "observed_rgb": [
+        128,
+        128,
+        128
+      ],
+      "scope": "ideal_opaque_two_stop_sample_at_explicit_rational_position",
+      "start": "#000000"
+    },
+    {
+      "end": "#ffffff",
+      "expected_rgb": [
+        188,
+        188,
+        188
+      ],
+      "matched": false,
+      "max_channel_delta": 60,
+      "mode": "linearRGB",
+      "observed_rgb": [
+        128,
+        128,
+        128
+      ],
+      "scope": "ideal_opaque_two_stop_sample_at_explicit_rational_position",
+      "start": "#000000"
+    },
+    {
+      "end": "#0000ff",
+      "expected_rgb": [
+        128,
+        0,
+        128
+      ],
+      "matched": true,
+      "max_channel_delta": 0,
+      "mode": "sRGB",
+      "observed_rgb": [
+        128,
+        0,
+        128
+      ],
+      "scope": "ideal_opaque_two_stop_sample_at_explicit_rational_position",
+      "start": "#ff0000"
+    },
+    {
+      "end": "#0000ff",
+      "expected_rgb": [
+        188,
+        0,
+        188
+      ],
+      "matched": false,
+      "max_channel_delta": 60,
+      "mode": "linearRGB",
+      "observed_rgb": [
+        128,
+        0,
+        128
+      ],
+      "scope": "ideal_opaque_two_stop_sample_at_explicit_rational_position",
+      "start": "#ff0000"
+    },
+    {
+      "end": "#ffdd00",
+      "expected_rgb": [
+        128,
+        145,
+        128
+      ],
+      "matched": true,
+      "max_channel_delta": 0,
+      "mode": "sRGB",
+      "observed_rgb": [
+        128,
+        145,
+        128
+      ],
+      "scope": "ideal_opaque_two_stop_sample_at_explicit_rational_position",
+      "start": "#0044ff"
+    },
+    {
+      "end": "#ffdd00",
+      "expected_rgb": [
+        188,
+        168,
+        188
+      ],
+      "matched": false,
+      "max_channel_delta": 60,
+      "mode": "linearRGB",
+      "observed_rgb": [
+        128,
+        145,
+        128
+      ],
+      "scope": "ideal_opaque_two_stop_sample_at_explicit_rational_position",
+      "start": "#0044ff"
+    }
+  ],
+  "matched": 3
+}

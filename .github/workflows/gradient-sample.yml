@@ -1,0 +1,43 @@
+name: Opaque gradient midpoint receipt
+on:
+  push:
+    paths: ['gradient_sample*.py','test_gradient_sample_receipt.py','gradient-sample-observed.json','GRADIENT-SAMPLE-REVIEW.md','.github/workflows/gradient-sample.yml']
+  pull_request:
+    paths: ['gradient_sample*.py','test_gradient_sample_receipt.py','gradient-sample-observed.json','GRADIENT-SAMPLE-REVIEW.md','.github/workflows/gradient-sample.yml']
+permissions:
+  contents: read
+jobs:
+  reference:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_gradient_sample_receipt
+      - run: python -O -S -B -m unittest test_gradient_sample_receipt
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==13.0.0
+      - run: |
+          if ! command -v inkscape >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends inkscape
+          fi
+          inkscape --version
+          python -B gradient_sample_replay.py > native.json
+          cat native.json
+          python -c "import json; r=json.load(open('native.json'))['cases']; assert len(r)==6 and all(x['matched'] for x in r if x['mode']=='sRGB')"

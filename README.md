@@ -1,5 +1,7 @@
 # PathFidelity
 
+[Opaque gradient midpoint receipt](GRADIENT-SAMPLE-REVIEW.md): six actual Inkscape gradient samples separate sRGB from linear-light interpolation under an independently approved color contract.
+
 **An SVG path can stay the same size and move by the same amount, yet lose a hole.**
 
 PathFidelity is a zero-dependency research prototype for precision reduction of
