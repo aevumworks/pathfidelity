@@ -1,0 +1,912 @@
+{
+  "cases": [
+    {
+      "color": "#ffffff",
+      "expected_rgba": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "filter_mode": "sRGB",
+      "matched": true,
+      "max_rgb_error": 0,
+      "observed_rgba": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "sRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#ffffff",
+      "expected_rgba": [
+        188,
+        188,
+        188,
+        255
+      ],
+      "filter_mode": "linearRGB",
+      "matched": true,
+      "max_rgb_error": 1,
+      "observed_rgba": [
+        187,
+        187,
+        187,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "linearRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#ffffff",
+      "expected_rgba": [
+        188,
+        188,
+        188,
+        255
+      ],
+      "filter_mode": null,
+      "matched": true,
+      "max_rgb_error": 1,
+      "observed_rgba": [
+        187,
+        187,
+        187,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "linearRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#ffffff",
+      "expected_rgba": [
+        188,
+        188,
+        188,
+        255
+      ],
+      "filter_mode": "sRGB",
+      "matched": true,
+      "max_rgb_error": 1,
+      "observed_rgba": [
+        187,
+        187,
+        187,
+        255
+      ],
+      "primitive_mode": "linearRGB",
+      "resolved_mode": "linearRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#ffffff",
+      "expected_rgba": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "filter_mode": "linearRGB",
+      "matched": true,
+      "max_rgb_error": 0,
+      "observed_rgba": [
+        128,
+        128,
+        128,
+        255
+      ],
+      "primitive_mode": "sRGB",
+      "resolved_mode": "sRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#ffffff",
+      "expected_rgba": [
+        191,
+        191,
+        191,
+        255
+      ],
+      "filter_mode": "sRGB",
+      "matched": true,
+      "max_rgb_error": 0,
+      "observed_rgba": [
+        191,
+        191,
+        191,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "sRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#ffffff",
+      "expected_rgba": [
+        225,
+        225,
+        225,
+        255
+      ],
+      "filter_mode": "linearRGB",
+      "matched": true,
+      "max_rgb_error": 1,
+      "observed_rgba": [
+        224,
+        224,
+        224,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "linearRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#ffffff",
+      "expected_rgba": [
+        225,
+        225,
+        225,
+        255
+      ],
+      "filter_mode": null,
+      "matched": true,
+      "max_rgb_error": 1,
+      "observed_rgba": [
+        224,
+        224,
+        224,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "linearRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#ffffff",
+      "expected_rgba": [
+        225,
+        225,
+        225,
+        255
+      ],
+      "filter_mode": "sRGB",
+      "matched": true,
+      "max_rgb_error": 1,
+      "observed_rgba": [
+        224,
+        224,
+        224,
+        255
+      ],
+      "primitive_mode": "linearRGB",
+      "resolved_mode": "linearRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#ffffff",
+      "expected_rgba": [
+        191,
+        191,
+        191,
+        255
+      ],
+      "filter_mode": "linearRGB",
+      "matched": true,
+      "max_rgb_error": 0,
+      "observed_rgba": [
+        191,
+        191,
+        191,
+        255
+      ],
+      "primitive_mode": "sRGB",
+      "resolved_mode": "sRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#808080",
+      "expected_rgba": [
+        64,
+        64,
+        64,
+        255
+      ],
+      "filter_mode": "sRGB",
+      "matched": true,
+      "max_rgb_error": 0,
+      "observed_rgba": [
+        64,
+        64,
+        64,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "sRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#808080",
+      "expected_rgba": [
+        92,
+        92,
+        92,
+        255
+      ],
+      "filter_mode": "linearRGB",
+      "matched": true,
+      "max_rgb_error": 1,
+      "observed_rgba": [
+        93,
+        93,
+        93,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "linearRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#808080",
+      "expected_rgba": [
+        92,
+        92,
+        92,
+        255
+      ],
+      "filter_mode": null,
+      "matched": true,
+      "max_rgb_error": 1,
+      "observed_rgba": [
+        93,
+        93,
+        93,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "linearRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#808080",
+      "expected_rgba": [
+        92,
+        92,
+        92,
+        255
+      ],
+      "filter_mode": "sRGB",
+      "matched": true,
+      "max_rgb_error": 1,
+      "observed_rgba": [
+        93,
+        93,
+        93,
+        255
+      ],
+      "primitive_mode": "linearRGB",
+      "resolved_mode": "linearRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#808080",
+      "expected_rgba": [
+        64,
+        64,
+        64,
+        255
+      ],
+      "filter_mode": "linearRGB",
+      "matched": true,
+      "max_rgb_error": 0,
+      "observed_rgba": [
+        64,
+        64,
+        64,
+        255
+      ],
+      "primitive_mode": "sRGB",
+      "resolved_mode": "sRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#808080",
+      "expected_rgba": [
+        96,
+        96,
+        96,
+        255
+      ],
+      "filter_mode": "sRGB",
+      "matched": true,
+      "max_rgb_error": 0,
+      "observed_rgba": [
+        96,
+        96,
+        96,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "sRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#808080",
+      "expected_rgba": [
+        112,
+        112,
+        112,
+        255
+      ],
+      "filter_mode": "linearRGB",
+      "matched": true,
+      "max_rgb_error": 1,
+      "observed_rgba": [
+        111,
+        111,
+        111,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "linearRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#808080",
+      "expected_rgba": [
+        112,
+        112,
+        112,
+        255
+      ],
+      "filter_mode": null,
+      "matched": true,
+      "max_rgb_error": 1,
+      "observed_rgba": [
+        111,
+        111,
+        111,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "linearRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#808080",
+      "expected_rgba": [
+        112,
+        112,
+        112,
+        255
+      ],
+      "filter_mode": "sRGB",
+      "matched": true,
+      "max_rgb_error": 1,
+      "observed_rgba": [
+        111,
+        111,
+        111,
+        255
+      ],
+      "primitive_mode": "linearRGB",
+      "resolved_mode": "linearRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#808080",
+      "expected_rgba": [
+        96,
+        96,
+        96,
+        255
+      ],
+      "filter_mode": "linearRGB",
+      "matched": true,
+      "max_rgb_error": 0,
+      "observed_rgba": [
+        96,
+        96,
+        96,
+        255
+      ],
+      "primitive_mode": "sRGB",
+      "resolved_mode": "sRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#204080",
+      "expected_rgba": [
+        16,
+        32,
+        64,
+        255
+      ],
+      "filter_mode": "sRGB",
+      "matched": true,
+      "max_rgb_error": 0,
+      "observed_rgba": [
+        16,
+        32,
+        64,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "sRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#204080",
+      "expected_rgba": [
+        20,
+        44,
+        92,
+        255
+      ],
+      "filter_mode": "linearRGB",
+      "matched": true,
+      "max_rgb_error": 2,
+      "observed_rgba": [
+        21,
+        46,
+        93,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "linearRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#204080",
+      "expected_rgba": [
+        20,
+        44,
+        92,
+        255
+      ],
+      "filter_mode": null,
+      "matched": true,
+      "max_rgb_error": 2,
+      "observed_rgba": [
+        21,
+        46,
+        93,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "linearRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#204080",
+      "expected_rgba": [
+        20,
+        44,
+        92,
+        255
+      ],
+      "filter_mode": "sRGB",
+      "matched": true,
+      "max_rgb_error": 2,
+      "observed_rgba": [
+        21,
+        46,
+        93,
+        255
+      ],
+      "primitive_mode": "linearRGB",
+      "resolved_mode": "linearRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#204080",
+      "expected_rgba": [
+        16,
+        32,
+        64,
+        255
+      ],
+      "filter_mode": "linearRGB",
+      "matched": true,
+      "max_rgb_error": 0,
+      "observed_rgba": [
+        16,
+        32,
+        64,
+        255
+      ],
+      "primitive_mode": "sRGB",
+      "resolved_mode": "sRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#204080",
+      "expected_rgba": [
+        24,
+        48,
+        96,
+        255
+      ],
+      "filter_mode": "sRGB",
+      "matched": true,
+      "max_rgb_error": 0,
+      "observed_rgba": [
+        24,
+        48,
+        96,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "sRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#204080",
+      "expected_rgba": [
+        27,
+        55,
+        112,
+        255
+      ],
+      "filter_mode": "linearRGB",
+      "matched": false,
+      "max_rgb_error": 6,
+      "observed_rgba": [
+        21,
+        55,
+        111,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "linearRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#204080",
+      "expected_rgba": [
+        27,
+        55,
+        112,
+        255
+      ],
+      "filter_mode": null,
+      "matched": false,
+      "max_rgb_error": 6,
+      "observed_rgba": [
+        21,
+        55,
+        111,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "linearRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#204080",
+      "expected_rgba": [
+        27,
+        55,
+        112,
+        255
+      ],
+      "filter_mode": "sRGB",
+      "matched": false,
+      "max_rgb_error": 6,
+      "observed_rgba": [
+        21,
+        55,
+        111,
+        255
+      ],
+      "primitive_mode": "linearRGB",
+      "resolved_mode": "linearRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#204080",
+      "expected_rgba": [
+        24,
+        48,
+        96,
+        255
+      ],
+      "filter_mode": "linearRGB",
+      "matched": true,
+      "max_rgb_error": 0,
+      "observed_rgba": [
+        24,
+        48,
+        96,
+        255
+      ],
+      "primitive_mode": "sRGB",
+      "resolved_mode": "sRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#e01060",
+      "expected_rgba": [
+        112,
+        8,
+        48,
+        255
+      ],
+      "filter_mode": "sRGB",
+      "matched": true,
+      "max_rgb_error": 0,
+      "observed_rgba": [
+        112,
+        8,
+        48,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "sRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#e01060",
+      "expected_rgba": [
+        164,
+        9,
+        68,
+        255
+      ],
+      "filter_mode": "linearRGB",
+      "matched": false,
+      "max_rgb_error": 3,
+      "observed_rgba": [
+        164,
+        12,
+        68,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "linearRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#e01060",
+      "expected_rgba": [
+        164,
+        9,
+        68,
+        255
+      ],
+      "filter_mode": null,
+      "matched": false,
+      "max_rgb_error": 3,
+      "observed_rgba": [
+        164,
+        12,
+        68,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "linearRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#e01060",
+      "expected_rgba": [
+        164,
+        9,
+        68,
+        255
+      ],
+      "filter_mode": "sRGB",
+      "matched": false,
+      "max_rgb_error": 3,
+      "observed_rgba": [
+        164,
+        12,
+        68,
+        255
+      ],
+      "primitive_mode": "linearRGB",
+      "resolved_mode": "linearRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#e01060",
+      "expected_rgba": [
+        112,
+        8,
+        48,
+        255
+      ],
+      "filter_mode": "linearRGB",
+      "matched": true,
+      "max_rgb_error": 0,
+      "observed_rgba": [
+        112,
+        8,
+        48,
+        255
+      ],
+      "primitive_mode": "sRGB",
+      "resolved_mode": "sRGB",
+      "slope": "1/2"
+    },
+    {
+      "color": "#e01060",
+      "expected_rgba": [
+        168,
+        12,
+        72,
+        255
+      ],
+      "filter_mode": "sRGB",
+      "matched": true,
+      "max_rgb_error": 0,
+      "observed_rgba": [
+        168,
+        12,
+        72,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "sRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#e01060",
+      "expected_rgba": [
+        197,
+        13,
+        84,
+        255
+      ],
+      "filter_mode": "linearRGB",
+      "matched": true,
+      "max_rgb_error": 2,
+      "observed_rgba": [
+        196,
+        12,
+        82,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "linearRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#e01060",
+      "expected_rgba": [
+        197,
+        13,
+        84,
+        255
+      ],
+      "filter_mode": null,
+      "matched": true,
+      "max_rgb_error": 2,
+      "observed_rgba": [
+        196,
+        12,
+        82,
+        255
+      ],
+      "primitive_mode": null,
+      "resolved_mode": "linearRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#e01060",
+      "expected_rgba": [
+        197,
+        13,
+        84,
+        255
+      ],
+      "filter_mode": "sRGB",
+      "matched": true,
+      "max_rgb_error": 2,
+      "observed_rgba": [
+        196,
+        12,
+        82,
+        255
+      ],
+      "primitive_mode": "linearRGB",
+      "resolved_mode": "linearRGB",
+      "slope": "3/4"
+    },
+    {
+      "color": "#e01060",
+      "expected_rgba": [
+        168,
+        12,
+        72,
+        255
+      ],
+      "filter_mode": "linearRGB",
+      "matched": true,
+      "max_rgb_error": 0,
+      "observed_rgba": [
+        168,
+        12,
+        72,
+        255
+      ],
+      "primitive_mode": "sRGB",
+      "resolved_mode": "sRGB",
+      "slope": "3/4"
+    }
+  ],
+  "inkscape": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+  "matched": 34,
+  "pairs": [
+    {
+      "color": "#ffffff",
+      "default_equals_linear": true,
+      "linear_override_equals_linear": true,
+      "mode_pixels_differ": true,
+      "slope": "1/2",
+      "srgb_override_equals_srgb": true
+    },
+    {
+      "color": "#ffffff",
+      "default_equals_linear": true,
+      "linear_override_equals_linear": true,
+      "mode_pixels_differ": true,
+      "slope": "3/4",
+      "srgb_override_equals_srgb": true
+    },
+    {
+      "color": "#808080",
+      "default_equals_linear": true,
+      "linear_override_equals_linear": true,
+      "mode_pixels_differ": true,
+      "slope": "1/2",
+      "srgb_override_equals_srgb": true
+    },
+    {
+      "color": "#808080",
+      "default_equals_linear": true,
+      "linear_override_equals_linear": true,
+      "mode_pixels_differ": true,
+      "slope": "3/4",
+      "srgb_override_equals_srgb": true
+    },
+    {
+      "color": "#204080",
+      "default_equals_linear": true,
+      "linear_override_equals_linear": true,
+      "mode_pixels_differ": true,
+      "slope": "1/2",
+      "srgb_override_equals_srgb": true
+    },
+    {
+      "color": "#204080",
+      "default_equals_linear": true,
+      "linear_override_equals_linear": true,
+      "mode_pixels_differ": true,
+      "slope": "3/4",
+      "srgb_override_equals_srgb": true
+    },
+    {
+      "color": "#e01060",
+      "default_equals_linear": true,
+      "linear_override_equals_linear": true,
+      "mode_pixels_differ": true,
+      "slope": "1/2",
+      "srgb_override_equals_srgb": true
+    },
+    {
+      "color": "#e01060",
+      "default_equals_linear": true,
+      "linear_override_equals_linear": true,
+      "mode_pixels_differ": true,
+      "slope": "3/4",
+      "srgb_override_equals_srgb": true
+    }
+  ]
+}

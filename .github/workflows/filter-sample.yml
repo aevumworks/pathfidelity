@@ -1,0 +1,30 @@
+name: Native SVG filter color sample
+on:
+  push:
+    paths: ['.github/workflows/filter-sample.yml','filter_sample_receipt.py','filter_sample_replay.py','filter-sample-observed.json','test_filter_sample_receipt.py','FILTER-SAMPLE-REVIEW.md']
+  pull_request:
+    paths: ['.github/workflows/filter-sample.yml','filter_sample_receipt.py','filter_sample_replay.py','filter-sample-observed.json','test_filter_sample_receipt.py','FILTER-SAMPLE-REVIEW.md']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          if ! command -v inkscape >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends inkscape
+          fi
+      - run: python -m pip install Pillow==13.0.0
+      - run: python -O -S -B -m unittest test_filter_sample_receipt.FilterSampleTests
+      - run: |
+          python -B -m unittest test_filter_sample_receipt
+          python -B filter_sample_replay.py > actual.json
+          python -c "import json; d=json.load(open('actual.json')); print(d['inkscape'],d['matched'],len(d['cases'])); assert len(d['cases'])==40 and len(d['pairs'])==8 and all(all(p[k] for k in ('default_equals_linear','srgb_override_equals_srgb','linear_override_equals_linear','mode_pixels_differ')) for p in d['pairs'])"

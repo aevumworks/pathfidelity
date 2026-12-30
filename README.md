@@ -1149,3 +1149,10 @@ rendering equivalence.
 ### SVG grayscale mask-mode qualification
 
 [Mask sample review](MASK-SAMPLE-REVIEW.md): native Inkscape 1.4 rendered 8 of 30 interior alpha samples differently from the declared-mode reference.
+
+### Filter color space and component transfer
+
+[Inkscape interior-pixel replay](FILTER-SAMPLE-REVIEW.md): 40 native
+samples; explicit filter/primitive color-space selection changes
+pixels, and six local linear samples exceed the fixed analytic
+two-level tolerance.
