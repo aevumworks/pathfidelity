@@ -18,6 +18,32 @@ class RasterMetricsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             alpha_metrics(a, b[:1])
 
+    def test_tiles_match_whole_image_and_connect_across_boundary(self):
+        import numpy as np
+        from scipy.ndimage import label
+        rng = np.random.default_rng(12)
+        four = np.array([[0,1,0],[1,1,1],[0,1,0]])
+        eight = np.ones((3,3))
+        for shape in ((9, 13), (610, 510), (1, 262149), (262149, 1)):
+            with self.subTest(shape=shape):
+                a = rng.integers(0, 256, shape, dtype=np.uint8)
+                b = a.copy()
+                b[::5, ::5] = 255
+                # Continuous line spanning tile boundaries; reversed view
+                # also verifies non-contiguous inputs.
+                a[:, 0] = b[:, 0] = 255
+                for x, y in ((a,b), (a[::-1,::-1],b[::-1,::-1])):
+                    d = np.abs(x.astype(np.int16)-y.astype(np.int16))
+                    m,n = x>=128,y>=128
+                    expected = {"alpha_difference_pixels": int(np.count_nonzero(d)),
+                                "threshold_mask_difference_pixels": int(np.count_nonzero(m!=n)),
+                                "maximum_alpha_difference": int(d.max()),
+                                "components4": [label(z,four)[1] for z in (m,n)],
+                                "components8": [label(z,eight)[1] for z in (m,n)]}
+                    self.assertEqual(alpha_metrics(x,y),expected)
+        with self.assertRaises(ValueError):
+            alpha_metrics(np.zeros((0,3),dtype=np.uint8),np.zeros((0,3),dtype=np.uint8))
+
 
 if __name__ == '__main__':
     unittest.main()

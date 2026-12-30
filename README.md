@@ -160,6 +160,17 @@ renderer and one selected asset, not a perceptual metric, visual judgement,
 or browser compatibility claim. The core exact verifier remains independent
 of these optional packages and never asserts pixel equivalence.
 
+The raster metrics now bound pixelwise scratch arrays to 262,144 pixels,
+and label one full-size threshold mask at a time to preserve connectivity
+across tile boundaries. A synthetic 2,000 × 2,000 uint8 pair (NumPy seed 12,
+second image copied from the first with every fifth row/column intersection
+set to 255) gave identical complete reports before and after the change.
+With NumPy 2.3.5 and SciPy 1.17.0 and warmed imports, traced additional
+allocation peak declined from 36,137,430 to 24,137,610 bytes (33%).
+This is a traced allocation comparison, not total process RSS or a
+constant-memory connected-component algorithm. The full-frame component
+labels still scale with raster dimensions.
+
 ## Optional edge-direction checks
 
 Run `python3 -B direction_witness.py` offline to reproduce both Bootstrap

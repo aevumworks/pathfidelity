@@ -17,15 +17,38 @@ def alpha_metrics(before, after):
     from scipy.ndimage import label
     if before.shape != after.shape or before.ndim != 2:
         raise ValueError("Expected equal two-dimensional alpha arrays")
-    delta = np.abs(before.astype(np.int16) - after.astype(np.int16))
-    a, b = before >= 128, after >= 128
+    if not before.size:
+        raise ValueError("zero-size array to reduction operation maximum which has no identity")
+    # Tile both axes: a very wide single row must not allocate full-frame
+    # temporaries either. Threshold metrics remain pixelwise, while connected
+    # components still use the complete image (independent tiles would be wrong).
+    budget = 262144
+    width = min(before.shape[1], budget)
+    rows = max(1, budget // width)
+    changed = threshold_changed = 0
+    maximum = None
+    for y in range(0, before.shape[0], rows):
+        for x in range(0, before.shape[1], width):
+            a = before[y:y+rows, x:x+width]
+            b = after[y:y+rows, x:x+width]
+            delta = np.abs(a.astype(np.int16) - b.astype(np.int16))
+            changed += int(np.count_nonzero(delta))
+            threshold_changed += int(np.count_nonzero((a >= 128) != (b >= 128)))
+            peak = int(delta.max())
+            maximum = peak if maximum is None else max(maximum, peak)
+    del delta
     four = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]])
     eight = np.ones((3, 3))
-    return {"alpha_difference_pixels": int(np.count_nonzero(delta)),
-            "threshold_mask_difference_pixels": int(np.count_nonzero(a != b)),
-            "maximum_alpha_difference": int(delta.max()),
-            "components4": [label(x, four)[1] for x in (a, b)],
-            "components8": [label(x, eight)[1] for x in (a, b)]}
+    components4, components8 = [], []
+    for frame in (before, after):
+        mask = frame >= 128
+        components4.append(label(mask, four)[1])
+        components8.append(label(mask, eight)[1])
+        del mask
+    return {"alpha_difference_pixels": changed,
+            "threshold_mask_difference_pixels": threshold_changed,
+            "maximum_alpha_difference": maximum,
+            "components4": components4, "components8": components8}
 
 
 def replay(asset):
