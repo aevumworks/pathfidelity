@@ -1,0 +1,40 @@
+name: Exact shared opacity raster footprints
+on:
+  push:
+    paths: ['opacity_pixel_support.py','opacity_group_replay.py','test_opacity_group_replay.py','OPACITY-GROUP-REPLAY.md','.github/workflows/opacity-group.yml']
+  pull_request:
+    paths: ['opacity_pixel_support.py','opacity_group_replay.py','test_opacity_group_replay.py','OPACITY-GROUP-REPLAY.md','.github/workflows/opacity-group.yml']
+permissions:
+  contents: read
+jobs:
+  reference:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_opacity_group_replay.OpacityGroupTests.test_exact_shared_raster_cell_witness test_opacity_group_replay.OpacityGroupTests.test_cached_footprints_against_independent_unit_cell_oracle
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==13.0.0
+      - run: |
+          if ! command -v inkscape >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends inkscape
+          fi
+          inkscape --version
+          python -B -c "import unittest; r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName('test_opacity_group_replay')); assert r.wasSuccessful() and r.testsRun==3 and not r.skipped"

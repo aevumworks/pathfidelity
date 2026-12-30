@@ -49,3 +49,17 @@ unsupported input. It does not parse SVG, infer opacity, apply transforms,
 simulate pixel filtering, assess clipping, or certify that a rewrite is
 safe. It does not modify files. Actual render comparison is still needed
 when doing an appearance-preserving rewrite at a particular size.
+
+## Exact footprint reuse
+
+The integer raster footprint of each rectangle is now calculated once.
+The pair report still uses the exact rational interior area and original
+input-pair order, including zero-area interior contact. A separate unit
+cell set oracle enumerates overlapping cells on small coordinate grids
+for 20 generated rectangle sets, up to 128 rectangles each.
+
+Local CPython 3.12 medians of five comparisons of 128 rectangles against
+b9c234b (all complete reports identical): spatially separated 24.43→9.51 ms,
+mixed 26.52→13.67 ms, dense 105.59→83.91 ms. These are geometry-witness
+timings, not renderer performance. The actual five-case Inkscape 1.4
+experiment also still passes.

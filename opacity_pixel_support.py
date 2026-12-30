@@ -26,9 +26,14 @@ def raster_box(a):
 def inspect(rectangles):
     if not 2<=len(rectangles)<=128:raise ValueError("need between 2 and 128 rectangles")
     boxes=list(map(rect,rectangles))
+    # Conservative raster footprints are invariant for every comparison.
+    # Compute them once per rectangle, not twice per pair. Preserve
+    # pair order and the exact rational interior intersection separately.
+    footprints=list(map(raster_box,boxes))
     pairs=[]
-    for (i,a),(j,b) in combinations(enumerate(boxes),2):
-        count=intersection(raster_box(a),raster_box(b))
+    for i,j in combinations(range(len(boxes)),2):
+        a,b=boxes[i],boxes[j]
+        count=intersection(footprints[i],footprints[j])
         if count:
             pairs.append({"rectangles":[i+1,j+1],"interior_overlap":str(intersection(a,b)),
                           "shared_unit_cells":count})
