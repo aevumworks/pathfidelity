@@ -32,11 +32,22 @@ def inside(p, edge_list):
                 n+=1
     return bool(n%2)
 
+def _bounds(ring):
+    xs, ys = zip(*ring)
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def _boxes_overlap(a, b):
+    # Closed bounds: touching is not disjoint.
+    return not (a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1])
+
+
 def signature(rings):
     """Return per-ring winding and containment, or reject unsupported topology."""
     if not rings:
         raise ValueError("empty path")
     all_edges=[]
+    all_bounds=[]
     winding=[]
     for ring in rings:
         if len(ring)<3 or len(set(ring))!=len(ring):
@@ -45,6 +56,11 @@ def signature(rings):
         area=sum(a[0]*b[1]-b[0]*a[1] for a,b in ring_edges)
         if not area:
             raise ValueError("zero signed area")
+        bounds = _bounds(ring)
+        # Only prior rings with overlapping closed bounds can touch or
+        # cross this ring. Preserve their order and exact edge predicates.
+        overlapping = [other for other, box in zip(all_edges, all_bounds)
+                       if _boxes_overlap(bounds, box)]
         for i,(a,b) in enumerate(ring_edges):
             prev=ring[i-1]
             if not orient(prev,a,b) and (between(prev,a,b) or between(a,b,prev)):
@@ -52,13 +68,19 @@ def signature(rings):
             for j,(c,d) in enumerate(ring_edges[i+1:],i+1):
                 if j!=i+1 and not (i==0 and j==len(ring)-1) and intersects(a,b,c,d):
                     raise ValueError("self-intersecting ring")
-            for other in all_edges:
+            for other in overlapping:
                 if any(intersects(a,b,c,d) for c,d in other):
                     raise ValueError("rings touch or cross")
         all_edges.append(ring_edges)
+        all_bounds.append(bounds)
         winding.append(1 if area>0 else -1)
-    nesting=tuple(tuple(j!=i and inside(ring[0], other)
-                        for j,other in enumerate(all_edges)) for i,ring in enumerate(rings))
+    # A point outside the closed bounding rectangle cannot be inside.
+    # For every remaining possibility the original exact ray test decides.
+    nesting=tuple(tuple(j!=i and box[0]<=ring[0][0]<=box[2]
+                        and box[1]<=ring[0][1]<=box[3]
+                        and inside(ring[0], other)
+                        for j,(other,box) in enumerate(zip(all_edges,all_bounds)))
+                  for i,ring in enumerate(rings))
     return tuple(winding),nesting
 
 def displacement_squared(source, target):

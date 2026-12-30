@@ -76,3 +76,34 @@ python replay_prune_compressor.py /path/to/baseline --current-first
 
 The comparison executes local source only, generates the existing
 synthetic fixtures, and does not alter either checkout.
+
+## Whole-ring broad phase
+
+After the segment-level change, a second optimization skips comparisons
+between entire rings whose closed bounds are strictly separated. It also
+rejects impossible containment when the test point lies outside the
+target's closed bounds. All remaining pairs use the unchanged exact
+segment and ray-crossing predicates. In particular, overlapping bounds do
+not prove either contact or containment.
+
+Compared with `dfa2545`, 128 disjoint rational rectangles (16 columns,
+8 rows, unit-spaced origins and side length 73/100) produce exactly the
+same complete winding/containment matrix. Three alternating runs of each
+implementation on local Python 3.12 gave median 1.208 s before and
+0.0373 s after (about 32x for this deliberately separated workload).
+For 24 nested rectangles with corners (i,i) and (100-i,100-i), where all
+boxes overlap, the respective medians were 0.0739 and 0.0806 s. This is a
+tradeoff, not a universal speedup; the output matrix remains quadratic.
+
+The independent rectangular interval oracle checks all 351 pairs among
+27 rational rectangles, including touches, crossings and strict
+containment. Nonrectangular controls ensure overlapping bounds alone
+never decide a result. All 200 existing development compressor reports
+in 40 cases also serialize identically to the immediate baseline, with
+the same digest shown above. The pinned native PyMuPDF 1.26.6 rectangle
+replay remains byte-identical. To rerun the core regression:
+
+```sh
+python -B -m unittest test_topology test_intersection_prune -v
+python -B replay_prune_compressor.py /path/to/dfa2545-checkout
+```

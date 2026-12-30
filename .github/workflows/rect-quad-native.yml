@@ -13,6 +13,8 @@ on:
       - test_rect_quad_receipt.py
       - 'quad-*.json'
       - topology.py
+      - test_topology.py
+      - test_intersection_prune.py
       - .github/workflows/rect-quad-native.yml
   pull_request:
 permissions:
@@ -30,7 +32,7 @@ jobs:
           persist-credentials: false
       - name: Run exact checker and pinned native package
         run: |
-          python3 -S -B -m unittest test_rect_quad_receipt -v
+          python3 -S -B -m unittest test_rect_quad_receipt test_topology test_intersection_prune -v
           python3 -m pip install "pymupdf==${{ matrix.pymupdf }}"
           python3 -B replay_rect_quad.py > /tmp/quad.json
           diff -u "quad-${{ matrix.pymupdf }}.json" /tmp/quad.json
