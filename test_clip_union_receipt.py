@@ -70,6 +70,35 @@ class ClipUnionTests(unittest.TestCase):
                     self.assertEqual(int(r["removed_area"]),len(expected-actual))
                     self.assertEqual(int(r["added_area"]),len(actual-expected))
 
+        # Compare exact cell order and winding for multiple compound
+        # children with fractional boundaries, including cancellation.
+        from fractions import Fraction
+        from random import Random
+        from clip_union_receipt import coverage_cells,covered
+        rng=Random(816)
+        for trial in range(24):
+            def doc():
+                children=[]
+                for k in range(4):
+                    rects=[]
+                    for _ in range(8):
+                        x0,y0=rng.randrange(12),rng.randrange(12)
+                        x1,y1=x0+rng.randrange(1,12),y0+rng.randrange(1,12)
+                        rects.append(tuple(Fraction(v,3) for v in (x0,y0,x1,y1))+(rng.choice((-1,1)),))
+                    children.append(("evenodd" if (trial+k)%2 else "nonzero",rects))
+                return dict(children=children,viewport=(8,8),fill="#000000",sha256="a")
+            a,b=doc(),doc()
+            coords=[r for d in (a,b) for _,rs in d["children"] for r in rs]
+            xs=sorted({v for r in coords for v in (r[0],r[2])})
+            ys=sorted({v for r in coords for v in (r[1],r[3])})
+            expected=[]
+            for x0,x1 in zip(xs,xs[1:]):
+                for y0,y1 in zip(ys,ys[1:]):
+                    x,y=(x0+x1)/2,(y0+y1)/2
+                    left,right=covered(a["children"],x,y),covered(b["children"],x,y)
+                    if left or right:expected.append((x0,y0,x1,y1,left,right))
+            self.assertEqual(list(coverage_cells(a,b)),expected)
+
     def test_report_generated_example_and_no_overwrite(self):
         examples=Path(__file__).with_name("examples")
         a=examples/"clip-coverage-approved.svg";b=examples/"clip-coverage-candidate.svg"

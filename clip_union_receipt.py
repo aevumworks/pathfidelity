@@ -55,15 +55,56 @@ def covered(children,x,y):
     return False
 
 
+def _coverage_rows(children,xs,ys):
+    """One exact bitset per x interval; union only after resolving each child."""
+    nx,ny=max(0,len(xs)-1),max(0,len(ys)-1)
+    xi={v:i for i,v in enumerate(xs)}
+    yi={v:i for i,v in enumerate(ys)}
+    union=[0]*nx
+    for rule,rects in children:
+        if not rects:continue
+        rows={}
+        indexed=[(xi[x0],xi[x1],yi[y0],yi[y1],sign)
+                 for x0,y0,x1,y1,sign in rects]
+        if rule=="evenodd" or all(r[-1]>0 for r in indexed) or all(r[-1]<0 for r in indexed):
+            for x0,x1,y0,y1,_ in indexed:
+                mask=((1<<(y1-y0))-1)<<y0
+                for x in range(x0,x1):
+                    rows[x]=(rows.get(x,0)^mask if rule=="evenodd" else rows.get(x,0)|mask)
+        else:
+            # Opposite winding inside a single child can cancel. Accumulate
+            # signed boundary events, then evaluate the winding on each cell.
+            events={}
+            for x0,x1,y0,y1,sign in indexed:
+                for x in range(x0,x1):
+                    if x not in events:events[x]=[0]*(ny+1)
+                    events[x][y0]+=sign
+                    events[x][y1]-=sign
+            for x,delta in events.items():
+                winding=mask=0
+                for y in range(ny):
+                    winding+=delta[y]
+                    if winding:mask|=1<<y
+                rows[x]=mask
+        for x,mask in rows.items():union[x]|=mask
+    return union
+
+
 def coverage_cells(a,b):
     all_rects=[rect for doc in (a,b) for _,rects in doc["children"] for rect in rects]
     xs=sorted({x for row in all_rects for x in (row[0],row[2])})
     ys=sorted({y for row in all_rects for y in (row[1],row[3])})
-    for x0,x1 in zip(xs,xs[1:]):
-        for y0,y1 in zip(ys,ys[1:]):
-            x,y=(x0+x1)/2,(y0+y1)/2
-            left,right=covered(a["children"],x,y),covered(b["children"],x,y)
-            if left or right:yield x0,y0,x1,y1,left,right
+    left_rows=_coverage_rows(a["children"],xs,ys)
+    right_rows=_coverage_rows(b["children"],xs,ys)
+    for i,(x0,x1) in enumerate(zip(xs,xs[1:])):
+        left,right=left_rows[i],right_rows[i]
+        remaining=left|right
+        # Lowest bit first preserves historical y ordering in the overlay.
+        while remaining:
+            bit=remaining&-remaining
+            j=bit.bit_length()-1
+            yield x0,ys[j],x1,ys[j+1],bool(left&bit),bool(right&bit)
+            remaining^=bit
 
 
 def compare(a,b):
