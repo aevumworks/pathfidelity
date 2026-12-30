@@ -1,0 +1,976 @@
+{
+  "cases": [
+    {
+      "end": "#ffffff",
+      "mode": "default",
+      "samples": [
+        {
+          "expected_rgb": [
+            0,
+            0,
+            0
+          ],
+          "folded_t": "0",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            0,
+            0,
+            0
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "-3/4",
+          "x": 10
+        },
+        {
+          "expected_rgb": [
+            0,
+            0,
+            0
+          ],
+          "folded_t": "0",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            0,
+            0,
+            0
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "-1/4",
+          "x": 30
+        },
+        {
+          "expected_rgb": [
+            64,
+            64,
+            64
+          ],
+          "folded_t": "1/4",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            64,
+            64,
+            64
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "1/4",
+          "x": 50
+        },
+        {
+          "expected_rgb": [
+            191,
+            191,
+            191
+          ],
+          "folded_t": "3/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            192,
+            192,
+            192
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "3/4",
+          "x": 70
+        },
+        {
+          "expected_rgb": [
+            255,
+            255,
+            255
+          ],
+          "folded_t": "1",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            255,
+            255,
+            255
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "5/4",
+          "x": 90
+        },
+        {
+          "expected_rgb": [
+            255,
+            255,
+            255
+          ],
+          "folded_t": "1",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            255,
+            255,
+            255
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "7/4",
+          "x": 110
+        }
+      ],
+      "start": "#000000"
+    },
+    {
+      "end": "#ffffff",
+      "mode": "pad",
+      "samples": [
+        {
+          "expected_rgb": [
+            0,
+            0,
+            0
+          ],
+          "folded_t": "0",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            0,
+            0,
+            0
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "-3/4",
+          "x": 10
+        },
+        {
+          "expected_rgb": [
+            0,
+            0,
+            0
+          ],
+          "folded_t": "0",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            0,
+            0,
+            0
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "-1/4",
+          "x": 30
+        },
+        {
+          "expected_rgb": [
+            64,
+            64,
+            64
+          ],
+          "folded_t": "1/4",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            64,
+            64,
+            64
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "1/4",
+          "x": 50
+        },
+        {
+          "expected_rgb": [
+            191,
+            191,
+            191
+          ],
+          "folded_t": "3/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            192,
+            192,
+            192
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "3/4",
+          "x": 70
+        },
+        {
+          "expected_rgb": [
+            255,
+            255,
+            255
+          ],
+          "folded_t": "1",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            255,
+            255,
+            255
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "5/4",
+          "x": 90
+        },
+        {
+          "expected_rgb": [
+            255,
+            255,
+            255
+          ],
+          "folded_t": "1",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            255,
+            255,
+            255
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "7/4",
+          "x": 110
+        }
+      ],
+      "start": "#000000"
+    },
+    {
+      "end": "#ffffff",
+      "mode": "repeat",
+      "samples": [
+        {
+          "expected_rgb": [
+            64,
+            64,
+            64
+          ],
+          "folded_t": "1/4",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            64,
+            64,
+            64
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "repeat",
+          "t": "-3/4",
+          "x": 10
+        },
+        {
+          "expected_rgb": [
+            191,
+            191,
+            191
+          ],
+          "folded_t": "3/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            192,
+            192,
+            192
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "repeat",
+          "t": "-1/4",
+          "x": 30
+        },
+        {
+          "expected_rgb": [
+            64,
+            64,
+            64
+          ],
+          "folded_t": "1/4",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            64,
+            64,
+            64
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "repeat",
+          "t": "1/4",
+          "x": 50
+        },
+        {
+          "expected_rgb": [
+            191,
+            191,
+            191
+          ],
+          "folded_t": "3/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            192,
+            192,
+            192
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "repeat",
+          "t": "3/4",
+          "x": 70
+        },
+        {
+          "expected_rgb": [
+            64,
+            64,
+            64
+          ],
+          "folded_t": "1/4",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            64,
+            64,
+            64
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "repeat",
+          "t": "5/4",
+          "x": 90
+        },
+        {
+          "expected_rgb": [
+            191,
+            191,
+            191
+          ],
+          "folded_t": "3/4",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            191,
+            191,
+            191
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "repeat",
+          "t": "7/4",
+          "x": 110
+        }
+      ],
+      "start": "#000000"
+    },
+    {
+      "end": "#ffffff",
+      "mode": "reflect",
+      "samples": [
+        {
+          "expected_rgb": [
+            191,
+            191,
+            191
+          ],
+          "folded_t": "3/4",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            191,
+            191,
+            191
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "reflect",
+          "t": "-3/4",
+          "x": 10
+        },
+        {
+          "expected_rgb": [
+            64,
+            64,
+            64
+          ],
+          "folded_t": "1/4",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            64,
+            64,
+            64
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "reflect",
+          "t": "-1/4",
+          "x": 30
+        },
+        {
+          "expected_rgb": [
+            64,
+            64,
+            64
+          ],
+          "folded_t": "1/4",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            64,
+            64,
+            64
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "reflect",
+          "t": "1/4",
+          "x": 50
+        },
+        {
+          "expected_rgb": [
+            191,
+            191,
+            191
+          ],
+          "folded_t": "3/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            192,
+            192,
+            192
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "reflect",
+          "t": "3/4",
+          "x": 70
+        },
+        {
+          "expected_rgb": [
+            191,
+            191,
+            191
+          ],
+          "folded_t": "3/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            192,
+            192,
+            192
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "reflect",
+          "t": "5/4",
+          "x": 90
+        },
+        {
+          "expected_rgb": [
+            64,
+            64,
+            64
+          ],
+          "folded_t": "1/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            63,
+            63,
+            63
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "reflect",
+          "t": "7/4",
+          "x": 110
+        }
+      ],
+      "start": "#000000"
+    },
+    {
+      "end": "#ff2000",
+      "mode": "default",
+      "samples": [
+        {
+          "expected_rgb": [
+            0,
+            32,
+            255
+          ],
+          "folded_t": "0",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            0,
+            32,
+            255
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "-3/4",
+          "x": 10
+        },
+        {
+          "expected_rgb": [
+            0,
+            32,
+            255
+          ],
+          "folded_t": "0",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            0,
+            32,
+            255
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "-1/4",
+          "x": 30
+        },
+        {
+          "expected_rgb": [
+            64,
+            32,
+            191
+          ],
+          "folded_t": "1/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            64,
+            32,
+            192
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "1/4",
+          "x": 50
+        },
+        {
+          "expected_rgb": [
+            191,
+            32,
+            64
+          ],
+          "folded_t": "3/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            192,
+            32,
+            64
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "3/4",
+          "x": 70
+        },
+        {
+          "expected_rgb": [
+            255,
+            32,
+            0
+          ],
+          "folded_t": "1",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            255,
+            32,
+            0
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "5/4",
+          "x": 90
+        },
+        {
+          "expected_rgb": [
+            255,
+            32,
+            0
+          ],
+          "folded_t": "1",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            255,
+            32,
+            0
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "7/4",
+          "x": 110
+        }
+      ],
+      "start": "#0020ff"
+    },
+    {
+      "end": "#ff2000",
+      "mode": "pad",
+      "samples": [
+        {
+          "expected_rgb": [
+            0,
+            32,
+            255
+          ],
+          "folded_t": "0",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            0,
+            32,
+            255
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "-3/4",
+          "x": 10
+        },
+        {
+          "expected_rgb": [
+            0,
+            32,
+            255
+          ],
+          "folded_t": "0",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            0,
+            32,
+            255
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "-1/4",
+          "x": 30
+        },
+        {
+          "expected_rgb": [
+            64,
+            32,
+            191
+          ],
+          "folded_t": "1/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            64,
+            32,
+            192
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "1/4",
+          "x": 50
+        },
+        {
+          "expected_rgb": [
+            191,
+            32,
+            64
+          ],
+          "folded_t": "3/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            192,
+            32,
+            64
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "3/4",
+          "x": 70
+        },
+        {
+          "expected_rgb": [
+            255,
+            32,
+            0
+          ],
+          "folded_t": "1",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            255,
+            32,
+            0
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "5/4",
+          "x": 90
+        },
+        {
+          "expected_rgb": [
+            255,
+            32,
+            0
+          ],
+          "folded_t": "1",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            255,
+            32,
+            0
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "pad",
+          "t": "7/4",
+          "x": 110
+        }
+      ],
+      "start": "#0020ff"
+    },
+    {
+      "end": "#ff2000",
+      "mode": "repeat",
+      "samples": [
+        {
+          "expected_rgb": [
+            64,
+            32,
+            191
+          ],
+          "folded_t": "1/4",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            64,
+            32,
+            191
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "repeat",
+          "t": "-3/4",
+          "x": 10
+        },
+        {
+          "expected_rgb": [
+            191,
+            32,
+            64
+          ],
+          "folded_t": "3/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            192,
+            32,
+            64
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "repeat",
+          "t": "-1/4",
+          "x": 30
+        },
+        {
+          "expected_rgb": [
+            64,
+            32,
+            191
+          ],
+          "folded_t": "1/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            64,
+            32,
+            192
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "repeat",
+          "t": "1/4",
+          "x": 50
+        },
+        {
+          "expected_rgb": [
+            191,
+            32,
+            64
+          ],
+          "folded_t": "3/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            192,
+            32,
+            64
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "repeat",
+          "t": "3/4",
+          "x": 70
+        },
+        {
+          "expected_rgb": [
+            64,
+            32,
+            191
+          ],
+          "folded_t": "1/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            64,
+            32,
+            192
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "repeat",
+          "t": "5/4",
+          "x": 90
+        },
+        {
+          "expected_rgb": [
+            191,
+            32,
+            64
+          ],
+          "folded_t": "3/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            191,
+            32,
+            63
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "repeat",
+          "t": "7/4",
+          "x": 110
+        }
+      ],
+      "start": "#0020ff"
+    },
+    {
+      "end": "#ff2000",
+      "mode": "reflect",
+      "samples": [
+        {
+          "expected_rgb": [
+            191,
+            32,
+            64
+          ],
+          "folded_t": "3/4",
+          "matched": true,
+          "max_channel_delta": 0,
+          "observed_rgb": [
+            191,
+            32,
+            64
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "reflect",
+          "t": "-3/4",
+          "x": 10
+        },
+        {
+          "expected_rgb": [
+            64,
+            32,
+            191
+          ],
+          "folded_t": "1/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            64,
+            32,
+            192
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "reflect",
+          "t": "-1/4",
+          "x": 30
+        },
+        {
+          "expected_rgb": [
+            64,
+            32,
+            191
+          ],
+          "folded_t": "1/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            64,
+            32,
+            192
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "reflect",
+          "t": "1/4",
+          "x": 50
+        },
+        {
+          "expected_rgb": [
+            191,
+            32,
+            64
+          ],
+          "folded_t": "3/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            192,
+            32,
+            64
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "reflect",
+          "t": "3/4",
+          "x": 70
+        },
+        {
+          "expected_rgb": [
+            191,
+            32,
+            64
+          ],
+          "folded_t": "3/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            192,
+            32,
+            64
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "reflect",
+          "t": "5/4",
+          "x": 90
+        },
+        {
+          "expected_rgb": [
+            64,
+            32,
+            191
+          ],
+          "folded_t": "1/4",
+          "matched": true,
+          "max_channel_delta": 1,
+          "observed_rgb": [
+            63,
+            32,
+            191
+          ],
+          "scope": "ideal_opaque_two_stop_spread_sample",
+          "spread_method": "reflect",
+          "t": "7/4",
+          "x": 110
+        }
+      ],
+      "start": "#0020ff"
+    }
+  ],
+  "matched": 48,
+  "samples": 48,
+  "wrong_pad_samples": 16,
+  "wrong_pad_samples_rejected": 16
+}

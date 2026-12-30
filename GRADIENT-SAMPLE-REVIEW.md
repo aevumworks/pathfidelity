@@ -56,3 +56,5 @@ reference, and runs the local native raster replay requiring the sRGB
 controls. Another Inkscape version may legitimately
 produce different values. If a different renderer supports the property,
 the linearRGB samples should pass rather than being treated as regressions.
+
+For samples beyond the gradient segment, the [gradient spread receipt](GRADIENT-SPREAD-REVIEW.md) checks explicit padding, repetition and reflection independently of the interior color sample.
