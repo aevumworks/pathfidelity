@@ -54,3 +54,5 @@ The native workflow generates fonts in a temporary workspace, verifies the
 fixture bytes before use, and extracts the release and two exact source
 revisions against the same fixture list. It compares the aggregate report
 with `font-outline-observed.json`. No proprietary font files are included.
+
+The complementary [shaped text advance receipt](FONT-ADVANCE-REVIEW.md) verifies selected layout behavior: native FontTools subsets with identical glyph geometry and metrics can differ after ligature or kerning features are omitted.
