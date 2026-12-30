@@ -1,0 +1,275 @@
+{
+  "cases": [
+    {
+      "declaration": "default",
+      "expected": 0,
+      "gray": 0,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 0,
+      "opacity": "1"
+    },
+    {
+      "declaration": "default",
+      "expected": 128,
+      "gray": 128,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 128,
+      "opacity": "1"
+    },
+    {
+      "declaration": "default",
+      "expected": 255,
+      "gray": 255,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 255,
+      "opacity": "1"
+    },
+    {
+      "declaration": "default",
+      "expected": 0,
+      "gray": 0,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 0,
+      "opacity": "1/2"
+    },
+    {
+      "declaration": "default",
+      "expected": 64,
+      "gray": 128,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 64,
+      "opacity": "1/2"
+    },
+    {
+      "declaration": "default",
+      "expected": 128,
+      "gray": 255,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 128,
+      "opacity": "1/2"
+    },
+    {
+      "declaration": "attribute-luminance",
+      "expected": 0,
+      "gray": 0,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 0,
+      "opacity": "1"
+    },
+    {
+      "declaration": "attribute-luminance",
+      "expected": 128,
+      "gray": 128,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 128,
+      "opacity": "1"
+    },
+    {
+      "declaration": "attribute-luminance",
+      "expected": 255,
+      "gray": 255,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 255,
+      "opacity": "1"
+    },
+    {
+      "declaration": "attribute-luminance",
+      "expected": 0,
+      "gray": 0,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 0,
+      "opacity": "1/2"
+    },
+    {
+      "declaration": "attribute-luminance",
+      "expected": 64,
+      "gray": 128,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 64,
+      "opacity": "1/2"
+    },
+    {
+      "declaration": "attribute-luminance",
+      "expected": 128,
+      "gray": 255,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 128,
+      "opacity": "1/2"
+    },
+    {
+      "declaration": "attribute-alpha",
+      "expected": 255,
+      "gray": 0,
+      "matched": false,
+      "mode": "alpha",
+      "observed": 0,
+      "opacity": "1"
+    },
+    {
+      "declaration": "attribute-alpha",
+      "expected": 255,
+      "gray": 128,
+      "matched": false,
+      "mode": "alpha",
+      "observed": 128,
+      "opacity": "1"
+    },
+    {
+      "declaration": "attribute-alpha",
+      "expected": 255,
+      "gray": 255,
+      "matched": true,
+      "mode": "alpha",
+      "observed": 255,
+      "opacity": "1"
+    },
+    {
+      "declaration": "attribute-alpha",
+      "expected": 128,
+      "gray": 0,
+      "matched": false,
+      "mode": "alpha",
+      "observed": 0,
+      "opacity": "1/2"
+    },
+    {
+      "declaration": "attribute-alpha",
+      "expected": 128,
+      "gray": 128,
+      "matched": false,
+      "mode": "alpha",
+      "observed": 64,
+      "opacity": "1/2"
+    },
+    {
+      "declaration": "attribute-alpha",
+      "expected": 128,
+      "gray": 255,
+      "matched": true,
+      "mode": "alpha",
+      "observed": 128,
+      "opacity": "1/2"
+    },
+    {
+      "declaration": "style-luminance",
+      "expected": 0,
+      "gray": 0,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 0,
+      "opacity": "1"
+    },
+    {
+      "declaration": "style-luminance",
+      "expected": 128,
+      "gray": 128,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 128,
+      "opacity": "1"
+    },
+    {
+      "declaration": "style-luminance",
+      "expected": 255,
+      "gray": 255,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 255,
+      "opacity": "1"
+    },
+    {
+      "declaration": "style-luminance",
+      "expected": 0,
+      "gray": 0,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 0,
+      "opacity": "1/2"
+    },
+    {
+      "declaration": "style-luminance",
+      "expected": 64,
+      "gray": 128,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 64,
+      "opacity": "1/2"
+    },
+    {
+      "declaration": "style-luminance",
+      "expected": 128,
+      "gray": 255,
+      "matched": true,
+      "mode": "luminance",
+      "observed": 128,
+      "opacity": "1/2"
+    },
+    {
+      "declaration": "style-alpha",
+      "expected": 255,
+      "gray": 0,
+      "matched": false,
+      "mode": "alpha",
+      "observed": 0,
+      "opacity": "1"
+    },
+    {
+      "declaration": "style-alpha",
+      "expected": 255,
+      "gray": 128,
+      "matched": false,
+      "mode": "alpha",
+      "observed": 128,
+      "opacity": "1"
+    },
+    {
+      "declaration": "style-alpha",
+      "expected": 255,
+      "gray": 255,
+      "matched": true,
+      "mode": "alpha",
+      "observed": 255,
+      "opacity": "1"
+    },
+    {
+      "declaration": "style-alpha",
+      "expected": 128,
+      "gray": 0,
+      "matched": false,
+      "mode": "alpha",
+      "observed": 0,
+      "opacity": "1/2"
+    },
+    {
+      "declaration": "style-alpha",
+      "expected": 128,
+      "gray": 128,
+      "matched": false,
+      "mode": "alpha",
+      "observed": 64,
+      "opacity": "1/2"
+    },
+    {
+      "declaration": "style-alpha",
+      "expected": 128,
+      "gray": 255,
+      "matched": true,
+      "mode": "alpha",
+      "observed": 128,
+      "opacity": "1/2"
+    }
+  ],
+  "matched": 22
+}

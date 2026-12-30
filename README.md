@@ -1145,3 +1145,7 @@ visible RGBA pixel and transparent location against the independent
 approved/delivered raster masks (invisible RGB is ignored).
 This is a scoped continuous-geometry diagnostic, not arbitrary SVG
 rendering equivalence.
+
+### SVG grayscale mask-mode qualification
+
+[Mask sample review](MASK-SAMPLE-REVIEW.md): native Inkscape 1.4 rendered 8 of 30 interior alpha samples differently from the declared-mode reference.
