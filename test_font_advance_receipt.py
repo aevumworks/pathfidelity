@@ -11,3 +11,10 @@ class FontAdvance(unittest.TestCase):
         p={'size_px':100,'runs':[{'id':'pair','text':'AV','advance_64':5440}]}
         for value in (True,5440.0,-1):
             with self.assertRaises(ValueError):review(p,{'size_px':100,'runs':[{'id':'pair','advance_64':value}]})
+    def test_direction_is_part_of_approved_layout(self):
+        p={'size_px':100,'direction':'ttb','runs':[{'id':'pair','text':'AB','advance_64':12160}]}
+        r={'size_px':100,'direction':'ttb','runs':[{'id':'pair','advance_64':12160}]}
+        self.assertTrue(review(p,r)['matches'])
+        self.assertFalse(review(p,dict(r,direction='ltr'))['matches'])
+        self.assertFalse(review(p,{k:v for k,v in r.items() if k!='direction'})['matches'])
+        with self.assertRaises(ValueError):review(dict(p,direction='unknown'),r)

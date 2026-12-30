@@ -11,7 +11,7 @@ def capture(path,plan):
     with Path(path).open('rb') as f:b=f.read(16*1024*1024+1)
     if not 0<len(b)<=16*1024*1024:raise ValueError('font budget')
     font=ImageFont.truetype(io.BytesIO(b),plan['size_px'],layout_engine=ImageFont.Layout.RAQM)
-    return {'size_px':plan['size_px'],'runs':[{'id':k,'advance_64':round(font.getlength(r['text'],direction='ltr',language='en')*64)} for k,r in rows.items()]}
+    return {**({'direction':plan['direction']} if 'direction' in plan else {}),'size_px':plan['size_px'],'runs':[{'id':k,'advance_64':round(font.getlength(r['text'],direction=plan.get('direction','ltr'),language='en')*64)} for k,r in rows.items()]}
 
 
 def replay():

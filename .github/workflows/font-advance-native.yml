@@ -1,9 +1,9 @@
 name: Native font layout feature subset
 on:
   push:
-    paths: ['font_advance*.py','test_font_advance_receipt.py','font-advance-observed.json','FONT-ADVANCE-REVIEW.md','.github/workflows/font-advance-native.yml']
+    paths: ['font_advance*.py','test_font_advance_receipt.py','font-advance-observed.json','font-advance-vertical-observed.json','FONT-ADVANCE-REVIEW.md','.github/workflows/font-advance-native.yml']
   pull_request:
-    paths: ['font_advance*.py','test_font_advance_receipt.py','font-advance-observed.json','FONT-ADVANCE-REVIEW.md','.github/workflows/font-advance-native.yml']
+    paths: ['font_advance*.py','test_font_advance_receipt.py','font-advance-observed.json','font-advance-vertical-observed.json','FONT-ADVANCE-REVIEW.md','.github/workflows/font-advance-native.yml']
 permissions:
   contents: read
 jobs:
@@ -33,4 +33,6 @@ jobs:
       - run: python -m pip install fonttools==4.61.1 Pillow==13.0.0
       - run: |
           python -B font_advance_replay.py > actual.json
-          python -c "import json; a=json.load(open('actual.json')); b=json.load(open('font-advance-observed.json')); assert a['cases']==b['cases'] and a['matched']==3 and len(a['cases'])==9"
+          python -c "import json; a=json.load(open('actual.json')); b=json.load(open('font-advance-observed.json','font-advance-vertical-observed.json')); assert a['cases']==b['cases'] and a['matched']==3 and len(a['cases'])==9"
+          python -B font_advance_vertical_replay.py > actual-vertical.json
+          python -c "import json; a=json.load(open('actual-vertical.json')); b=json.load(open('font-advance-vertical-observed.json')); assert a['cases']==b['cases'] and a['matched']==12 and len(a['cases'])==18"
