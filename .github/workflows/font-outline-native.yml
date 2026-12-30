@@ -1,0 +1,42 @@
+name: Static font outline evidence
+on:
+  push:
+    paths: ['font_*','test_font_outline_receipt.py','font-outline-observed.json','FONT-OUTLINE-RECEIPT.md','.github/workflows/font-outline-native.yml']
+  pull_request:
+    paths: ['font_*','test_font_outline_receipt.py','font-outline-observed.json','FONT-OUTLINE-RECEIPT.md','.github/workflows/font-outline-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -S -B -m unittest test_font_outline_receipt
+      - run: python -m pip install fonttools==4.61.1
+      - run: |
+          root="$PWD"
+          work="$(mktemp -d)"
+          cd "$work"
+          npm --cache "$work/cache" install --ignore-scripts --no-audit --no-fund --save-exact opentype.js@2.0.2
+          for spec in opentypejs/opentype.js:508edea4d5eb444baf044d0341bde7c88c17e101:master hoeeeeeh/opentype.js:dcf8a342fc95c0f919f33dbdb2920fa403465827:candidate; do
+            IFS=: read -r repo sha dest <<< "$spec"
+            curl -fsSL "https://codeload.github.com/$repo/tar.gz/$sha" -o "$dest.tgz"
+            gzip -dc "$dest.tgz" > "$dest.tar"
+            test "$(git get-tar-commit-id < "$dest.tar")" = "$sha"
+            mkdir "$dest"
+            tar xf "$dest.tar" -C "$dest" --strip-components=1
+          done
+          python -B "$root/font_fixture_build.py" > approved.json
+          node "$root/font_outline_capture.mjs" "$work/node_modules/opentype.js/dist/opentype.mjs" > release.json
+          node "$root/font_outline_capture.mjs" "$work/master/src/opentype.mjs" > master.json
+          node "$root/font_outline_capture.mjs" "$work/candidate/src/opentype.mjs" > candidate.json
+          python -S -B "$root/font_outline_replay.py" approved.json release.json master.json candidate.json > observed.json
+          diff -u "$root/font-outline-observed.json" observed.json

@@ -1,0 +1,56 @@
+{
+  "candidate": {
+    "CFF": {
+      "approved_glyphs": 54,
+      "centerline_commands_matched": 54,
+      "closed_outline_matched": 54,
+      "closure_only_mismatch": 0,
+      "fonts": 18,
+      "unavailable": 0
+    },
+    "CFF2": {
+      "approved_glyphs": 54,
+      "centerline_commands_matched": 54,
+      "closed_outline_matched": 0,
+      "closure_only_mismatch": 54,
+      "fonts": 18,
+      "unavailable": 0
+    }
+  },
+  "master": {
+    "CFF": {
+      "approved_glyphs": 54,
+      "centerline_commands_matched": 54,
+      "closed_outline_matched": 54,
+      "closure_only_mismatch": 0,
+      "fonts": 18,
+      "unavailable": 0
+    },
+    "CFF2": {
+      "approved_glyphs": 54,
+      "centerline_commands_matched": 0,
+      "closed_outline_matched": 0,
+      "closure_only_mismatch": 0,
+      "fonts": 18,
+      "unavailable": 54
+    }
+  },
+  "release": {
+    "CFF": {
+      "approved_glyphs": 54,
+      "centerline_commands_matched": 54,
+      "closed_outline_matched": 54,
+      "closure_only_mismatch": 0,
+      "fonts": 18,
+      "unavailable": 0
+    },
+    "CFF2": {
+      "approved_glyphs": 54,
+      "centerline_commands_matched": 0,
+      "closed_outline_matched": 0,
+      "closure_only_mismatch": 0,
+      "fonts": 18,
+      "unavailable": 54
+    }
+  }
+}

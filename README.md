@@ -16,6 +16,8 @@ python3 -B calibrate.py --budget .0071 'M1 0L9.0049 .0049L9 9.1054L1 9.1054ZM1.0
 
 ## Evidence and counterexamples
 
+* [Static CFF2 outline delivery](FONT-OUTLINE-RECEIPT.md): 36 generated complete fonts, 108 selected glyphs per parser; distinguish unavailable glyphs and explicit closure from matching coordinate commands.
+
 * [Exact rectangle/convex-quad containment](RECT-QUAD-REPLAY.md): two native PyMuPDF releases, 10,368 lattice comparisons; four-corner receipt detects 400 false-positive native rectangle decisions.
 
 * **Exact matched control.** At 46 ASCII path bytes, both encodings have squared
