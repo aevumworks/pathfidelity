@@ -27,3 +27,22 @@ Run `python -S -B -m unittest test_svg_aria_reference_receipt` for the
 independent tests. With SVGO 4.1.0 and Inkscape 1.4 installed,
 `python -B replay_svg_aria.py /path/to/svgo/dist/svgo-node.cjs` regenerates
 the observation. The checker does not change its input.
+
+## Compare actual delivered SVG files
+
+Use an independently approved original SVG with explicit root `role="img"`,
+ordered nonempty label references and complete simple title/desc targets.
+Record its SHA-256 separately and run:
+
+```sh
+python -S -B svg_aria_file_review.py approved.svg delivered.svg --require-approved-sha256 APPROVED_SHA256
+```
+
+Exit 0 means selected static text and role declarations match, 1 means a
+difference, 2 means evidence is unavailable (including duplicate IDs,
+invalid or incomplete original, unsupported XML or stale approval).
+Exact ID spelling may change when references still resolve to the same
+ordered text. The files are bounded trusted UTF-8 SVGs, at most 1 MiB each.
+No pixel or browser AX claim is implied, and neither file is modified.
+The offline file tests check renamed IDs, reversed label order, missing
+description link, missing role, ambiguous ID and stale approval.
