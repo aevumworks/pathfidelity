@@ -1,5 +1,7 @@
 # PathFidelity
 
+[Raw BGRA overlay receipt](RAW-BGRA-RECEIPT.md) verifies exact opacity and premultiplied channels independently.
+
 [Opaque gradient midpoint receipt](GRADIENT-SAMPLE-REVIEW.md): six actual Inkscape gradient samples separate sRGB from linear-light interpolation under an independently approved color contract.
 [Recoloring interface receipt](PALETTE-CONTEXT-REVIEW.md): native multi-palette checks catch frozen colors and lost public context IDs.
 
