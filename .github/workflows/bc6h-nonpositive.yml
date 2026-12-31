@@ -1,0 +1,32 @@
+name: Native signed HDR nonpositive projection
+on:
+  push:
+    paths: ['bc6h_nonpositive_replay.py','nonpositive_rgb_receipt.py','test_nonpositive_rgb_receipt.py','bc6h-nonpositive-*-observed.json','.github/workflows/bc6h-nonpositive.yml']
+  pull_request:
+    paths: ['bc6h_nonpositive_replay.py','nonpositive_rgb_receipt.py','test_nonpositive_rgb_receipt.py','bc6h-nonpositive-*-observed.json','.github/workflows/bc6h-nonpositive.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - pillow: '12.2.0'
+            capture: '1220'
+          - pillow: '13.0.0'
+            capture: '1300'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==${{ matrix.pillow }}
+      - run: |
+          root="$(mktemp -d)"
+          curl -fsSL --max-time 25 https://raw.githubusercontent.com/iOrange/bcdec/80859ed3b7afb1c527a2a99d70c61457bea72d0c/bcdec.h -o "$root/bcdec.h"
+          python -B bc6h_nonpositive_replay.py "$root/bcdec.h" > actual.json
+          cmp actual.json bc6h-nonpositive-${{ matrix.capture }}-observed.json
+          python -S -B -m unittest test_nonpositive_rgb_receipt
