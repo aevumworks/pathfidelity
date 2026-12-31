@@ -1,0 +1,30 @@
+name: Native Chrome SVG accessibility observation
+on:
+  push:
+    paths: ['replay_svg_aria_ax.py','test_svg_aria_ax.py','capture_svg_aria.cjs','svg-aria-source.svg','.github/workflows/svg-aria-ax-native.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_svg_aria_ax
+      - run: |
+          google-chrome --version
+          chromedriver --version
+          python -m pip install selenium==4.37.0
+          npm install --prefix /tmp/svg-aria-ax --ignore-scripts --no-audit --no-fund svgo@4.1.0
+      - run: |
+          python -B replay_svg_aria_ax.py /tmp/svg-aria-ax/node_modules/svgo/dist/svgo-node.cjs | tee ax-observed.json
+          python -c "import json; r=json.load(open('ax-observed.json')); assert r['rows']['fixture']['match']; assert r['rows']['preserve-both']['match']"

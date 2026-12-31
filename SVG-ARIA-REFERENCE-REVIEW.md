@@ -46,3 +46,18 @@ ordered text. The files are bounded trusted UTF-8 SVGs, at most 1 MiB each.
 No pixel or browser AX claim is implied, and neither file is modified.
 The offline file tests check renamed IDs, reversed label order, missing
 description link, missing role, ambiguous ID and stale approval.
+
+## Browser-computed AX observation
+
+The separate `svg-aria-ax-native.yml` workflow runs the same five local
+SVG variants as inline HTML in a real Chrome instance. It resolves the
+SVG root's DOM backend node ID, then queries that node's Accessibility
+tree, recording ignored state, computed role, name and description.
+The source control must have role image, name "Delivery Receipt" and
+description "Two checks"; the ID+role preservation variant must match
+that control. Other variants are observations rather than presumed
+browser outcomes. This check does not establish screen-reader behavior,
+keyboard accessibility or general SVG accessibility compliance.
+
+The local extraction tests use constructed CDP response objects; only
+a successful native browser job establishes actual AX results.
