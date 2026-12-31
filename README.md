@@ -1,5 +1,7 @@
 # PathFidelity
 
+[Circle containment receipt](CIRCLE-CONTAINMENT-RECEIPT.md) checks every vertex against a proposed circle with exact rational arithmetic.
+
 [Raw BGRA overlay receipt](RAW-BGRA-RECEIPT.md) verifies exact opacity and premultiplied channels independently.
 
 [Opaque gradient midpoint receipt](GRADIENT-SAMPLE-REVIEW.md): six actual Inkscape gradient samples separate sRGB from linear-light interpolation under an independently approved color contract.
