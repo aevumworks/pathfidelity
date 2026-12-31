@@ -1,0 +1,2196 @@
+{
+  "cli_controls": [
+    {
+      "case": "native",
+      "exit": 1,
+      "report": {
+        "axes": {
+          "cumulative": true,
+          "rectangles": false
+        },
+        "different_layers": {
+          "cumulative": [],
+          "rectangles": [
+            0,
+            1
+          ]
+        },
+        "matched": false,
+        "roster": {
+          "cumulative": [
+            2,
+            2
+          ],
+          "rectangles": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "case": "explicit_bars",
+      "exit": 0,
+      "report": {
+        "axes": {
+          "cumulative": true,
+          "rectangles": true
+        },
+        "different_layers": {
+          "cumulative": [],
+          "rectangles": []
+        },
+        "matched": true,
+        "roster": {
+          "cumulative": [
+            2,
+            2
+          ],
+          "rectangles": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "case": "wrong_counts",
+      "exit": 1,
+      "report": {
+        "axes": {
+          "cumulative": false,
+          "rectangles": true
+        },
+        "different_layers": {
+          "cumulative": [
+            0
+          ],
+          "rectangles": []
+        },
+        "matched": false,
+        "roster": {
+          "cumulative": [
+            2,
+            2
+          ],
+          "rectangles": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "case": "wrong_bin_position",
+      "exit": 1,
+      "report": {
+        "axes": {
+          "cumulative": true,
+          "rectangles": false
+        },
+        "different_layers": {
+          "cumulative": [],
+          "rectangles": [
+            0
+          ]
+        },
+        "matched": false,
+        "roster": {
+          "cumulative": [
+            2,
+            2
+          ],
+          "rectangles": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "case": "missing_layer",
+      "exit": 1,
+      "report": {
+        "axes": {
+          "cumulative": true,
+          "rectangles": false
+        },
+        "different_layers": {
+          "cumulative": [],
+          "rectangles": []
+        },
+        "matched": false,
+        "roster": {
+          "cumulative": [
+            2,
+            2
+          ],
+          "rectangles": [
+            2,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "case": "wrong_pin",
+      "exit": 2,
+      "report": {
+        "reason": "ValueError",
+        "status": "unavailable"
+      }
+    }
+  ],
+  "matplotlib": "3.10.8",
+  "numpy": "2.3.5",
+  "rows": [
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": true,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": true,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": true,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": true,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": true,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": true,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": true,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": true,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 8,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 8,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 8,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 8,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 8,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 8,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 8,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 8,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 8,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 8,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 8,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 8,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 8,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 8,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 8,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 8,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 6,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 6,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 6,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 6,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 6,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 6,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 6,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 6,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 2,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": true,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": true,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": true,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": true,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": true,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": true,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": true,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": true,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 12,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 12,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 12,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 12,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 12,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 12,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 12,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 12,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 12,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 12,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 12,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 12,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 12,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 12,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 12,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 12,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        -2,
+        -2,
+        -2,
+        -2
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 9,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 9,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 9,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 9,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "vertical",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 9,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 9,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "bar",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 9,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": false
+    },
+    {
+      "bad_rectangles": 9,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": true,
+      "geometry_match": false,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "native",
+      "orientation": "horizontal",
+      "weighted": true
+    },
+    {
+      "bad_rectangles": 0,
+      "bottom": [
+        1,
+        0,
+        -2,
+        4
+      ],
+      "counts_match": null,
+      "geometry_match": true,
+      "groups": 3,
+      "histtype": "barstacked",
+      "mode": "explicit-bars",
+      "orientation": "horizontal",
+      "weighted": true
+    }
+  ]
+}
