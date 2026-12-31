@@ -1,0 +1,69 @@
+{
+  "fonttools": "4.61.1",
+  "rows": [
+    {
+      "baseline": {
+        "flag_array_bytes": 800,
+        "glyphs": 100,
+        "meaning_sha256": "2eff4d297b6b81330ccafb67b2c2425a301c7ba7055ea31f164f6ad4944b0f77",
+        "points_per_glyph": 8,
+        "triplet_array_bytes": 85850
+      },
+      "window": {
+        "flag_array_bytes": 800,
+        "glyphs": 100,
+        "meaning_sha256": "2eff4d297b6b81330ccafb67b2c2425a301c7ba7055ea31f164f6ad4944b0f77",
+        "points_per_glyph": 8,
+        "triplet_array_bytes": 3185
+      }
+    },
+    {
+      "baseline": {
+        "flag_array_bytes": 16000,
+        "glyphs": 500,
+        "meaning_sha256": "b747d979685d4ec839627130ae31f254680ab74f28de637c518a1d873352b8ee",
+        "points_per_glyph": 32,
+        "triplet_array_bytes": 8517000
+      },
+      "window": {
+        "flag_array_bytes": 16000,
+        "glyphs": 500,
+        "meaning_sha256": "b747d979685d4ec839627130ae31f254680ab74f28de637c518a1d873352b8ee",
+        "points_per_glyph": 32,
+        "triplet_array_bytes": 63940
+      }
+    },
+    {
+      "baseline": {
+        "flag_array_bytes": 64000,
+        "glyphs": 2000,
+        "meaning_sha256": "4594476d7125731045a8245d6dd80cc64036f8461089097fc2050c405821db88",
+        "points_per_glyph": 32,
+        "triplet_array_bytes": 136068000
+      },
+      "window": {
+        "flag_array_bytes": 64000,
+        "glyphs": 2000,
+        "meaning_sha256": "4594476d7125731045a8245d6dd80cc64036f8461089097fc2050c405821db88",
+        "points_per_glyph": 32,
+        "triplet_array_bytes": 255940
+      }
+    },
+    {
+      "baseline": {
+        "flag_array_bytes": 160000,
+        "glyphs": 5000,
+        "meaning_sha256": "02e1191b2fd8815370db872238491857af620a9bf9647052a77a1da93f4f3312",
+        "points_per_glyph": 32,
+        "triplet_array_bytes": 850170000
+      },
+      "window": {
+        "flag_array_bytes": 160000,
+        "glyphs": 5000,
+        "meaning_sha256": "02e1191b2fd8815370db872238491857af620a9bf9647052a77a1da93f4f3312",
+        "points_per_glyph": 32,
+        "triplet_array_bytes": 639940
+      }
+    }
+  ]
+}

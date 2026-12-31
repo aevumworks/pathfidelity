@@ -1,0 +1,28 @@
+name: Native bounded WOFF2 triplet windows
+on:
+  push:
+    paths: ['woff2_triplet*.py','woff2-triplet-*.json','WOFF2-TRIPLET-WINDOW.md','.github/workflows/woff2-triplet.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '4.61.1'
+            capture: '4611'
+          - version: '4.69.1'
+            capture: '4691'
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -m pip install fonttools==${{ matrix.version }}
+      - run: python -B -m unittest woff2_triplet_checks -q
+      - run: python -B woff2_triplet_native.py > actual.json && cmp actual.json woff2-triplet-${{ matrix.capture }}.json
