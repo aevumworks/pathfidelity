@@ -64,17 +64,26 @@ to avoid antialiasing and boundary ambiguity. Coordinates are signed
 integer user units; transforms, strokes, clipping, masks, opacity and
 color are not inferred.
 
-Hosted JavaScript checked 28,000 pixel locations: 6,100 opaque witnesses,
-19,388 transparent witnesses and 2,512 excluded boundary pixels.
-407,808 independent floating point point samples agree with the exact
+Hosted JavaScript checked 48,000 pixel locations: 14,724 opaque witnesses,
+28,644 transparent witnesses and 4,632 excluded boundary pixels.
+693,888 independent floating point point samples agree with the exact
 classifier. This is geometric evidence, not a native pixel observation.
+
+The [initial native guarded comparison](https://github.com/aevumworks/pathfidelity/actions/runs/53029143955)
+showed zero disagreement at every guarded witness in the four initial
+cases, despite the earlier 178/177 differing alpha edge pixels. This is
+a meaningful limitation, not proof of full-image equality. Two further
+wide/tall fixtures exercise a larger geometric radius discrepancy; the
+simulated incorrect model differs from the correct model at eight cells
+each that are confidently classified by both. Native results for the
+additional cases are pending.
 
 ```sh
 node --test rounded-rect-raster-witness.test.mjs
 node rounded-rect-raster-replay.mjs | python rounded-rect-raster-native.py
 ```
 
-The second command checks the actual native alpha channels on four original
+The second command checks the actual native alpha channels on six original
 SVGs. It reports separate opaque/exterior failures for implicit and explicit
 radii. Native observation is pending until the new workflow runs. A passing
 guarded sample set is not a guarantee of equality of edge pixels.

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {resolve} from "./rounded-rect-radius.mjs";
 import {classify} from "./rounded-rect-raster-witness.mjs";
-const plans=[{"viewport":[100,60],"rectangle":[60,30],"rx":{"unit":"percent","value":20},"ry":null},{"viewport":[60,100],"rectangle":[30,60],"rx":null,"ry":{"unit":"percent","value":20}},{"viewport":[100,100],"rectangle":[60,50],"rx":{"unit":"percent","value":20},"ry":null},{"viewport":[100,60],"rectangle":[60,30],"rx":{"unit":"percent","value":20},"ry":{"unit":"percent","value":20}}];
+const plans=[{"viewport":[100,60],"rectangle":[60,30],"rx":{"unit":"percent","value":20},"ry":null},{"viewport":[60,100],"rectangle":[30,60],"rx":null,"ry":{"unit":"percent","value":20}},{"viewport":[100,100],"rectangle":[60,50],"rx":{"unit":"percent","value":20},"ry":null},{"viewport":[100,60],"rectangle":[60,30],"rx":{"unit":"percent","value":20},"ry":{"unit":"percent","value":20}},{"viewport":[200,50],"rectangle":[140,40],"rx":{"unit":"percent","value":20},"ry":null},{"viewport":[50,200],"rectangle":[40,140],"rx":null,"ry":{"unit":"percent","value":20}}];
 test("guarded opacity witnesses agree with independent floating point sampled checks",()=>{
  let counts={opaque:0,transparent:0,boundary:0},checks=0;
  for(const plan of plans){
@@ -18,7 +18,7 @@ test("guarded opacity witnesses agree with independent floating point sampled ch
    }
   }
  }
- assert.deepEqual({counts,checks},{"counts":{"opaque":6100,"transparent":19388,"boundary":2512},"checks":407808});
+ assert.deepEqual({counts,checks},{"counts":{"opaque":14724,"transparent":28644,"boundary":4632},"checks":693888});
 });
 test("reject zero radii and noninteger origins",()=>{
  assert.throws(()=>classify({...plans[0],rx:null,ry:null},[10,10],0,0));
