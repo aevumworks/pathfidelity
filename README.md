@@ -1172,3 +1172,5 @@ pixels, and six local linear samples exceed the fixed analytic
 two-level tolerance.
 
 [Exact shaped font mask receipt](FONT-RASTER-RECEIPT.md): equal outlines and advances can still render different text.
+
+[SVG text-alternative reference receipt](SVG-ARIA-REFERENCE-REVIEW.md): actual SVGO 4.1.0 optimizer and Inkscape raster controls distinguish identical pixels from lost explicit ARIA references and roles. Static declarations only; browser AX was not observed.

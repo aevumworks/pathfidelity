@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="24" role="img" aria-labelledby="title suffix" aria-describedby="detail">
+  <title id="title">Delivery</title>
+  <defs><linearGradient id="paint"><stop offset="0" stop-color="blue"/></linearGradient></defs>
+  <g><title id="suffix">Receipt</title><desc id="detail">Two checks</desc>
+    <rect fill="url(#paint)" width="10" height="10"/>
+  </g>
+</svg>

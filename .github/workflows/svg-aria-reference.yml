@@ -1,0 +1,37 @@
+name: Native SVG text-reference and raster receipt
+on:
+  push:
+    paths: ['svg_aria_reference_receipt.py','test_svg_aria_reference_receipt.py','svg-aria-source.svg','svg-aria-reference-observed.json','capture_svg_aria.cjs','replay_svg_aria.py','SVG-ARIA-REFERENCE-REVIEW.md','.github/workflows/svg-aria-reference.yml']
+  pull_request:
+    paths: ['svg_aria_reference_receipt.py','test_svg_aria_reference_receipt.py','svg-aria-source.svg','svg-aria-reference-observed.json','capture_svg_aria.cjs','replay_svg_aria.py','SVG-ARIA-REFERENCE-REVIEW.md','.github/workflows/svg-aria-reference.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_svg_aria_reference_receipt
+      - run: python -m pip install Pillow==13.0.0
+      - run: |
+          if ! command -v inkscape >/dev/null; then sudo apt-get update; sudo apt-get install -y --no-install-recommends inkscape; fi
+          npm install --prefix /tmp/svg-aria-svgo --ignore-scripts --no-audit --no-fund svgo@4.1.0
+      - run: |
+          python -B replay_svg_aria.py /tmp/svg-aria-svgo/node_modules/svgo/dist/svgo-node.cjs > actual.json
+          python - <<'PY'
+          import json
+          a=json.load(open('actual.json'))
+          b=json.load(open('svg-aria-reference-observed.json'))
+          assert not a['browser_ax_observed'] and a['svgo']==b['svgo']
+          assert [{k:v for k,v in r.items() if k!='rgba_sha256'} for r in a['rows']]==[{k:v for k,v in r.items() if k!='rgba_sha256'} for r in b['rows']]
+          assert len({r['rgba_sha256'] for r in a['rows']})==1
+          PY

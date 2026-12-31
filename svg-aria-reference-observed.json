@@ -1,0 +1,87 @@
+{
+  "browser_ax_observed": false,
+  "inkscape": "1.4",
+  "rows": [
+    {
+      "name": "fixture",
+      "receipt": {
+        "descriptions_match": true,
+        "labels_match": true,
+        "matched": true,
+        "role_matches": true,
+        "unresolved_descriptions": 0,
+        "unresolved_labels": 0
+      },
+      "rgba_sha256": "6bde36f05514b9dabeec8f5c671118229a44c41aa87b63ba1958776f6bf37e1a",
+      "size": [
+        32,
+        24
+      ]
+    },
+    {
+      "name": "default",
+      "receipt": {
+        "descriptions_match": false,
+        "labels_match": false,
+        "matched": false,
+        "role_matches": false,
+        "unresolved_descriptions": 1,
+        "unresolved_labels": 2
+      },
+      "rgba_sha256": "6bde36f05514b9dabeec8f5c671118229a44c41aa87b63ba1958776f6bf37e1a",
+      "size": [
+        32,
+        24
+      ]
+    },
+    {
+      "name": "preserve",
+      "receipt": {
+        "descriptions_match": true,
+        "labels_match": true,
+        "matched": false,
+        "role_matches": false,
+        "unresolved_descriptions": 0,
+        "unresolved_labels": 0
+      },
+      "rgba_sha256": "6bde36f05514b9dabeec8f5c671118229a44c41aa87b63ba1958776f6bf37e1a",
+      "size": [
+        32,
+        24
+      ]
+    },
+    {
+      "name": "no-cleanup",
+      "receipt": {
+        "descriptions_match": true,
+        "labels_match": true,
+        "matched": false,
+        "role_matches": false,
+        "unresolved_descriptions": 0,
+        "unresolved_labels": 0
+      },
+      "rgba_sha256": "6bde36f05514b9dabeec8f5c671118229a44c41aa87b63ba1958776f6bf37e1a",
+      "size": [
+        32,
+        24
+      ]
+    },
+    {
+      "name": "preserve-both",
+      "receipt": {
+        "descriptions_match": true,
+        "labels_match": true,
+        "matched": true,
+        "role_matches": true,
+        "unresolved_descriptions": 0,
+        "unresolved_labels": 0
+      },
+      "rgba_sha256": "6bde36f05514b9dabeec8f5c671118229a44c41aa87b63ba1958776f6bf37e1a",
+      "size": [
+        32,
+        24
+      ]
+    }
+  ],
+  "svgo": "4.1.0"
+}
