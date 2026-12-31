@@ -1,0 +1,18 @@
+{
+  "three": "187",
+  "direct": {
+    "cases": 96,
+    "screenDepth": 96,
+    "wMismatches": 0,
+    "varyingMismatches": 0,
+    "matches": 96
+  },
+  "roundtrip": {
+    "cases": 96,
+    "screenDepth": 96,
+    "wMismatches": 64,
+    "varyingMismatches": 64,
+    "matches": 32
+  },
+  "rowsSha256": "49c17b94c1ba8cd5dd059135a06000a2170d86f8d573c0957711258b75bbcf3a"
+}

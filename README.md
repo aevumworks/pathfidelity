@@ -24,6 +24,7 @@ python3 -B calibrate.py --budget .0071 'M1 0L9.0049 .0049L9 9.1054L1 9.1054ZM1.0
 ```
 
 ## Evidence and counterexamples
+* [Perspective varying receipt](CLIP-VARYING-RECEIPT.md): two native Three.js CPU versions, each 96 depth-edit controls and 96 roundtrips; 64 roundtrips preserve NDC but change perspective interpolation.
 
 * [Streamplot domain receipt](STREAMPLOT-DOMAIN-RECEIPT.md): 32 native plots expose 24 automatic/partial normalization mismatches and eight correct explicit controls.
 

@@ -1,0 +1,31 @@
+name: Native perspective varying receipt
+on:
+  push:
+    paths: ['clip_varying_receipt*.mjs','three-clip-varying-native.mjs','three-clip-*-observed.json','CLIP-VARYING-RECEIPT.md','.github/workflows/clip-varying.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '0.187.0'
+            capture: '187'
+          - version: '0.188.0'
+            capture: '188'
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test clip_varying_receipt.test.mjs
+      - run: |
+          root="$(mktemp -d)"
+          npm --prefix "$root" install --ignore-scripts --no-audit --no-fund three@${{ matrix.version }}
+          node three-clip-varying-native.mjs "$root/node_modules/three" > actual.json
+          cmp actual.json three-clip-${{ matrix.capture }}-observed.json
