@@ -24,6 +24,7 @@ python3 -B calibrate.py --budget .0071 'M1 0L9.0049 .0049L9 9.1054L1 9.1054ZM1.0
 ```
 
 ## Evidence and counterexamples
+* [SVG group matrix receipt](SVG-GROUP-MATRIX-RECEIPT.md): distinguish preserved contour structure from inherited coordinate transforms during font import.
 * [Bounded WOFF2 triplet window](WOFF2-TRIPLET-WINDOW.md): 5,000 invented glyphs, identical native coordinates, vastly less cumulative array input; measured tradeoff on small glyph groups.
 * [Affine area receipt](AFFINE-AREA-RECEIPT.md): exact determinant and shoelace cross-check distinguish collapsed and sheared quadrilateral area from matching vertices.
 * [Perspective varying receipt](CLIP-VARYING-RECEIPT.md): two native Three.js CPU versions, each 96 depth-edit controls and 96 roundtrips; 64 roundtrips preserve NDC but change perspective interpolation.
