@@ -1,9 +1,9 @@
 name: Native SVG palette context receipt
 on:
   push:
-    paths: ['palette_context*.py','test_palette_context_receipt.py','capture_svgo_palette.mjs','examples/palette-context/*','palette-context-observed.json','PALETTE-CONTEXT-REVIEW.md','.github/workflows/palette-context.yml']
+    paths: ['palette_context*.py','test_palette_context_receipt.py','capture_svgo_palette.mjs','examples/palette-context/*','palette-context-observed.json','capture_palette_context*.py','test_capture_palette_context.py','palette-capture-trial-observed.json','PALETTE-CONTEXT-REVIEW.md','.github/workflows/palette-context.yml']
   pull_request:
-    paths: ['palette_context*.py','test_palette_context_receipt.py','capture_svgo_palette.mjs','examples/palette-context/*','palette-context-observed.json','PALETTE-CONTEXT-REVIEW.md','.github/workflows/palette-context.yml']
+    paths: ['palette_context*.py','test_palette_context_receipt.py','capture_svgo_palette.mjs','examples/palette-context/*','palette-context-observed.json','capture_palette_context*.py','test_capture_palette_context.py','palette-capture-trial-observed.json','PALETTE-CONTEXT-REVIEW.md','.github/workflows/palette-context.yml']
 permissions:
   contents: read
 jobs:
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -O -S -B -m unittest test_palette_context_receipt
+      - run: python -O -S -B -m unittest test_palette_context_receipt test_capture_palette_context
   native:
     runs-on: ubuntu-latest
     timeout-minutes: 7
@@ -43,3 +43,5 @@ jobs:
           cmp /tmp/palette-generated/preserve-ids.svg examples/palette-context/preserve-ids.svg
           python -B palette_context_replay.py > actual.json
           python -c "import json; a=json.load(open('actual.json')); b=json.load(open('palette-context-observed.json')); assert a == b"
+          python -B capture_palette_context_trial.py > actual-capture.json
+          python -c "import json; assert json.load(open('actual-capture.json')) == json.load(open('palette-capture-trial-observed.json'))"

@@ -61,3 +61,27 @@ The plan contains an explicit context-node ID/tag map, sample coordinates,
 and states with complete color assignments and expected opaque hex colors.
 Exit 0: exact contract match; 1: mismatch; 2: invalid or unavailable evidence.
 Use an independently approved plan; do not infer it from the candidate.
+
+## Capture and verify in one command
+
+For a trusted local, small self-contained SVG with an explicit integer canvas
+and supported vector primitives, the capture CLI now runs both renderers and
+returns a combined receipt. It does not modify the candidate or plan.
+
+```sh
+python -B capture_palette_context.py examples/palette-context/plan.json examples/palette-context/preserve-ids.svg --renderer both --require-plan-sha256 7b2c9ea6204e21930e384b3ac3e00de2c0db178abf8cbe4fdc0b90631d363d63
+```
+
+Use `--renderer inkscape --observed-only` or
+`--renderer resvg --observed-only` to emit a capture directly usable by the
+original standard-library receipt command. Exit 0 means every requested
+renderer matched; 1 means at least one mismatch; 2 means capture was invalid
+or unavailable. An incorrect plan digest stops before rendering. This is
+a trusted-input workflow, **not a sandbox for untrusted SVG files**. Unsupported
+elements, external references and non-integer/oversized canvases are outside
+the supported input contract.
+
+The [native CLI trial](palette-capture-trial-observed.json) executes eight
+capture/independent-receipt pairs with Chinese and space-containing filenames,
+then checks combined positive and negative verdicts. The original and
+preserved-ID output pass; the default and flattened output fail.

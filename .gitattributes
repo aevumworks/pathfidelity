@@ -6,3 +6,4 @@ examples/canny/*.json -text
 # Approved palette plan, asset bytes, and observations
 examples/palette-context/* -text
 /palette-context-observed.json -text
+/palette-capture-trial-observed.json -text

@@ -1,0 +1,186 @@
+{
+  "asset/inkscape": {
+    "capture_exit": 0,
+    "receipt": {
+      "asset_digest_matches": true,
+      "matched": true,
+      "missing_or_wrong_context_ids": [],
+      "missing_states": [],
+      "unexpected_states": [],
+      "wrong_derived_input_states": [],
+      "wrong_samples": []
+    },
+    "receipt_exit": 0
+  },
+  "asset/resvg": {
+    "capture_exit": 0,
+    "receipt": {
+      "asset_digest_matches": true,
+      "matched": true,
+      "missing_or_wrong_context_ids": [],
+      "missing_states": [],
+      "unexpected_states": [],
+      "wrong_derived_input_states": [],
+      "wrong_samples": []
+    },
+    "receipt_exit": 0
+  },
+  "both-asset": {
+    "capture_exit": 0,
+    "renderer_matches": {
+      "inkscape": true,
+      "resvg": true
+    }
+  },
+  "both-flat-control": {
+    "capture_exit": 1,
+    "renderer_matches": {
+      "inkscape": false,
+      "resvg": false
+    }
+  },
+  "default/inkscape": {
+    "capture_exit": 1,
+    "receipt": {
+      "asset_digest_matches": true,
+      "matched": false,
+      "missing_or_wrong_context_ids": [
+        "palette-gradient",
+        "palette-ink"
+      ],
+      "missing_states": [
+        "p00",
+        "p01",
+        "p10",
+        "p11"
+      ],
+      "unexpected_states": [],
+      "wrong_derived_input_states": [],
+      "wrong_samples": []
+    },
+    "receipt_exit": 1
+  },
+  "default/resvg": {
+    "capture_exit": 1,
+    "receipt": {
+      "asset_digest_matches": true,
+      "matched": false,
+      "missing_or_wrong_context_ids": [
+        "palette-gradient",
+        "palette-ink"
+      ],
+      "missing_states": [
+        "p00",
+        "p01",
+        "p10",
+        "p11"
+      ],
+      "unexpected_states": [],
+      "wrong_derived_input_states": [],
+      "wrong_samples": []
+    },
+    "receipt_exit": 1
+  },
+  "flat-control/inkscape": {
+    "capture_exit": 1,
+    "receipt": {
+      "asset_digest_matches": true,
+      "matched": false,
+      "missing_or_wrong_context_ids": [],
+      "missing_states": [],
+      "unexpected_states": [],
+      "wrong_derived_input_states": [],
+      "wrong_samples": [
+        [
+          "p01",
+          "gradient-a"
+        ],
+        [
+          "p01",
+          "gradient-b"
+        ],
+        [
+          "p10",
+          "ink-a"
+        ],
+        [
+          "p11",
+          "gradient-a"
+        ],
+        [
+          "p11",
+          "gradient-b"
+        ],
+        [
+          "p11",
+          "ink-a"
+        ]
+      ]
+    },
+    "receipt_exit": 1
+  },
+  "flat-control/resvg": {
+    "capture_exit": 1,
+    "receipt": {
+      "asset_digest_matches": true,
+      "matched": false,
+      "missing_or_wrong_context_ids": [],
+      "missing_states": [],
+      "unexpected_states": [],
+      "wrong_derived_input_states": [],
+      "wrong_samples": [
+        [
+          "p01",
+          "gradient-a"
+        ],
+        [
+          "p01",
+          "gradient-b"
+        ],
+        [
+          "p10",
+          "ink-a"
+        ],
+        [
+          "p11",
+          "gradient-a"
+        ],
+        [
+          "p11",
+          "gradient-b"
+        ],
+        [
+          "p11",
+          "ink-a"
+        ]
+      ]
+    },
+    "receipt_exit": 1
+  },
+  "preserve-ids/inkscape": {
+    "capture_exit": 0,
+    "receipt": {
+      "asset_digest_matches": true,
+      "matched": true,
+      "missing_or_wrong_context_ids": [],
+      "missing_states": [],
+      "unexpected_states": [],
+      "wrong_derived_input_states": [],
+      "wrong_samples": []
+    },
+    "receipt_exit": 0
+  },
+  "preserve-ids/resvg": {
+    "capture_exit": 0,
+    "receipt": {
+      "asset_digest_matches": true,
+      "matched": true,
+      "missing_or_wrong_context_ids": [],
+      "missing_states": [],
+      "unexpected_states": [],
+      "wrong_derived_input_states": [],
+      "wrong_samples": []
+    },
+    "receipt_exit": 0
+  }
+}
