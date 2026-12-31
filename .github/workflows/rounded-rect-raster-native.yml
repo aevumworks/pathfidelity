@@ -1,0 +1,24 @@
+name: Native guarded rounded rectangle raster witness
+on:
+  push:
+    paths: ['rounded-rect-raster-*.mjs','rounded-rect-raster-native.py','.github/workflows/rounded-rect-raster-native.yml','rounded-rect-radius.mjs']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test rounded-rect-raster-witness.test.mjs
+      - run: python -m pip install CairoSVG==2.9.1 Pillow==13.0.0
+      - run: node rounded-rect-raster-replay.mjs | python rounded-rect-raster-native.py

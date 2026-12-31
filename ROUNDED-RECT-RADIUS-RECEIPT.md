@@ -43,3 +43,38 @@ no native results are claimed until it completes.
 ```sh
 node rounded-rect-replay.mjs | python rounded-rect-native.py
 ```
+
+## Actual native observation
+
+The [pinned CairoSVG 2.9.1 job](https://github.com/aevumworks/pathfidelity/actions/runs/53028797525)
+completed: implicit versus explicit resolved radii differed at 178 alpha
+pixels for rx-only and 177 for ry-only. Square-viewport and both-percent
+controls had zero differing pixels. These are four synthetic cases, not a
+general renderer conformance claim.
+
+## Independent guarded raster witness
+
+The follow-up checks geometric alpha occupancy rather than relying solely
+on agreement between two renderings. For the positive-radii, opaque-filled,
+untransformed rectangle contract, an exact integer ellipse-distance
+test classifies the entire pixel square expanded by a one-pixel guard.
+Strictly interior guarded pixels require alpha 255, strictly exterior
+guarded pixels require alpha 0. The others are deliberately not judged,
+to avoid antialiasing and boundary ambiguity. Coordinates are signed
+integer user units; transforms, strokes, clipping, masks, opacity and
+color are not inferred.
+
+Hosted JavaScript checked 28,000 pixel locations: 6,100 opaque witnesses,
+19,388 transparent witnesses and 2,512 excluded boundary pixels.
+407,808 independent floating point point samples agree with the exact
+classifier. This is geometric evidence, not a native pixel observation.
+
+```sh
+node --test rounded-rect-raster-witness.test.mjs
+node rounded-rect-raster-replay.mjs | python rounded-rect-raster-native.py
+```
+
+The second command checks the actual native alpha channels on four original
+SVGs. It reports separate opaque/exterior failures for implicit and explicit
+radii. Native observation is pending until the new workflow runs. A passing
+guarded sample set is not a guarantee of equality of edge pixels.
