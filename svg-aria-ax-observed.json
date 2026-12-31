@@ -1,0 +1,50 @@
+{
+  "browser": "159.0.8154.58",
+  "rows": {
+    "default": {
+      "match": false,
+      "observed": {
+        "description": "Two checks",
+        "ignored": false,
+        "name": "Delivery",
+        "role": "image"
+      }
+    },
+    "fixture": {
+      "match": true,
+      "observed": {
+        "description": "Two checks",
+        "ignored": false,
+        "name": "Delivery Receipt",
+        "role": "image"
+      }
+    },
+    "no-cleanup": {
+      "match": true,
+      "observed": {
+        "description": "Two checks",
+        "ignored": false,
+        "name": "Delivery Receipt",
+        "role": "image"
+      }
+    },
+    "preserve": {
+      "match": true,
+      "observed": {
+        "description": "Two checks",
+        "ignored": false,
+        "name": "Delivery Receipt",
+        "role": "image"
+      }
+    },
+    "preserve-both": {
+      "match": true,
+      "observed": {
+        "description": "Two checks",
+        "ignored": false,
+        "name": "Delivery Receipt",
+        "role": "image"
+      }
+    }
+  }
+}

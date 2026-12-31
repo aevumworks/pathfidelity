@@ -1,7 +1,7 @@
 name: Native Chrome SVG accessibility observation
 on:
   push:
-    paths: ['replay_svg_aria_ax.py','test_svg_aria_ax.py','capture_svg_aria.cjs','svg-aria-source.svg','.github/workflows/svg-aria-ax-native.yml']
+    paths: ['replay_svg_aria_ax.py','test_svg_aria_ax.py','svg_aria_ax_receipt.py','svg-aria-ax-observed.json','test_svg_aria_ax_receipt.py','examples/svg-aria-ax/approved.json','capture_svg_aria.cjs','svg-aria-source.svg','.github/workflows/svg-aria-ax-native.yml']
   pull_request:
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_svg_aria_ax
+      - run: python -S -B -m unittest test_svg_aria_ax test_svg_aria_ax_receipt
       - run: |
           google-chrome --version
           chromedriver --version
@@ -28,3 +28,5 @@ jobs:
       - run: |
           python -B replay_svg_aria_ax.py /tmp/svg-aria-ax/node_modules/svgo/dist/svgo-node.cjs | tee ax-observed.json
           python -c "import json; r=json.load(open('ax-observed.json')); assert r['rows']['fixture']['match']; assert r['rows']['preserve-both']['match']"
+      - run: |
+          python -c "import json; a=json.load(open('ax-observed.json')); b=json.load(open('svg-aria-ax-observed.json')); assert a['browser']!=b['browser'] or a==b"

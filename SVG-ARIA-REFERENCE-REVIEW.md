@@ -15,9 +15,7 @@ role as well. All five captures (source plus four configurations) render
 the exact same 32x24 RGBA pixels in Inkscape 1.4. The checker reports
 ordered simple title/desc references, unresolved IDs and role separately.
 
-This is **static declaration and native raster evidence only**. Chromium
-AX name, description, and role computation were not observed: the local
-Chromium binary was missing and the official browser download failed.
+The original capture records **static declaration and native raster evidence only**. A later independent hosted Chrome AX observation is documented below.
 No browser or assistive-technology equivalence is inferred from these
 declarations. Scope: trusted synthetic SVGs, explicit root attributes
 and simple title/desc references, not arbitrary HTML ARIA or host img
@@ -61,3 +59,29 @@ keyboard accessibility or general SVG accessibility compliance.
 
 The local extraction tests use constructed CDP response objects; only
 a successful native browser job establishes actual AX results.
+
+### Actual hosted browser result
+
+[Chrome 159.0.8154.58, native job 164052823183](https://github.com/aevumworks/PathFidelity/actions/runs/52984884632/job/164052823183)
+completed successfully. The independently observed root was unignored
+and had computed role image for all five variants. The default optimized
+variant lost the word "Receipt" from the name; all four other variants
+preserved the approved tuple. The description stayed "Two checks" in
+every variant. Thus the static declaration check and this particular
+browser observation answer different questions: the explicit role can
+be removed even when Chrome still computes image. Neither result
+establishes what every accessibility consumer will do.
+
+The actual job's JSON result is archived in
+[svg-aria-ax-observed.json](svg-aria-ax-observed.json). The independent
+stdlib-only receiver checks four explicit fields against a pinned plan.
+It can consume a single observed tuple, or the recorded browser report
+with a named variant; a captured match does not authenticate the
+producer or establish real-world assistive technology behavior.
+
+```sh
+python -S -B svg_aria_ax_receipt.py examples/svg-aria-ax/approved.json svg-aria-ax-observed.json --require-plan-sha256 f02b0667c4ad396904f8d01d214db72c270169fddf6be6611fd9b39df8b99c0c --variant default
+```
+
+Exit 1, name mismatch; replace default with preserve-both for exit 0.
+Exit 2 means unavailable or malformed evidence.

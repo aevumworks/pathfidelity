@@ -7,3 +7,5 @@ examples/canny/*.json -text
 examples/palette-context/* -text
 /palette-context-observed.json -text
 /palette-capture-trial-observed.json -text
+
+/examples/svg-aria-ax/approved.json -text
