@@ -85,3 +85,13 @@ python -S -B svg_aria_ax_receipt.py examples/svg-aria-ax/approved.json svg-aria-
 
 Exit 1, name mismatch; replace default with preserve-both for exit 0.
 Exit 2 means unavailable or malformed evidence.
+
+### Open a self-contained evidence card
+
+[Download/open the standalone HTML](svg-aria-ax-demo.html) from the
+source archive. It displays the recorded static and Chrome observations
+side by side, with the native job link and both source capture digests.
+The blue rectangle is the original source illustration—not a live
+rerender of five variants. No packages or network are needed to read
+the file. Regenerate the deterministic evidence card with
+`python -S -B build_svg_aria_ax_demo.py`; use `--check` to verify it.
