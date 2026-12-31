@@ -1,0 +1,31 @@
+name: Native shadow material handoff receipt
+on:
+  push:
+    paths: ['shadow_material_receipt*.mjs','three-shadow-material-*.mjs','three-shadow-material-*-observed.json','.github/workflows/shadow-material-native.yml']
+  pull_request:
+    paths: ['shadow_material_receipt*.mjs','three-shadow-material-*.mjs','three-shadow-material-*-observed.json','.github/workflows/shadow-material-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - version: '0.182.0'
+            capture: '182'
+          - version: '0.187.0'
+            capture: '187'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          root="$(mktemp -d)"
+          npm --prefix "$root" install --ignore-scripts --no-audit --no-fund three@${{ matrix.version }}
+          node three-shadow-material-native.mjs "$root/node_modules/three" > actual.json
+          cmp actual.json three-shadow-material-${{ matrix.capture }}-observed.json
+          node --test shadow_material_receipt.test.mjs
