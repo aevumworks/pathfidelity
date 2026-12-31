@@ -1,0 +1,45 @@
+name: Native SVG palette context receipt
+on:
+  push:
+    paths: ['palette_context*.py','test_palette_context_receipt.py','capture_svgo_palette.mjs','examples/palette-context/*','palette-context-observed.json','PALETTE-CONTEXT-REVIEW.md','.github/workflows/palette-context.yml']
+  pull_request:
+    paths: ['palette_context*.py','test_palette_context_receipt.py','capture_svgo_palette.mjs','examples/palette-context/*','palette-context-observed.json','PALETTE-CONTEXT-REVIEW.md','.github/workflows/palette-context.yml']
+permissions:
+  contents: read
+jobs:
+  reference:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -O -S -B -m unittest test_palette_context_receipt
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install Pillow==13.0.0 resvg-py==0.6.0
+      - run: |
+          if ! command -v inkscape >/dev/null; then sudo apt-get update; sudo apt-get install -y --no-install-recommends inkscape; fi
+          mkdir -p /tmp/palette-svgo /tmp/palette-generated
+          npm install --prefix /tmp/palette-svgo --ignore-scripts --no-audit --no-fund svgo@4.1.0
+          node capture_svgo_palette.mjs /tmp/palette-svgo/node_modules/svgo/lib/svgo-node.js /tmp/palette-generated
+          cmp /tmp/palette-generated/default.svg examples/palette-context/default.svg
+          cmp /tmp/palette-generated/preserve-ids.svg examples/palette-context/preserve-ids.svg
+          python -B palette_context_replay.py > actual.json
+          python -c "import json; a=json.load(open('actual.json')); b=json.load(open('palette-context-observed.json')); assert a == b"

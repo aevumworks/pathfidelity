@@ -1,0 +1,74 @@
+{
+  "context_nodes": {
+    "palette-gradient": "defs",
+    "palette-ink": "svg"
+  },
+  "samples": {
+    "gradient-a": [
+      22,
+      8
+    ],
+    "gradient-b": [
+      54,
+      8
+    ],
+    "ink-a": [
+      8,
+      8
+    ],
+    "ink-b": [
+      40,
+      8
+    ]
+  },
+  "states": {
+    "p00": {
+      "colors": {
+        "palette-gradient": "#984651",
+        "palette-ink": "#123c70"
+      },
+      "expected": {
+        "gradient-a": "#984651",
+        "gradient-b": "#984651",
+        "ink-a": "#123c70",
+        "ink-b": "#e5a322"
+      }
+    },
+    "p01": {
+      "colors": {
+        "palette-gradient": "#2fa886",
+        "palette-ink": "#123c70"
+      },
+      "expected": {
+        "gradient-a": "#2fa886",
+        "gradient-b": "#2fa886",
+        "ink-a": "#123c70",
+        "ink-b": "#e5a322"
+      }
+    },
+    "p10": {
+      "colors": {
+        "palette-gradient": "#984651",
+        "palette-ink": "#eaf6ff"
+      },
+      "expected": {
+        "gradient-a": "#984651",
+        "gradient-b": "#984651",
+        "ink-a": "#eaf6ff",
+        "ink-b": "#e5a322"
+      }
+    },
+    "p11": {
+      "colors": {
+        "palette-gradient": "#2fa886",
+        "palette-ink": "#eaf6ff"
+      },
+      "expected": {
+        "gradient-a": "#2fa886",
+        "gradient-b": "#2fa886",
+        "ink-a": "#eaf6ff",
+        "ink-b": "#e5a322"
+      }
+    }
+  }
+}

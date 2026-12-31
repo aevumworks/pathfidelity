@@ -1,6 +1,7 @@
 # PathFidelity
 
 [Opaque gradient midpoint receipt](GRADIENT-SAMPLE-REVIEW.md): six actual Inkscape gradient samples separate sRGB from linear-light interpolation under an independently approved color contract.
+[Recoloring interface receipt](PALETTE-CONTEXT-REVIEW.md): native multi-palette checks catch frozen colors and lost public context IDs.
 
 **An SVG path can stay the same size and move by the same amount, yet lose a hole.**
 

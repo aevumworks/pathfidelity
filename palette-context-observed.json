@@ -1,0 +1,890 @@
+{
+  "asset/inkscape": {
+    "observed": {
+      "asset_sha256": "dd82d942c93be0d23ad3a7726abf99b8aae17b120310b90c9494c7759311388c",
+      "states": {
+        "p00": {
+          "input_sha256": "a138bea58302fb77eac903fb31516555facead6b871327bbe79445c1c60325f3",
+          "samples": {
+            "gradient-a": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "gradient-b": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "ink-a": [
+              18,
+              60,
+              112,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p01": {
+          "input_sha256": "8f84c5a40b2b2ea111a5981e5526a779a9f1f12328946e2ab18371382d2a4a82",
+          "samples": {
+            "gradient-a": [
+              47,
+              168,
+              134,
+              255
+            ],
+            "gradient-b": [
+              47,
+              168,
+              134,
+              255
+            ],
+            "ink-a": [
+              18,
+              60,
+              112,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p10": {
+          "input_sha256": "1f401232a01ba85494d71ca8bce5c1b8fcf9027ad8f2761d4613bf0157b927a8",
+          "samples": {
+            "gradient-a": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "gradient-b": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "ink-a": [
+              234,
+              246,
+              255,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p11": {
+          "input_sha256": "d8f78ed3884bc5cfaca7a92f4e771fdfd92fcf7fe8b2b53f5502f9ad1c3e3d9e",
+          "samples": {
+            "gradient-a": [
+              47,
+              168,
+              134,
+              255
+            ],
+            "gradient-b": [
+              47,
+              168,
+              134,
+              255
+            ],
+            "ink-a": [
+              234,
+              246,
+              255,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        }
+      }
+    },
+    "receipt": {
+      "asset_digest_matches": true,
+      "matched": true,
+      "missing_or_wrong_context_ids": [],
+      "missing_states": [],
+      "unexpected_states": [],
+      "wrong_derived_input_states": [],
+      "wrong_samples": []
+    }
+  },
+  "asset/resvg": {
+    "observed": {
+      "asset_sha256": "dd82d942c93be0d23ad3a7726abf99b8aae17b120310b90c9494c7759311388c",
+      "states": {
+        "p00": {
+          "input_sha256": "a138bea58302fb77eac903fb31516555facead6b871327bbe79445c1c60325f3",
+          "samples": {
+            "gradient-a": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "gradient-b": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "ink-a": [
+              18,
+              60,
+              112,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p01": {
+          "input_sha256": "8f84c5a40b2b2ea111a5981e5526a779a9f1f12328946e2ab18371382d2a4a82",
+          "samples": {
+            "gradient-a": [
+              47,
+              168,
+              134,
+              255
+            ],
+            "gradient-b": [
+              47,
+              168,
+              134,
+              255
+            ],
+            "ink-a": [
+              18,
+              60,
+              112,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p10": {
+          "input_sha256": "1f401232a01ba85494d71ca8bce5c1b8fcf9027ad8f2761d4613bf0157b927a8",
+          "samples": {
+            "gradient-a": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "gradient-b": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "ink-a": [
+              234,
+              246,
+              255,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p11": {
+          "input_sha256": "d8f78ed3884bc5cfaca7a92f4e771fdfd92fcf7fe8b2b53f5502f9ad1c3e3d9e",
+          "samples": {
+            "gradient-a": [
+              47,
+              168,
+              134,
+              255
+            ],
+            "gradient-b": [
+              47,
+              168,
+              134,
+              255
+            ],
+            "ink-a": [
+              234,
+              246,
+              255,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        }
+      }
+    },
+    "receipt": {
+      "asset_digest_matches": true,
+      "matched": true,
+      "missing_or_wrong_context_ids": [],
+      "missing_states": [],
+      "unexpected_states": [],
+      "wrong_derived_input_states": [],
+      "wrong_samples": []
+    }
+  },
+  "default/inkscape": {
+    "observed": {
+      "asset_sha256": "9514f266404f545c864277861a03b0705e585617e279034c949a01ffca618794",
+      "states": {}
+    },
+    "receipt": {
+      "asset_digest_matches": true,
+      "matched": false,
+      "missing_or_wrong_context_ids": [
+        "palette-gradient",
+        "palette-ink"
+      ],
+      "missing_states": [
+        "p00",
+        "p01",
+        "p10",
+        "p11"
+      ],
+      "unexpected_states": [],
+      "wrong_derived_input_states": [],
+      "wrong_samples": []
+    }
+  },
+  "default/resvg": {
+    "observed": {
+      "asset_sha256": "9514f266404f545c864277861a03b0705e585617e279034c949a01ffca618794",
+      "states": {}
+    },
+    "receipt": {
+      "asset_digest_matches": true,
+      "matched": false,
+      "missing_or_wrong_context_ids": [
+        "palette-gradient",
+        "palette-ink"
+      ],
+      "missing_states": [
+        "p00",
+        "p01",
+        "p10",
+        "p11"
+      ],
+      "unexpected_states": [],
+      "wrong_derived_input_states": [],
+      "wrong_samples": []
+    }
+  },
+  "flat-control/inkscape": {
+    "observed": {
+      "asset_sha256": "f5c5ec877c462789aa389ad1b9a5fc3b8807590b5dc379e8ef7211ab53124ed2",
+      "states": {
+        "p00": {
+          "input_sha256": "773762945e07cab7ca96bc0daf68b62f394d2dc5fe4bab4c2a1fe55c715cec39",
+          "samples": {
+            "gradient-a": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "gradient-b": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "ink-a": [
+              18,
+              60,
+              112,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p01": {
+          "input_sha256": "975344d16b905e161a0e823c6ca31731aa4572b1ee3b0b54414eda305156a450",
+          "samples": {
+            "gradient-a": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "gradient-b": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "ink-a": [
+              18,
+              60,
+              112,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p10": {
+          "input_sha256": "fea47a06ac0c1e46a6bf60a0a090f4ac1eb1b285ed4b1d5e98056e38d9a12193",
+          "samples": {
+            "gradient-a": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "gradient-b": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "ink-a": [
+              18,
+              60,
+              112,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p11": {
+          "input_sha256": "ae78b2c3e1ffaf18c65d40674ab0296229e27700407b2331866c518f640c3702",
+          "samples": {
+            "gradient-a": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "gradient-b": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "ink-a": [
+              18,
+              60,
+              112,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        }
+      }
+    },
+    "receipt": {
+      "asset_digest_matches": true,
+      "matched": false,
+      "missing_or_wrong_context_ids": [],
+      "missing_states": [],
+      "unexpected_states": [],
+      "wrong_derived_input_states": [],
+      "wrong_samples": [
+        [
+          "p01",
+          "gradient-a"
+        ],
+        [
+          "p01",
+          "gradient-b"
+        ],
+        [
+          "p10",
+          "ink-a"
+        ],
+        [
+          "p11",
+          "gradient-a"
+        ],
+        [
+          "p11",
+          "gradient-b"
+        ],
+        [
+          "p11",
+          "ink-a"
+        ]
+      ]
+    }
+  },
+  "flat-control/resvg": {
+    "observed": {
+      "asset_sha256": "f5c5ec877c462789aa389ad1b9a5fc3b8807590b5dc379e8ef7211ab53124ed2",
+      "states": {
+        "p00": {
+          "input_sha256": "773762945e07cab7ca96bc0daf68b62f394d2dc5fe4bab4c2a1fe55c715cec39",
+          "samples": {
+            "gradient-a": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "gradient-b": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "ink-a": [
+              18,
+              60,
+              112,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p01": {
+          "input_sha256": "975344d16b905e161a0e823c6ca31731aa4572b1ee3b0b54414eda305156a450",
+          "samples": {
+            "gradient-a": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "gradient-b": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "ink-a": [
+              18,
+              60,
+              112,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p10": {
+          "input_sha256": "fea47a06ac0c1e46a6bf60a0a090f4ac1eb1b285ed4b1d5e98056e38d9a12193",
+          "samples": {
+            "gradient-a": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "gradient-b": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "ink-a": [
+              18,
+              60,
+              112,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p11": {
+          "input_sha256": "ae78b2c3e1ffaf18c65d40674ab0296229e27700407b2331866c518f640c3702",
+          "samples": {
+            "gradient-a": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "gradient-b": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "ink-a": [
+              18,
+              60,
+              112,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        }
+      }
+    },
+    "receipt": {
+      "asset_digest_matches": true,
+      "matched": false,
+      "missing_or_wrong_context_ids": [],
+      "missing_states": [],
+      "unexpected_states": [],
+      "wrong_derived_input_states": [],
+      "wrong_samples": [
+        [
+          "p01",
+          "gradient-a"
+        ],
+        [
+          "p01",
+          "gradient-b"
+        ],
+        [
+          "p10",
+          "ink-a"
+        ],
+        [
+          "p11",
+          "gradient-a"
+        ],
+        [
+          "p11",
+          "gradient-b"
+        ],
+        [
+          "p11",
+          "ink-a"
+        ]
+      ]
+    }
+  },
+  "preserve-ids/inkscape": {
+    "observed": {
+      "asset_sha256": "17fa7284468b501ae8526fb3d0082c958db1e581b4edce424c8ed2cd01be819a",
+      "states": {
+        "p00": {
+          "input_sha256": "d37377449aef49e7c51b9a4d93b7084a88ee6d8521e14755347681fc8dc1bf0e",
+          "samples": {
+            "gradient-a": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "gradient-b": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "ink-a": [
+              18,
+              60,
+              112,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p01": {
+          "input_sha256": "30c3d2d5b9e213fdcd57d32e49016898d30531f63996ffa1f83f331f39eb8a2b",
+          "samples": {
+            "gradient-a": [
+              47,
+              168,
+              134,
+              255
+            ],
+            "gradient-b": [
+              47,
+              168,
+              134,
+              255
+            ],
+            "ink-a": [
+              18,
+              60,
+              112,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p10": {
+          "input_sha256": "0d6b9ec5a7e0bbc78ed7eab98e62c2decacdab727ae151ed0d76142e68312a1b",
+          "samples": {
+            "gradient-a": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "gradient-b": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "ink-a": [
+              234,
+              246,
+              255,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p11": {
+          "input_sha256": "6317abef3954d7c09ad2d997d7bbeb3857168907d82703c6064b10579970b04a",
+          "samples": {
+            "gradient-a": [
+              47,
+              168,
+              134,
+              255
+            ],
+            "gradient-b": [
+              47,
+              168,
+              134,
+              255
+            ],
+            "ink-a": [
+              234,
+              246,
+              255,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        }
+      }
+    },
+    "receipt": {
+      "asset_digest_matches": true,
+      "matched": true,
+      "missing_or_wrong_context_ids": [],
+      "missing_states": [],
+      "unexpected_states": [],
+      "wrong_derived_input_states": [],
+      "wrong_samples": []
+    }
+  },
+  "preserve-ids/resvg": {
+    "observed": {
+      "asset_sha256": "17fa7284468b501ae8526fb3d0082c958db1e581b4edce424c8ed2cd01be819a",
+      "states": {
+        "p00": {
+          "input_sha256": "d37377449aef49e7c51b9a4d93b7084a88ee6d8521e14755347681fc8dc1bf0e",
+          "samples": {
+            "gradient-a": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "gradient-b": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "ink-a": [
+              18,
+              60,
+              112,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p01": {
+          "input_sha256": "30c3d2d5b9e213fdcd57d32e49016898d30531f63996ffa1f83f331f39eb8a2b",
+          "samples": {
+            "gradient-a": [
+              47,
+              168,
+              134,
+              255
+            ],
+            "gradient-b": [
+              47,
+              168,
+              134,
+              255
+            ],
+            "ink-a": [
+              18,
+              60,
+              112,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p10": {
+          "input_sha256": "0d6b9ec5a7e0bbc78ed7eab98e62c2decacdab727ae151ed0d76142e68312a1b",
+          "samples": {
+            "gradient-a": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "gradient-b": [
+              152,
+              70,
+              81,
+              255
+            ],
+            "ink-a": [
+              234,
+              246,
+              255,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        },
+        "p11": {
+          "input_sha256": "6317abef3954d7c09ad2d997d7bbeb3857168907d82703c6064b10579970b04a",
+          "samples": {
+            "gradient-a": [
+              47,
+              168,
+              134,
+              255
+            ],
+            "gradient-b": [
+              47,
+              168,
+              134,
+              255
+            ],
+            "ink-a": [
+              234,
+              246,
+              255,
+              255
+            ],
+            "ink-b": [
+              229,
+              163,
+              34,
+              255
+            ]
+          }
+        }
+      }
+    },
+    "receipt": {
+      "asset_digest_matches": true,
+      "matched": true,
+      "missing_or_wrong_context_ids": [],
+      "missing_states": [],
+      "unexpected_states": [],
+      "wrong_derived_input_states": [],
+      "wrong_samples": []
+    }
+  }
+}
