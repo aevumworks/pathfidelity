@@ -21,6 +21,8 @@ python3 -B calibrate.py --budget .0071 'M1 0L9.0049 .0049L9 9.1054L1 9.1054ZM1.0
 
 ## Evidence and counterexamples
 
+* [Streamplot domain receipt](STREAMPLOT-DOMAIN-RECEIPT.md): 32 native plots expose 24 automatic/partial normalization mismatches and eight correct explicit controls.
+
 * [Stacked histogram receipt](STACKED-HISTOGRAM-RECEIPT.md): 64 native histogram calls return the correct count matrix but 48 draw incorrect rectangles; 64 explicit bars match.
 
 * [Stacked-area missingness receipt](STACKPLOT-RECEIPT.md): 96 native Matplotlib plots; 42 direct masked inputs misrepresent the independently approved sample envelopes.

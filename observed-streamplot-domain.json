@@ -1,0 +1,1016 @@
+{
+  "cli_controls": [
+    {
+      "case": "native_collapsed",
+      "exit": 1,
+      "report": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": false
+        },
+        "collapsed_domain": true,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 1,
+          "normalization": "linear",
+          "vmax_hex": "0x1.15da895da895ep+2",
+          "vmin_hex": "0x1.15da895da895ep+2"
+        }
+      }
+    },
+    {
+      "case": "explicit_correct",
+      "exit": 0,
+      "report": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": true,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 22,
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      }
+    },
+    {
+      "case": "wrong_norm",
+      "exit": 1,
+      "report": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": false,
+          "vmax_hex": true,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 22,
+          "normalization": "log",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      }
+    },
+    {
+      "case": "unavailable_bound",
+      "exit": 1,
+      "report": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 22,
+          "normalization": "linear",
+          "vmax_hex": null,
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      }
+    },
+    {
+      "case": "wrong_pin",
+      "exit": 2,
+      "report": {
+        "reason": "ValueError",
+        "status": "unavailable"
+      }
+    }
+  ],
+  "matplotlib": "3.10.8",
+  "numpy": "2.3.5",
+  "rows": [
+    {
+      "mode": "native",
+      "norm": "linear",
+      "pattern": "linear",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": false
+        },
+        "collapsed_domain": true,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 1,
+          "normalization": "linear",
+          "vmax_hex": "0x1.15da895da895ep+2",
+          "vmin_hex": "0x1.15da895da895ep+2"
+        }
+      },
+      "shape": 6
+    },
+    {
+      "mode": "partial_min",
+      "norm": "linear",
+      "pattern": "linear",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 3,
+          "normalization": "linear",
+          "vmax_hex": "0x1.15da895da895ep+2",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      },
+      "shape": 6
+    },
+    {
+      "mode": "partial_max",
+      "norm": "linear",
+      "pattern": "linear",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": false
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 21,
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.15da895da895ep+2"
+        }
+      },
+      "shape": 6
+    },
+    {
+      "mode": "explicit",
+      "norm": "linear",
+      "pattern": "linear",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": true,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 22,
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      },
+      "shape": 6
+    },
+    {
+      "mode": "native",
+      "norm": "log",
+      "pattern": "linear",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": false
+        },
+        "collapsed_domain": true,
+        "expected": {
+          "normalization": "log",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 1,
+          "normalization": "log",
+          "vmax_hex": "0x1.15da895da895ep+2",
+          "vmin_hex": "0x1.15da895da895ep+2"
+        }
+      },
+      "shape": 6
+    },
+    {
+      "mode": "partial_min",
+      "norm": "log",
+      "pattern": "linear",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "log",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 3,
+          "normalization": "log",
+          "vmax_hex": "0x1.15da895da895ep+2",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      },
+      "shape": 6
+    },
+    {
+      "mode": "partial_max",
+      "norm": "log",
+      "pattern": "linear",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": false
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "log",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 20,
+          "normalization": "log",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.15da895da895ep+2"
+        }
+      },
+      "shape": 6
+    },
+    {
+      "mode": "explicit",
+      "norm": "log",
+      "pattern": "linear",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "log",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": true,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 22,
+          "normalization": "log",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      },
+      "shape": 6
+    },
+    {
+      "mode": "native",
+      "norm": "linear",
+      "pattern": "quadratic",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": false
+        },
+        "collapsed_domain": true,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 1,
+          "normalization": "linear",
+          "vmax_hex": "0x1.2536b2536b252p+2",
+          "vmin_hex": "0x1.2536b2536b252p+2"
+        }
+      },
+      "shape": 6
+    },
+    {
+      "mode": "partial_min",
+      "norm": "linear",
+      "pattern": "quadratic",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 3,
+          "normalization": "linear",
+          "vmax_hex": "0x1.2536b2536b252p+2",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      },
+      "shape": 6
+    },
+    {
+      "mode": "partial_max",
+      "norm": "linear",
+      "pattern": "quadratic",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": false
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 22,
+          "normalization": "linear",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.2536b2536b252p+2"
+        }
+      },
+      "shape": 6
+    },
+    {
+      "mode": "explicit",
+      "norm": "linear",
+      "pattern": "quadratic",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": true,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 24,
+          "normalization": "linear",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      },
+      "shape": 6
+    },
+    {
+      "mode": "native",
+      "norm": "log",
+      "pattern": "quadratic",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": false
+        },
+        "collapsed_domain": true,
+        "expected": {
+          "normalization": "log",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 1,
+          "normalization": "log",
+          "vmax_hex": "0x1.2536b2536b252p+2",
+          "vmin_hex": "0x1.2536b2536b252p+2"
+        }
+      },
+      "shape": 6
+    },
+    {
+      "mode": "partial_min",
+      "norm": "log",
+      "pattern": "quadratic",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "log",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 3,
+          "normalization": "log",
+          "vmax_hex": "0x1.2536b2536b252p+2",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      },
+      "shape": 6
+    },
+    {
+      "mode": "partial_max",
+      "norm": "log",
+      "pattern": "quadratic",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": false
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "log",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 22,
+          "normalization": "log",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.2536b2536b252p+2"
+        }
+      },
+      "shape": 6
+    },
+    {
+      "mode": "explicit",
+      "norm": "log",
+      "pattern": "quadratic",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "log",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": true,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 24,
+          "normalization": "log",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      },
+      "shape": 6
+    },
+    {
+      "mode": "native",
+      "norm": "linear",
+      "pattern": "linear",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": false
+        },
+        "collapsed_domain": true,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 1,
+          "normalization": "linear",
+          "vmax_hex": "0x1.15da895da895dp+2",
+          "vmin_hex": "0x1.15da895da895dp+2"
+        }
+      },
+      "shape": 11
+    },
+    {
+      "mode": "partial_min",
+      "norm": "linear",
+      "pattern": "linear",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 3,
+          "normalization": "linear",
+          "vmax_hex": "0x1.15da895da895dp+2",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      },
+      "shape": 11
+    },
+    {
+      "mode": "partial_max",
+      "norm": "linear",
+      "pattern": "linear",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": false
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 21,
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.15da895da895dp+2"
+        }
+      },
+      "shape": 11
+    },
+    {
+      "mode": "explicit",
+      "norm": "linear",
+      "pattern": "linear",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": true,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 22,
+          "normalization": "linear",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      },
+      "shape": 11
+    },
+    {
+      "mode": "native",
+      "norm": "log",
+      "pattern": "linear",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": false
+        },
+        "collapsed_domain": true,
+        "expected": {
+          "normalization": "log",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 1,
+          "normalization": "log",
+          "vmax_hex": "0x1.15da895da895dp+2",
+          "vmin_hex": "0x1.15da895da895dp+2"
+        }
+      },
+      "shape": 11
+    },
+    {
+      "mode": "partial_min",
+      "norm": "log",
+      "pattern": "linear",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "log",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 3,
+          "normalization": "log",
+          "vmax_hex": "0x1.15da895da895dp+2",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      },
+      "shape": 11
+    },
+    {
+      "mode": "partial_max",
+      "norm": "log",
+      "pattern": "linear",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": false
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "log",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 20,
+          "normalization": "log",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.15da895da895dp+2"
+        }
+      },
+      "shape": 11
+    },
+    {
+      "mode": "explicit",
+      "norm": "log",
+      "pattern": "linear",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "log",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": true,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 22,
+          "normalization": "log",
+          "vmax_hex": "0x1.a000000000000p+3",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      },
+      "shape": 11
+    },
+    {
+      "mode": "native",
+      "norm": "linear",
+      "pattern": "quadratic",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": false
+        },
+        "collapsed_domain": true,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 1,
+          "normalization": "linear",
+          "vmax_hex": "0x1.16ea456ea456ep+2",
+          "vmin_hex": "0x1.16ea456ea456ep+2"
+        }
+      },
+      "shape": 11
+    },
+    {
+      "mode": "partial_min",
+      "norm": "linear",
+      "pattern": "quadratic",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 2,
+          "normalization": "linear",
+          "vmax_hex": "0x1.16ea456ea456ep+2",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      },
+      "shape": 11
+    },
+    {
+      "mode": "partial_max",
+      "norm": "linear",
+      "pattern": "quadratic",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": false
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 22,
+          "normalization": "linear",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.16ea456ea456ep+2"
+        }
+      },
+      "shape": 11
+    },
+    {
+      "mode": "explicit",
+      "norm": "linear",
+      "pattern": "quadratic",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "linear",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": true,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 23,
+          "normalization": "linear",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      },
+      "shape": 11
+    },
+    {
+      "mode": "native",
+      "norm": "log",
+      "pattern": "quadratic",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": false
+        },
+        "collapsed_domain": true,
+        "expected": {
+          "normalization": "log",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 1,
+          "normalization": "log",
+          "vmax_hex": "0x1.16ea456ea456ep+2",
+          "vmin_hex": "0x1.16ea456ea456ep+2"
+        }
+      },
+      "shape": 11
+    },
+    {
+      "mode": "partial_min",
+      "norm": "log",
+      "pattern": "quadratic",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": false,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "log",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 2,
+          "normalization": "log",
+          "vmax_hex": "0x1.16ea456ea456ep+2",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      },
+      "shape": 11
+    },
+    {
+      "mode": "partial_max",
+      "norm": "log",
+      "pattern": "quadratic",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": false
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "log",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": false,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 23,
+          "normalization": "log",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.16ea456ea456ep+2"
+        }
+      },
+      "shape": 11
+    },
+    {
+      "mode": "explicit",
+      "norm": "log",
+      "pattern": "quadratic",
+      "receipt": {
+        "arrow_colors_are_diagnostic": true,
+        "axes": {
+          "normalization": true,
+          "vmax_hex": true,
+          "vmin_hex": true
+        },
+        "collapsed_domain": false,
+        "expected": {
+          "normalization": "log",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        },
+        "matched": true,
+        "observed": {
+          "arrow_count": 24,
+          "distinct_arrow_colors": 24,
+          "normalization": "log",
+          "vmax_hex": "0x1.b000000000000p+4",
+          "vmin_hex": "0x1.0000000000000p+1"
+        }
+      },
+      "shape": 11
+    }
+  ]
+}
