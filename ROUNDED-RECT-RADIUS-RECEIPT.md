@@ -75,8 +75,7 @@ cases, despite the earlier 178/177 differing alpha edge pixels. This is
 a meaningful limitation, not proof of full-image equality. Two further
 wide/tall fixtures exercise a larger geometric radius discrepancy; the
 simulated incorrect model differs from the correct model at eight cells
-each that are confidently classified by both. Native results for the
-additional cases are pending.
+each that are confidently classified by both. The [six-case native job](https://github.com/aevumworks/pathfidelity/actions/runs/53029256839) actually observed 136 nonzero-alpha exterior witnesses in each wider/taller implicit case (272 total), while all 43,368 guarded witnesses of the explicitly resolved cases matched. This is evidence that the larger defect survives the conservative guard; it does not say the original small defects are absent.
 
 ```sh
 node --test rounded-rect-raster-witness.test.mjs
@@ -85,5 +84,5 @@ node rounded-rect-raster-replay.mjs | python rounded-rect-raster-native.py
 
 The second command checks the actual native alpha channels on six original
 SVGs. It reports separate opaque/exterior failures for implicit and explicit
-radii. Native observation is pending until the new workflow runs. A passing
+radii. The [observed native report](rounded-rect-raster-observed.json) records the completed six-case output. A passing
 guarded sample set is not a guarantee of equality of edge pixels.

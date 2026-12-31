@@ -1,0 +1,89 @@
+{
+  "cairosvg": "2.9.1",
+  "rows": [
+    {
+      "boundary": 592,
+      "case": "rx-only-nonsquare",
+      "explicit": {
+        "wrong_opaque": 0,
+        "wrong_transparent": 0
+      },
+      "implicit": {
+        "wrong_opaque": 0,
+        "wrong_transparent": 0
+      },
+      "opaque": 1248,
+      "transparent": 4160
+    },
+    {
+      "boundary": 592,
+      "case": "ry-only-nonsquare",
+      "explicit": {
+        "wrong_opaque": 0,
+        "wrong_transparent": 0
+      },
+      "implicit": {
+        "wrong_opaque": 0,
+        "wrong_transparent": 0
+      },
+      "opaque": 1248,
+      "transparent": 4160
+    },
+    {
+      "boundary": 732,
+      "case": "square-control",
+      "explicit": {
+        "wrong_opaque": 0,
+        "wrong_transparent": 0
+      },
+      "implicit": {
+        "wrong_opaque": 0,
+        "wrong_transparent": 0
+      },
+      "opaque": 2300,
+      "transparent": 6968
+    },
+    {
+      "boundary": 596,
+      "case": "both-percent-control",
+      "explicit": {
+        "wrong_opaque": 0,
+        "wrong_transparent": 0
+      },
+      "implicit": {
+        "wrong_opaque": 0,
+        "wrong_transparent": 0
+      },
+      "opaque": 1304,
+      "transparent": 4100
+    },
+    {
+      "boundary": 1060,
+      "case": "rx-only-wide",
+      "explicit": {
+        "wrong_opaque": 0,
+        "wrong_transparent": 0
+      },
+      "implicit": {
+        "wrong_opaque": 0,
+        "wrong_transparent": 136
+      },
+      "opaque": 4312,
+      "transparent": 4628
+    },
+    {
+      "boundary": 1060,
+      "case": "ry-only-tall",
+      "explicit": {
+        "wrong_opaque": 0,
+        "wrong_transparent": 0
+      },
+      "implicit": {
+        "wrong_opaque": 0,
+        "wrong_transparent": 136
+      },
+      "opaque": 4312,
+      "transparent": 4628
+    }
+  ]
+}
