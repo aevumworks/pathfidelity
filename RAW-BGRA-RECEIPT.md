@@ -39,3 +39,34 @@ python -S -B raw_bgra_receipt.py source.rgba delivered.bgra --width 128 --height
 Dimensions are explicitly supplied, no row padding, color-space
 conversion, compression, display compositing, hardware or MPV playback
 claim. Exit 0 exact match, 1 mismatch, 2 unavailable. Files read only.
+
+## Produce a verified overlay without a native dependency
+
+Once the independently approved rounding policy is known, the
+standalone converter can produce the packed output directly:
+
+```sh
+python -S -B raw_bgra_convert.py source.rgba overlay.bgra --width 128 --height 128 --rounding floor --require-source-sha256 APPROVED_SOURCE_SHA256
+```
+
+The converter processes constant-alpha blocks using a byte lookup
+table; mixed-alpha blocks use the same exact integer table per pixel.
+An independent receipt validates the complete result before publication.
+The staged output is fsynced, checked and linked into the requested
+destination without replacing any existing file. Filesystems without
+hard-link support fail rather than substituting an overwrite. This
+does not require MPV or ImageMagick and does not infer color space
+or padding.
+
+```sh
+python -S -B -m unittest test_raw_bgra_convert test_raw_bgra_receipt
+python -S -B benchmark_raw_bgra_convert.py
+```
+
+The benchmark compares complete bytes with a scalar reference in
+three alternating runs. On a local one-million-pixel synthetic
+uniform-region image, conversion alone was about 18× faster; the
+983,040-pixel mixed grid was about 7× faster using smaller uniform
+subblocks, and the 500,000-pixel random-alpha image was about 5%
+slower than the scalar reference. Those are local
+observations, not hardware guarantees or whole-publication speed.
