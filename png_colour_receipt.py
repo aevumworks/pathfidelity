@@ -1,4 +1,7 @@
-"""Compare selected PNG sample-stream and colour-declaration byte identity."""
+"""Compare selected PNG sample-stream and colour-declaration byte identity.
+
+See PNG-INVENTORY-MEMORY.md for the measured incremental-hash allocation study.
+"""
 import argparse
 import binascii
 import hashlib
@@ -16,19 +19,20 @@ def sha(data):return hashlib.sha256(data).hexdigest()
 def inventory(raw):
     if not isinstance(raw,bytes) or len(raw)>MAX_BYTES or not raw.startswith(SIGNATURE):
         raise ValueError("expected bounded PNG")
-    pos=8;seen={};idat=[];closed_data=False;ended=False;n=0
+    view=memoryview(raw)
+    pos=8;seen={};idat=hashlib.sha256();has_idat=False;closed_data=False;ended=False;n=0
     while pos<len(raw):
         if len(raw)-pos<12:raise ValueError("truncated chunk")
         size,kind=struct.unpack_from(">I4s",raw,pos)
         end=pos+12+size
         if end>len(raw) or n>=10000:raise ValueError("chunk extent")
-        data=raw[pos+8:end-4]
-        if binascii.crc32(kind+data)&0xffffffff!=struct.unpack_from(">I",raw,end-4)[0]:
+        data=view[pos+8:end-4]
+        if binascii.crc32(data,binascii.crc32(kind))&0xffffffff!=struct.unpack_from(">I",raw,end-4)[0]:
             raise ValueError("CRC mismatch")
         if n==0 and kind!=b"IHDR" or ended:raise ValueError("invalid chunk order")
         if kind in {b"acTL",b"fcTL",b"fdAT"}:raise ValueError("animated image outside scope")
         if kind in SELECTED:
-            if kind in seen or idat:raise ValueError("duplicate or misplaced selected chunk")
+            if kind in seen or has_idat:raise ValueError("duplicate or misplaced selected chunk")
             seen[kind]=data
             if kind==b"IHDR" and (size!=13 or not all(struct.unpack_from(">II",data))):raise ValueError("invalid header")
             if kind==b"gAMA" and (size!=4 or not struct.unpack(">I",data)[0]):raise ValueError("invalid gamma")
@@ -36,15 +40,15 @@ def inventory(raw):
             if kind==b"sRGB" and (size!=1 or data[0]>3):raise ValueError("invalid rendering intent")
         elif kind==b"IDAT":
             if closed_data:raise ValueError("nonconsecutive IDAT")
-            idat.append(data)
+            idat.update(data);has_idat=True
         elif kind==b"IEND":
-            if size or not idat:raise ValueError("invalid end")
+            if size or not has_idat:raise ValueError("invalid end")
             ended=True
         elif not kind[0]&32:raise ValueError("unknown critical chunk")
-        if idat and kind!=b"IDAT":closed_data=True
+        if has_idat and kind!=b"IDAT":closed_data=True
         pos=end;n+=1
     if not ended or not seen.get(b"IHDR"):raise ValueError("missing image boundary")
-    return {"header_sha256":sha(seen[b"IHDR"]),"idat_sha256":sha(b"".join(idat)),
+    return {"header_sha256":sha(seen[b"IHDR"]),"idat_sha256":idat.hexdigest(),
             "colour":{k.decode():sha(v) for k,v in sorted(seen.items()) if k in COLOUR},
             "palette_transparency":{k.decode():sha(v) for k,v in sorted(seen.items()) if k in {b"PLTE",b"tRNS"}}}
 

@@ -24,3 +24,16 @@ class PNGColourTests(unittest.TestCase):
                         original[:pos]+chunk(b"acTL",b"12345678")+original[pos:],
                         original[:pos]+chunk(b"gAMA",b"\0\0\0\0")+original[pos:]):
             with self.assertRaises(ValueError):inventory(invalid)
+
+    def test_incremental_idat_keeps_exact_stream_including_empty_chunks(self):
+        import hashlib
+        original=fixture(45455)
+        pos=49
+        size=int.from_bytes(original[pos:pos+4],"big")
+        self.assertEqual(original[pos+4:pos+8],b"IDAT")
+        data=original[pos+8:pos+8+size]
+        expected=inventory(original)
+        self.assertEqual(expected["idat_sha256"],hashlib.sha256(data).hexdigest())
+        for i in range(len(data)+1):
+            revised=original[:pos]+chunk(b"IDAT",data[:i])+chunk(b"IDAT",b"")+chunk(b"IDAT",data[i:])+original[pos+12+size:]
+            self.assertEqual(inventory(revised),expected)
