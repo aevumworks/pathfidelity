@@ -1,0 +1,23 @@
+{
+  "by_rank": {
+    "0": {
+      "area_mismatch": 0,
+      "cases": 8,
+      "empty_mismatch": 0
+    },
+    "1": {
+      "area_mismatch": 32,
+      "cases": 40,
+      "empty_mismatch": 32
+    },
+    "2": {
+      "area_mismatch": 16,
+      "cases": 48,
+      "empty_mismatch": 0
+    }
+  },
+  "cases": 96,
+  "points_mismatch": 0,
+  "pymupdf": "1.26.6",
+  "rows_sha256": "519a63d4a0a402f361a3a1e75d08e135c3b0c7f232c42c218e6bccd0bd38ba1a"
+}

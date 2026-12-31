@@ -1,0 +1,28 @@
+name: Native affine area receipt
+on:
+  push:
+    paths: ['affine_area*.py','test_affine_area_receipt.py','affine-area-*.json','AFFINE-AREA-RECEIPT.md','.github/workflows/affine-area.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '1.26.6'
+            capture: '1266'
+          - version: '2.3'
+            capture: '23'
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_affine_area_receipt -q
+      - run: python -m pip install pymupdf==${{ matrix.version }}
+      - run: python -B affine_area_native.py > actual.json && cmp actual.json affine-area-${{ matrix.capture }}.json
