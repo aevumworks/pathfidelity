@@ -1,9 +1,9 @@
 name: Native synthetic palette quantization
 on:
   push:
-    paths: ['.github/workflows/quantization-native.yml','quantization_receipt.py','quantization_replay.py','test_quantization_receipt.py','observed-quantization-*.json']
+    paths: ['.github/workflows/quantization-native.yml','quantization_receipt.py','quantization_replay.py','test_quantization_receipt.py','observed-quantization-*.json','quantization_file_review.py','quantization_file_replay.py','test_quantization_file_review.py']
   pull_request:
-    paths: ['.github/workflows/quantization-native.yml','quantization_receipt.py','quantization_replay.py','test_quantization_receipt.py','observed-quantization-*.json']
+    paths: ['.github/workflows/quantization-native.yml','quantization_receipt.py','quantization_replay.py','test_quantization_receipt.py','observed-quantization-*.json','quantization_file_review.py','quantization_file_replay.py','test_quantization_file_review.py']
 permissions:
   contents: read
 jobs:
@@ -22,8 +22,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_quantization_receipt
+      - run: python -S -B -m unittest test_quantization_receipt test_quantization_file_review
       - run: python -m pip install pillow==${{ matrix.version }}
       - run: |
           python -B quantization_replay.py > actual.json
           python -c "import json; assert json.load(open('actual.json'))==json.load(open('observed-quantization-${{ matrix.tag }}.json'))"
+      - run: |
+          python -B quantization_file_replay.py > file-actual.json
+          python -c "import json; assert json.load(open('file-actual.json'))==json.load(open('observed-quantization-file-${{ matrix.tag }}.json'))"

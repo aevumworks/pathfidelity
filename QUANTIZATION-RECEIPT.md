@@ -37,3 +37,38 @@ receipt tests, or in a separate environment with one pinned Pillow version,
 all 252 cases. Only RGB triples in equal-size decoded pixel rosters are
 supported; alpha, color management, transparency and animation are outside
 this receipt.
+
+## Apply the receipt to two actual PNG files
+
+An optional read-only file adapter checks the approved source byte digest,
+dimensions and decoded output color count before applying one or both
+explicit quality policies. Supply the SHA-256 from an independently approved
+source, not a hash copied from an unreviewed output.
+
+```sh
+python -B quantization_file_review.py source.png output.png \
+  --source-sha256 APPROVED_DIGEST --colors 16 \
+  --require-nearest --require-exact-if-fits
+```
+
+Choose `--require-nearest` for nearest **used** palette assignment under
+squared RGB, `--require-exact-if-fits` to demand exact pixel identity when
+the original color count fits the declared budget, or both. Exact-if-fits
+alone is unavailable when the source exceeds the budget; it does not silently
+claim a passing check. Exit 0 means the selected active policies pass, 1
+means a measured difference (including dimension or palette-size mismatch),
+and 2 means the requested evidence is unavailable. Reports include byte
+digests and numeric metrics; do not share them for sensitive images.
+
+Install Pillow in an isolated environment for the file adapter. Use only
+trusted ordinary 8-bit RGB/L/P PNGs: single-frame, without transparency or
+embedded ICC profiles. The read-only adapter bounds source and output to
+8 MiB each and 262,144 pixels each. It compares encoded RGB values, not color
+managed display, and does not modify or produce an image.
+
+`python -B quantization_file_replay.py` generates synthetic images in a
+temporary Chinese/space path, invokes the actual CLI in ten cases and
+verifies both inputs remain byte-identical. Actual Pillow 12.2.0 and 13.0.0
+each yielded 3 passes, 4 measured differences, 3 unavailable results. The
+gray octree output passes nearest-only but fails exact-when-capacity-fits;
+this is why the two policies stay independent.
