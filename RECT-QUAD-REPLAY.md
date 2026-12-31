@@ -88,3 +88,5 @@ can be regenerated with `--sample` and compared to the committed bytes.
 The CLI works on geometry supplied in the approved plan; it does not parse
 PDF content, certify arbitrary measurements, or make floating-point or
 rendering guarantees.
+
+Related: [SVG 1.1 rounded-rectangle radius receipt](ROUNDED-RECT-RADIUS-RECEIPT.md) checks omitted radius conversion separately from containment.
