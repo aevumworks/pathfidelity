@@ -1,0 +1,29 @@
+name: Native synthetic palette quantization
+on:
+  push:
+    paths: ['.github/workflows/quantization-native.yml','quantization_receipt.py','quantization_replay.py','test_quantization_receipt.py','observed-quantization-*.json']
+  pull_request:
+    paths: ['.github/workflows/quantization-native.yml','quantization_receipt.py','quantization_replay.py','test_quantization_receipt.py','observed-quantization-*.json']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '12.2.0', tag: '122'}
+          - {version: '13.0.0', tag: '130'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_quantization_receipt
+      - run: python -m pip install pillow==${{ matrix.version }}
+      - run: |
+          python -B quantization_replay.py > actual.json
+          python -c "import json; assert json.load(open('actual.json'))==json.load(open('observed-quantization-${{ matrix.tag }}.json'))"
