@@ -33,3 +33,24 @@ Exit 0 all points within or on circle; 1 some outside; 2 unavailable.
 This verifies containment, not minimal radius or the optimal center,
 and makes no surveying, physical measurement or source authorization
 claim. Read-only local inputs.
+
+## Producing a certified containment proposal
+
+With the optional native dependencies above, use the same approved point
+file to propose a new circle (stdout only; choose the output file yourself):
+
+```sh
+python -B circle_containment_convert.py points.json --require-points-sha256 APPROVED_HEX > circle.json
+python -S -B circle_containment_receipt.py points.json circle.json --require-points-sha256 APPROVED_HEX
+```
+
+The converter translates and scales with exact rational arithmetic before
+converting to float32. It maps the native proposal back exactly and checks
+the maximum original squared distance. If needed, it expands the radius
+conservatively to the next multiple of the span divided by 2^32. It does
+not promise a globally minimum circle. Degenerate sets need no native
+dependency. Unsupported or unrepresentable rational output fails rather
+than emitting uncertified geometry.
+
+The pinned native test covers all 24 original point sets, each at three
+offsets (0 and ±10^25), plus an intentionally undersized candidate.
