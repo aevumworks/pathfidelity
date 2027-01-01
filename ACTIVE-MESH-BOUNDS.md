@@ -58,3 +58,40 @@ default unbounded draw count to the available range and rejects unsupported
 material groups, normalized attributes, morphs, skinning and instances.
 All 48 native plans were captured directly through this helper and checked
 against the independently prepared synthetic rosters.
+
+## Fit a fixed-direction orthographic preview
+
+`active_mesh_frame.py` computes orthographic camera parameters using the
+active extent. The camera looks along -Z with +Y up, and centers the
+active XY bounds. It keeps the requested aspect and per-side viewport
+padding (default 10%), and includes active depth in the clip range. This
+is a fixed-direction framing helper, not automatic best-view selection.
+
+```sh
+python -S -B active_mesh_frame.py examples/active-mesh/plan.json --plan-sha256 13b24deda662bbdabc00edd08be6de32f9bd8eddb6428a4197384a626f8a402b --aspect 1.6 --padding 0.1
+```
+
+Use the resulting frame with `cameraFromActiveFrame(THREE, frame)` from
+`active_mesh_projection.mjs`. `verifyActiveProjection(THREE, plan, camera,
+frame.padding)` evaluates the actual selected vertices against the given
+camera matrices in CPU normalized device coordinates; reject a result
+that fails. The caller chooses when to update matrices. It is not a GPU
+visibility, occlusion or depth-rasterization guarantee.
+
+Across r187 and r188, 144 actual orthographic camera controls (24 meshes
+× three aspects × two versions) tested 432 vertex projections. All
+satisfied the 10% padding, with maximum absolute XY 0.8. All 144 shifted
+camera controls were independently rejected.
+
+![CPU-projected active triangle comparison](examples/active-mesh/frame-comparison.svg)
+
+The sample is generated from real Three.js CPU projection points, not a
+rendered WebGL screenshot. The same active triangle spans 2.3% × 1.9%
+when using the full allocation and 80.0% × 64.0% with the active-triangle
+frame. It intentionally depicts only the selected triangle.
+
+```sh
+python -B active_mesh_frame_native.py /tmp/three/node_modules/three/build/three.module.js
+python -B active_mesh_preview.py /tmp/three/node_modules/three/build/three.module.js new-preview.svg
+python -S -B -m unittest test_active_mesh_frame
+```

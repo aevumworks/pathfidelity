@@ -1,9 +1,9 @@
 name: Native active triangle bounds
 on:
   push:
-    paths: ['active_mesh_*.py','active_mesh_native.mjs','active_mesh_snapshot.mjs','test_active_mesh_bounds.py','active-mesh-*-observed.json','ACTIVE-MESH-BOUNDS.md','examples/active-mesh/**','.github/workflows/active-mesh-native.yml']
+    paths: ['active_mesh_*.py','active_mesh_native.mjs','active_mesh_snapshot.mjs','active_mesh_projection.mjs','active_mesh_frame_native.mjs','active_mesh_preview_native.mjs','test_active_mesh_frame.py','active-frame-*-observed.json','test_active_mesh_bounds.py','active-mesh-*-observed.json','ACTIVE-MESH-BOUNDS.md','examples/active-mesh/**','.github/workflows/active-mesh-native.yml']
   pull_request:
-    paths: ['active_mesh_*.py','active_mesh_native.mjs','active_mesh_snapshot.mjs','test_active_mesh_bounds.py','active-mesh-*-observed.json','ACTIVE-MESH-BOUNDS.md','examples/active-mesh/**','.github/workflows/active-mesh-native.yml']
+    paths: ['active_mesh_*.py','active_mesh_native.mjs','active_mesh_snapshot.mjs','active_mesh_projection.mjs','active_mesh_frame_native.mjs','active_mesh_preview_native.mjs','test_active_mesh_frame.py','active-frame-*-observed.json','test_active_mesh_bounds.py','active-mesh-*-observed.json','ACTIVE-MESH-BOUNDS.md','examples/active-mesh/**','.github/workflows/active-mesh-native.yml']
 permissions:
   contents: read
 jobs:
@@ -27,8 +27,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: python -S -B -m unittest test_active_mesh_bounds
+      - run: python -S -B -m unittest test_active_mesh_bounds test_active_mesh_frame
       - run: npm install --prefix "$RUNNER_TEMP/three" --ignore-scripts --no-audit --no-fund three@${{ matrix.version }}
       - run: |
           python -B active_mesh_native.py "$RUNNER_TEMP/three/node_modules/three/build/three.module.js" > actual.json
           cmp actual.json active-mesh-${{ matrix.capture }}-observed.json
+          python -B active_mesh_frame_native.py "$RUNNER_TEMP/three/node_modules/three/build/three.module.js" > actual-frame.json
+          cmp actual-frame.json active-frame-${{ matrix.capture }}-observed.json
+          python -B active_mesh_preview.py "$RUNNER_TEMP/three/node_modules/three/build/three.module.js" preview.svg > actual-projection.json
+          cmp actual-projection.json examples/active-mesh/frame-projection-${{ matrix.capture }}.json
+          cmp preview.svg examples/active-mesh/frame-comparison.svg

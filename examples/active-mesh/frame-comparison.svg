@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="405" viewBox="0 0 920 405">
+<rect width="920" height="405" fill="#101a29"/>
+<g font-family="system-ui, sans-serif" fill="#eaf4ff">
+<text x="32" y="39" font-size="26" font-weight="600">Fit the active triangle, not the buffer</text>
+<text x="32" y="64" font-size="14" fill="#a2b7cd">Same geometry · same viewport · actual CPU projection</text>
+<text x="32" y="100" font-size="18" font-weight="600">Whole allocation fit</text>
+<rect x="32" y="114" width="416" height="260" rx="8" fill="#19283a" stroke="#51647b"/>
+<rect x="73.60" y="140.00" width="332.80" height="208.00" fill="none" stroke="#657e93" stroke-dasharray="5 5"/>
+<path d="M361.165 223.806 L370.858 225.421 L364.396 228.652 Z" fill="#5ed7dd" fill-opacity=".65" stroke="#96fafa" stroke-width="1.5"/>
+<circle cx="361.165" cy="223.806" r="2.5" fill="#f2ffff"/>
+<circle cx="370.858" cy="225.421" r="2.5" fill="#f2ffff"/>
+<circle cx="364.396" cy="228.652" r="2.5" fill="#f2ffff"/>
+<text x="32" y="395" fill="#a2b7cd" font-size="13">Projected triangle spans 2.3% width × 1.9% height</text>
+<text x="472" y="100" font-size="18" font-weight="600">Active triangle fit</text>
+<rect x="472" y="114" width="416" height="260" rx="8" fill="#19283a" stroke="#51647b"/>
+<rect x="513.60" y="140.00" width="332.80" height="208.00" fill="none" stroke="#657e93" stroke-dasharray="5 5"/>
+<path d="M513.600 160.800 L846.400 216.267 L624.533 327.200 Z" fill="#5ed7dd" fill-opacity=".65" stroke="#96fafa" stroke-width="1.5"/>
+<circle cx="513.600" cy="160.800" r="2.5" fill="#f2ffff"/>
+<circle cx="846.400" cy="216.267" r="2.5" fill="#f2ffff"/>
+<circle cx="624.533" cy="327.200" r="2.5" fill="#f2ffff"/>
+<text x="472" y="395" fill="#a2b7cd" font-size="13">Projected triangle spans 80.0% width × 64.0% height</text>
+</g>
+</svg>
