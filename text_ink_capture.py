@@ -30,6 +30,11 @@ def run():
         receipt=review(raw,*image.size,declared)
         if receipt["actual"]!=actual or receipt["accepted"]!=contains:
             raise ValueError("independent receipt disagreement")
+        native_total=sum(image.histogram()[1:])
+        cropped=image.crop(declared)
+        native_retained=sum(cropped.histogram()[1:])
+        if (receipt["ink_pixels"],receipt["retained_ink_pixels"],receipt["outside_ink_pixels"]) != (native_total,native_retained,native_total-native_retained):
+            raise ValueError("native crop ink count disagreement")
         records.append(dict(size=size,text=text,mode=mode,anchor=anchor,stroke=stroke,declared=declared,actual=actual,contains=contains,pixels_sha256=hashlib.sha256(raw).hexdigest()))
     return dict(pillow=__version__,freetype=features.version('freetype2'),records=records)
 

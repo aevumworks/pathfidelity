@@ -100,3 +100,26 @@ python -B text_ink_crop_replay.py
 
 Additional 400 seeded independent pixel mapping comparisons and actual CLI
 output/no-overwrite controls are validated in CI.
+
+## Quantify the loss, not merely the overflow distance
+
+The same receipt also reports `ink_pixels`, `retained_ink_pixels` and
+`outside_ink_pixels` for the proposed half-open crop. Each nonzero coverage
+pixel counts once, even if it lies outside two sides at a corner. These
+are occupancy counts, not opacity-weighted sums. The actual monochrome
+fixture reports 68, 62 and 6 respectively; the antialiased control has
+zero outside pixels.
+
+The original 384 native renders now check these counts against Pillow's
+independent histogram of the full rendered mask and actual cropped
+mask, while preserving the old pinned bounds reports and pixel hashes.
+A further 400 seeded rectangle/mask cases verify the count against a
+per-pixel coordinate oracle. Blank or edge-touching ink remains
+unavailable: a count cannot recover ink that was already clipped.
+
+For a 2048 × 2048 synthetic sparse mask (297,600 ink pixels, 82,000
+outside), the C-backed byte counts and row-slice rectangle review
+matched per-pixel iteration exactly. One local Python 3.12 run took
+0.014 s versus 0.371 s for the simple Python enumeration; actual time
+depends on the mask and runtime. This is a supplementary diagnostic of
+the existing crop receipt, not a new renderer or upstream fix.

@@ -43,8 +43,16 @@ def review(raw, width, height, box):
         raise ValueError('ink touches canvas edge; clipping cannot be ruled out')
     overflow = [max(0, box[0] - actual[0]), max(0, box[1] - actual[1]),
                 max(0, actual[2] - box[2]), max(0, actual[3] - box[3])]
+    # Count a pixel once even if it lies beyond two rectangle edges.
+    # The C-backed bytes.count avoids building pixel tuples or a second mask.
+    ink_pixels = len(raw) - raw.count(0)
+    l, t, r, b = box
+    retained = sum((r-l) - raw[y*width+l:y*width+r].count(0) for y in range(t,b))
+    outside = ink_pixels - retained
     return dict(accepted=not any(overflow), actual=actual, declared=box,
-                overflow_ltrb=overflow, pixels_sha256=hashlib.sha256(raw).hexdigest())
+                overflow_ltrb=overflow, ink_pixels=ink_pixels,
+                retained_ink_pixels=retained, outside_ink_pixels=outside,
+                pixels_sha256=hashlib.sha256(raw).hexdigest())
 
 
 def unique(pairs):

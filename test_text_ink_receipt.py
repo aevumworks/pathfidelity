@@ -23,6 +23,26 @@ class InkTests(unittest.TestCase):
             expected = [min(x for x,y in ink),min(y for x,y in ink),max(x for x,y in ink)+1,max(y for x,y in ink)+1] if ink else None
             self.assertEqual(scan(raw,w,h), expected)
 
+    def test_lost_ink_count_exact_with_corner_overlap(self):
+        rng=random.Random(815)
+        for _ in range(400):
+            w,h=rng.randrange(4,45),rng.randrange(4,30)
+            raw=bytearray(w*h)
+            for y in range(1,h-1):
+                for x in range(1,w-1):
+                    raw[y*w+x]=rng.choice([0]*5+[1,255])
+            raw[w+1]=1
+            l,r=sorted(rng.sample(range(w+1),2))
+            t,b=sorted(rng.sample(range(h+1),2))
+            box=[l,t,r,b]
+            all_ink=[(i%w,i//w) for i,v in enumerate(raw) if v]
+            outside=sum(not(l<=x<r and t<=y<b) for x,y in all_ink)
+            got=review(bytes(raw),w,h,box)
+            self.assertEqual(got['ink_pixels'],len(all_ink))
+            self.assertEqual(got['outside_ink_pixels'],outside)
+            self.assertEqual(got['retained_ink_pixels'],len(all_ink)-outside)
+            self.assertEqual(got['accepted'],outside==0)
+
     def test_half_open_and_low_coverage(self):
         raw = bytearray(10*10)
         raw[3*10+4] = 255; raw[5*10+6] = 1
@@ -64,6 +84,8 @@ class InkTests(unittest.TestCase):
             self.assertEqual(report['overflow_ltrb'],[0,0,delta,0])
             self.assertEqual(report['accepted'],delta==0)
             self.assertEqual(report['pixels_sha256'],pixelhash)
+            if name=='monochrome.png':
+                self.assertEqual((report['ink_pixels'],report['retained_ink_pixels'],report['outside_ink_pixels']),(68,62,6))
 
     def test_pinned_captures(self):
         for version,pin,bad in [('1130','11d60a014a758eaae28c22b8cf4b54971b3fd5861132809c7cfb41ee89e12561',0),
