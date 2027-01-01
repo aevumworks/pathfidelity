@@ -1235,3 +1235,5 @@ two-level tolerance.
 [SVG text-alternative reference receipt](SVG-ARIA-REFERENCE-REVIEW.md): actual SVGO 4.1.0 optimizer and Inkscape raster controls distinguish identical pixels from lost explicit ARIA references and roles. Static declarations only; browser AX was not observed.
 
 [Constant grayscale intensity](CONSTANT-INTENSITY-RECEIPT.md) · verify actual 8/16-bit PNG levels independently of conversion status; saturating adapter for constant code values.
+
+- [Active triangle bounds receipt](ACTIVE-MESH-BOUNDS.md): exact selected-vertex affine geometry extent rather than full allocated mesh, independently tested against actual Three.js CPU bounds.

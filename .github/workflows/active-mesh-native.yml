@@ -1,0 +1,34 @@
+name: Native active triangle bounds
+on:
+  push:
+    paths: ['active_mesh_*.py','active_mesh_native.mjs','active_mesh_snapshot.mjs','test_active_mesh_bounds.py','active-mesh-*-observed.json','ACTIVE-MESH-BOUNDS.md','examples/active-mesh/**','.github/workflows/active-mesh-native.yml']
+  pull_request:
+    paths: ['active_mesh_*.py','active_mesh_native.mjs','active_mesh_snapshot.mjs','test_active_mesh_bounds.py','active-mesh-*-observed.json','ACTIVE-MESH-BOUNDS.md','examples/active-mesh/**','.github/workflows/active-mesh-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '0.187.0'
+            capture: '187'
+          - version: '0.188.0'
+            capture: '188'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -S -B -m unittest test_active_mesh_bounds
+      - run: npm install --prefix "$RUNNER_TEMP/three" --ignore-scripts --no-audit --no-fund three@${{ matrix.version }}
+      - run: |
+          python -B active_mesh_native.py "$RUNNER_TEMP/three/node_modules/three/build/three.module.js" > actual.json
+          cmp actual.json active-mesh-${{ matrix.capture }}-observed.json

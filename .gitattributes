@@ -22,3 +22,6 @@ examples/palette-context/* -text
 
 /examples/constant-intensity-demo/*.json -text
 /examples/constant-intensity-demo/*.png binary
+
+/examples/active-mesh/*.json -text
+/active-mesh-*-observed.json -text
