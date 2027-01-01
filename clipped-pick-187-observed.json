@@ -1,0 +1,605 @@
+{
+  "version": "187",
+  "cases": [
+    {
+      "kind": "perspective",
+      "rotated": false,
+      "coords": {
+        "x": -0.6,
+        "y": -0.4
+      },
+      "near": 1,
+      "far": 8,
+      "depths": [
+        0.7,
+        1.2,
+        4.5,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-0",
+        "plane-1",
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "perspective",
+      "rotated": false,
+      "coords": {
+        "x": 0,
+        "y": 0
+      },
+      "near": 1,
+      "far": 8,
+      "depths": [
+        0.7,
+        1.2,
+        4.5,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-0",
+        "plane-1",
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "perspective",
+      "rotated": false,
+      "coords": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "near": 1,
+      "far": 8,
+      "depths": [
+        0.7,
+        1.2,
+        4.5,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-0",
+        "plane-1",
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "perspective",
+      "rotated": true,
+      "coords": {
+        "x": -0.6,
+        "y": -0.4
+      },
+      "near": 1,
+      "far": 8,
+      "depths": [
+        0.7,
+        1.2,
+        4.5,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-0",
+        "plane-1",
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "perspective",
+      "rotated": true,
+      "coords": {
+        "x": 0,
+        "y": 0
+      },
+      "near": 1,
+      "far": 8,
+      "depths": [
+        0.7,
+        1.2,
+        4.5,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-0",
+        "plane-1",
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "perspective",
+      "rotated": true,
+      "coords": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "near": 1,
+      "far": 8,
+      "depths": [
+        0.7,
+        1.2,
+        4.5,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-0",
+        "plane-1",
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "ortho-positive",
+      "rotated": false,
+      "coords": {
+        "x": -0.6,
+        "y": -0.4
+      },
+      "near": 1,
+      "far": 8,
+      "depths": [
+        0.7,
+        1.2,
+        4.5,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-0",
+        "plane-1",
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "ortho-positive",
+      "rotated": false,
+      "coords": {
+        "x": 0,
+        "y": 0
+      },
+      "near": 1,
+      "far": 8,
+      "depths": [
+        0.7,
+        1.2,
+        4.5,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-0",
+        "plane-1",
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "ortho-positive",
+      "rotated": false,
+      "coords": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "near": 1,
+      "far": 8,
+      "depths": [
+        0.7,
+        1.2,
+        4.5,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-0",
+        "plane-1",
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "ortho-positive",
+      "rotated": true,
+      "coords": {
+        "x": -0.6,
+        "y": -0.4
+      },
+      "near": 1,
+      "far": 8,
+      "depths": [
+        0.7,
+        1.2,
+        4.5,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-0",
+        "plane-1",
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "ortho-positive",
+      "rotated": true,
+      "coords": {
+        "x": 0,
+        "y": 0
+      },
+      "near": 1,
+      "far": 8,
+      "depths": [
+        0.7,
+        1.2,
+        4.5,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-0",
+        "plane-1",
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "ortho-positive",
+      "rotated": true,
+      "coords": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "near": 1,
+      "far": 8,
+      "depths": [
+        0.7,
+        1.2,
+        4.5,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-0",
+        "plane-1",
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "ortho-negative",
+      "rotated": false,
+      "coords": {
+        "x": -0.6,
+        "y": -0.4
+      },
+      "near": -2,
+      "far": 8,
+      "depths": [
+        -2.3,
+        -1.8,
+        3,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "ortho-negative",
+      "rotated": false,
+      "coords": {
+        "x": 0,
+        "y": 0
+      },
+      "near": -2,
+      "far": 8,
+      "depths": [
+        -2.3,
+        -1.8,
+        3,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "ortho-negative",
+      "rotated": false,
+      "coords": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "near": -2,
+      "far": 8,
+      "depths": [
+        -2.3,
+        -1.8,
+        3,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "ortho-negative",
+      "rotated": true,
+      "coords": {
+        "x": -0.6,
+        "y": -0.4
+      },
+      "near": -2,
+      "far": 8,
+      "depths": [
+        -2.3,
+        -1.8,
+        3,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "ortho-negative",
+      "rotated": true,
+      "coords": {
+        "x": 0,
+        "y": 0
+      },
+      "near": -2,
+      "far": 8,
+      "depths": [
+        -2.3,
+        -1.8,
+        3,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    },
+    {
+      "kind": "ortho-negative",
+      "rotated": true,
+      "coords": {
+        "x": 0.5,
+        "y": 0.7
+      },
+      "near": -2,
+      "far": 8,
+      "depths": [
+        -2.3,
+        -1.8,
+        3,
+        7.8,
+        8.3
+      ],
+      "expected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ],
+      "actual": [
+        "plane-2",
+        "plane-3",
+        "plane-4"
+      ],
+      "corrected": [
+        "plane-1",
+        "plane-2",
+        "plane-3"
+      ]
+    }
+  ]
+}

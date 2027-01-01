@@ -25,3 +25,6 @@ examples/palette-context/* -text
 
 /examples/active-mesh/*.json -text
 /active-mesh-*-observed.json -text
+
+/clipped-pick-*-observed.json -text
+/examples/clipped-pick/*.json -text

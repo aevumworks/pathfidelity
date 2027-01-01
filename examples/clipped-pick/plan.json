@@ -1,0 +1,200 @@
+{
+  "case-1": {
+    "far": 8,
+    "near": 1,
+    "planes": {
+      "plane-0": 0.7,
+      "plane-1": 1.2,
+      "plane-2": 4.5,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-10": {
+    "far": 8,
+    "near": 1,
+    "planes": {
+      "plane-0": 0.7,
+      "plane-1": 1.2,
+      "plane-2": 4.5,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-11": {
+    "far": 8,
+    "near": 1,
+    "planes": {
+      "plane-0": 0.7,
+      "plane-1": 1.2,
+      "plane-2": 4.5,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-12": {
+    "far": 8,
+    "near": 1,
+    "planes": {
+      "plane-0": 0.7,
+      "plane-1": 1.2,
+      "plane-2": 4.5,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-13": {
+    "far": 8,
+    "near": -2,
+    "planes": {
+      "plane-0": -2.3,
+      "plane-1": -1.8,
+      "plane-2": 3,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-14": {
+    "far": 8,
+    "near": -2,
+    "planes": {
+      "plane-0": -2.3,
+      "plane-1": -1.8,
+      "plane-2": 3,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-15": {
+    "far": 8,
+    "near": -2,
+    "planes": {
+      "plane-0": -2.3,
+      "plane-1": -1.8,
+      "plane-2": 3,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-16": {
+    "far": 8,
+    "near": -2,
+    "planes": {
+      "plane-0": -2.3,
+      "plane-1": -1.8,
+      "plane-2": 3,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-17": {
+    "far": 8,
+    "near": -2,
+    "planes": {
+      "plane-0": -2.3,
+      "plane-1": -1.8,
+      "plane-2": 3,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-18": {
+    "far": 8,
+    "near": -2,
+    "planes": {
+      "plane-0": -2.3,
+      "plane-1": -1.8,
+      "plane-2": 3,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-2": {
+    "far": 8,
+    "near": 1,
+    "planes": {
+      "plane-0": 0.7,
+      "plane-1": 1.2,
+      "plane-2": 4.5,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-3": {
+    "far": 8,
+    "near": 1,
+    "planes": {
+      "plane-0": 0.7,
+      "plane-1": 1.2,
+      "plane-2": 4.5,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-4": {
+    "far": 8,
+    "near": 1,
+    "planes": {
+      "plane-0": 0.7,
+      "plane-1": 1.2,
+      "plane-2": 4.5,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-5": {
+    "far": 8,
+    "near": 1,
+    "planes": {
+      "plane-0": 0.7,
+      "plane-1": 1.2,
+      "plane-2": 4.5,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-6": {
+    "far": 8,
+    "near": 1,
+    "planes": {
+      "plane-0": 0.7,
+      "plane-1": 1.2,
+      "plane-2": 4.5,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-7": {
+    "far": 8,
+    "near": 1,
+    "planes": {
+      "plane-0": 0.7,
+      "plane-1": 1.2,
+      "plane-2": 4.5,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-8": {
+    "far": 8,
+    "near": 1,
+    "planes": {
+      "plane-0": 0.7,
+      "plane-1": 1.2,
+      "plane-2": 4.5,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  },
+  "case-9": {
+    "far": 8,
+    "near": 1,
+    "planes": {
+      "plane-0": 0.7,
+      "plane-1": 1.2,
+      "plane-2": 4.5,
+      "plane-3": 7.8,
+      "plane-4": 8.3
+    }
+  }
+}

@@ -1,0 +1,32 @@
+name: Native camera-clipped mesh picking
+on:
+  push:
+    paths: ['clipped_pick*.mjs','clipped_pick_receipt.py','test_clipped_pick_receipt.py','clipped-pick-*-observed.json','examples/clipped-pick/**','.github/workflows/clipped-pick-native.yml']
+  pull_request:
+    paths: ['clipped_pick*.mjs','clipped_pick_receipt.py','test_clipped_pick_receipt.py','clipped-pick-*-observed.json','examples/clipped-pick/**','.github/workflows/clipped-pick-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '0.187.0', tag: '187'}
+          - {version: '0.188.0', tag: '188'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -S -B -m unittest test_clipped_pick_receipt
+      - run: npm install --prefix "$RUNNER_TEMP/pick" --ignore-scripts --no-audit --no-fund three@${{ matrix.version }}
+      - run: |
+          node clipped_pick_native.mjs "$RUNNER_TEMP/pick/node_modules/three" > actual.json
+          cmp actual.json clipped-pick-${{ matrix.tag }}-observed.json
