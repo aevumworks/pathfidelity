@@ -1,0 +1,56 @@
+[
+  {
+    "default_changed": 0,
+    "default_red": 1000,
+    "id": "object-content",
+    "remove_changed": 1000,
+    "remove_red": 2000,
+    "source_red": 1000,
+    "source_white": 1000
+  },
+  {
+    "default_changed": 0,
+    "default_red": 1000,
+    "id": "user-content",
+    "remove_changed": 0,
+    "remove_red": 1000,
+    "source_red": 1000,
+    "source_white": 1000
+  },
+  {
+    "default_changed": 0,
+    "default_red": 200,
+    "id": "default-tile",
+    "remove_changed": 201,
+    "remove_red": 0,
+    "source_red": 200,
+    "source_white": 1800
+  },
+  {
+    "default_changed": 0,
+    "default_red": 1000,
+    "id": "different-viewbox",
+    "remove_changed": 0,
+    "remove_red": 1000,
+    "source_red": 1000,
+    "source_white": 1000
+  },
+  {
+    "default_changed": 0,
+    "default_red": 1000,
+    "id": "offset-viewbox",
+    "remove_changed": 0,
+    "remove_red": 1000,
+    "source_red": 1000,
+    "source_white": 1000
+  },
+  {
+    "default_changed": 0,
+    "default_red": 790,
+    "id": "transformed-tile",
+    "remove_changed": 1210,
+    "remove_red": 2000,
+    "source_red": 790,
+    "source_white": 812
+  }
+]
