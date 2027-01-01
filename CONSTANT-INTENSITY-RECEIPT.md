@@ -77,3 +77,20 @@ For example, these two commands report the actual wrapped and corrected
 python -S -B constant_intensity_receipt.py examples/constant-intensity-demo/plan-8.json examples/constant-intensity-demo/native-8.png --plan-sha256 a8ee86e524438ab2881e10e8d00bfb376107941cfe236850cf27ea0a5ce9cb51
 python -S -B constant_intensity_receipt.py examples/constant-intensity-demo/plan-8.json examples/constant-intensity-demo/saturated-8.png --plan-sha256 a8ee86e524438ab2881e10e8d00bfb376107941cfe236850cf27ea0a5ce9cb51
 ```
+
+## Generate a known-level reference image without dependencies
+
+For synthetic code-value controls, the standard-library reference writer
+creates a new 8- or 16-bit grayscale PNG from the same independently
+pinned plan, checks every delivered sample before publishing, and refuses
+to replace the plan or any existing output. For example:
+
+```sh
+python -S -B constant_intensity_export.py examples/constant-intensity-demo/plan-16.json --plan-sha256 b0d362df3bb5d4a6b4577a9a4d1cca7ca7eb42c8802ada35b86a5c48ebd7a892 --out reference-16.png
+```
+
+The 60 seeded actual PNG shape/level controls are also read independently
+by Pillow in the optional native suite. The output is a digital reference
+level, not physical calibration or color-response certification. The new
+file publication uses a same-directory staged file and a non-overwriting
+hard link (unsupported filesystems report unavailable).

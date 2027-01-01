@@ -19,6 +19,17 @@ class NativeChecks(unittest.TestCase):
                     self.assertEqual(json.loads(r.stdout)['different_pixels'],15 if code else 0)
                     self.assertEqual((source.read_bytes(),out.read_bytes(),a.tobytes()),(raw,before,src))
                 self.assertEqual(subprocess.run(cmd[:-1]+['0'*64],capture_output=True,timeout=15).returncode,2)
+    def test_reference_export_independent_decoder(self):
+        import io,random
+        from PIL import Image
+        from constant_intensity_export import encode
+        rng=random.Random(6110)
+        for bits in (8,16):
+            for _ in range(30):
+                w,h=rng.randint(1,48),rng.randint(1,24);v=rng.randint(-10000,100000)
+                raw,r=encode(w,h,bits,v)
+                with Image.open(io.BytesIO(raw)) as im:
+                    self.assertEqual(im.size,(w,h));self.assertEqual(im.getextrema(),(r['expected_level'],r['expected_level']))
     def test_saturation_rejects_nonconstant_and_nonfinite(self):
         import numpy as np
         for a in (np.array([[1,2]]),np.full((2,2),float('nan')),np.full((2,2),float('inf'))):
