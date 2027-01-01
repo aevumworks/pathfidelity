@@ -1,0 +1,917 @@
+{
+  "pillow": "12.0.0",
+  "rows": [
+    {
+      "box": [
+        2,
+        3,
+        12,
+        10
+      ],
+      "width": 1,
+      "ink": -2.5,
+      "op": "polygon",
+      "mask_pixels": 34,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 34
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        2,
+        3,
+        12,
+        10
+      ],
+      "width": 1,
+      "ink": -2.5,
+      "op": "rectangle",
+      "mask_pixels": 34,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 34
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        2,
+        3,
+        12,
+        10
+      ],
+      "width": 1,
+      "ink": 7.25,
+      "op": "polygon",
+      "mask_pixels": 34,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 34
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        2,
+        3,
+        12,
+        10
+      ],
+      "width": 1,
+      "ink": 7.25,
+      "op": "rectangle",
+      "mask_pixels": 34,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 34
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        2,
+        3,
+        12,
+        10
+      ],
+      "width": 2,
+      "ink": -2.5,
+      "op": "polygon",
+      "mask_pixels": 60,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 60,
+        "outside_mismatch": 0,
+        "paint_pixels": 60
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        2,
+        3,
+        12,
+        10
+      ],
+      "width": 2,
+      "ink": -2.5,
+      "op": "rectangle",
+      "mask_pixels": 60,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 60
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        2,
+        3,
+        12,
+        10
+      ],
+      "width": 2,
+      "ink": 7.25,
+      "op": "polygon",
+      "mask_pixels": 60,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 60,
+        "outside_mismatch": 0,
+        "paint_pixels": 60
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        2,
+        3,
+        12,
+        10
+      ],
+      "width": 2,
+      "ink": 7.25,
+      "op": "rectangle",
+      "mask_pixels": 60,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 60
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        2,
+        3,
+        12,
+        10
+      ],
+      "width": 3,
+      "ink": -2.5,
+      "op": "polygon",
+      "mask_pixels": 78,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 78,
+        "outside_mismatch": 0,
+        "paint_pixels": 78
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        2,
+        3,
+        12,
+        10
+      ],
+      "width": 3,
+      "ink": -2.5,
+      "op": "rectangle",
+      "mask_pixels": 78,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 78
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        2,
+        3,
+        12,
+        10
+      ],
+      "width": 3,
+      "ink": 7.25,
+      "op": "polygon",
+      "mask_pixels": 78,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 78,
+        "outside_mismatch": 0,
+        "paint_pixels": 78
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        2,
+        3,
+        12,
+        10
+      ],
+      "width": 3,
+      "ink": 7.25,
+      "op": "rectangle",
+      "mask_pixels": 78,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 78
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        2,
+        3,
+        12,
+        10
+      ],
+      "width": 4,
+      "ink": -2.5,
+      "op": "polygon",
+      "mask_pixels": 88,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 88,
+        "outside_mismatch": 0,
+        "paint_pixels": 88
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        2,
+        3,
+        12,
+        10
+      ],
+      "width": 4,
+      "ink": -2.5,
+      "op": "rectangle",
+      "mask_pixels": 88,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 88
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        2,
+        3,
+        12,
+        10
+      ],
+      "width": 4,
+      "ink": 7.25,
+      "op": "polygon",
+      "mask_pixels": 88,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 88,
+        "outside_mismatch": 0,
+        "paint_pixels": 88
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        2,
+        3,
+        12,
+        10
+      ],
+      "width": 4,
+      "ink": 7.25,
+      "op": "rectangle",
+      "mask_pixels": 88,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 88
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "width": 1,
+      "ink": -2.5,
+      "op": "polygon",
+      "mask_pixels": 32,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 32
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "width": 1,
+      "ink": -2.5,
+      "op": "rectangle",
+      "mask_pixels": 32,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 32
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "width": 1,
+      "ink": 7.25,
+      "op": "polygon",
+      "mask_pixels": 32,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 32
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "width": 1,
+      "ink": 7.25,
+      "op": "rectangle",
+      "mask_pixels": 32,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 32
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "width": 2,
+      "ink": -2.5,
+      "op": "polygon",
+      "mask_pixels": 56,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 56,
+        "outside_mismatch": 0,
+        "paint_pixels": 56
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "width": 2,
+      "ink": -2.5,
+      "op": "rectangle",
+      "mask_pixels": 56,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 56
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "width": 2,
+      "ink": 7.25,
+      "op": "polygon",
+      "mask_pixels": 56,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 56,
+        "outside_mismatch": 0,
+        "paint_pixels": 56
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "width": 2,
+      "ink": 7.25,
+      "op": "rectangle",
+      "mask_pixels": 56,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 56
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "width": 3,
+      "ink": -2.5,
+      "op": "polygon",
+      "mask_pixels": 72,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 72,
+        "outside_mismatch": 0,
+        "paint_pixels": 72
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "width": 3,
+      "ink": -2.5,
+      "op": "rectangle",
+      "mask_pixels": 72,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 72
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "width": 3,
+      "ink": 7.25,
+      "op": "polygon",
+      "mask_pixels": 72,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 72,
+        "outside_mismatch": 0,
+        "paint_pixels": 72
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "width": 3,
+      "ink": 7.25,
+      "op": "rectangle",
+      "mask_pixels": 72,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 72
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "width": 4,
+      "ink": -2.5,
+      "op": "polygon",
+      "mask_pixels": 80,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 80,
+        "outside_mismatch": 0,
+        "paint_pixels": 80
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "width": 4,
+      "ink": -2.5,
+      "op": "rectangle",
+      "mask_pixels": 80,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 80
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "width": 4,
+      "ink": 7.25,
+      "op": "polygon",
+      "mask_pixels": 80,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 80,
+        "outside_mismatch": 0,
+        "paint_pixels": 80
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        0,
+        0,
+        8,
+        8
+      ],
+      "width": 4,
+      "ink": 7.25,
+      "op": "rectangle",
+      "mask_pixels": 80,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 80
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        5,
+        1,
+        15,
+        15
+      ],
+      "width": 1,
+      "ink": -2.5,
+      "op": "polygon",
+      "mask_pixels": 48,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 48
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        5,
+        1,
+        15,
+        15
+      ],
+      "width": 1,
+      "ink": -2.5,
+      "op": "rectangle",
+      "mask_pixels": 48,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 48
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        5,
+        1,
+        15,
+        15
+      ],
+      "width": 1,
+      "ink": 7.25,
+      "op": "polygon",
+      "mask_pixels": 48,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 48
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        5,
+        1,
+        15,
+        15
+      ],
+      "width": 1,
+      "ink": 7.25,
+      "op": "rectangle",
+      "mask_pixels": 48,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 48
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        5,
+        1,
+        15,
+        15
+      ],
+      "width": 2,
+      "ink": -2.5,
+      "op": "polygon",
+      "mask_pixels": 88,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 88,
+        "outside_mismatch": 0,
+        "paint_pixels": 88
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        5,
+        1,
+        15,
+        15
+      ],
+      "width": 2,
+      "ink": -2.5,
+      "op": "rectangle",
+      "mask_pixels": 88,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 88
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        5,
+        1,
+        15,
+        15
+      ],
+      "width": 2,
+      "ink": 7.25,
+      "op": "polygon",
+      "mask_pixels": 88,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 88,
+        "outside_mismatch": 0,
+        "paint_pixels": 88
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        5,
+        1,
+        15,
+        15
+      ],
+      "width": 2,
+      "ink": 7.25,
+      "op": "rectangle",
+      "mask_pixels": 88,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 88
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        5,
+        1,
+        15,
+        15
+      ],
+      "width": 3,
+      "ink": -2.5,
+      "op": "polygon",
+      "mask_pixels": 120,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 120,
+        "outside_mismatch": 0,
+        "paint_pixels": 120
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        5,
+        1,
+        15,
+        15
+      ],
+      "width": 3,
+      "ink": -2.5,
+      "op": "rectangle",
+      "mask_pixels": 120,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 120
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        5,
+        1,
+        15,
+        15
+      ],
+      "width": 3,
+      "ink": 7.25,
+      "op": "polygon",
+      "mask_pixels": 120,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 120,
+        "outside_mismatch": 0,
+        "paint_pixels": 120
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        5,
+        1,
+        15,
+        15
+      ],
+      "width": 3,
+      "ink": 7.25,
+      "op": "rectangle",
+      "mask_pixels": 120,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 120
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        5,
+        1,
+        15,
+        15
+      ],
+      "width": 4,
+      "ink": -2.5,
+      "op": "polygon",
+      "mask_pixels": 144,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 144,
+        "outside_mismatch": 0,
+        "paint_pixels": 144
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        5,
+        1,
+        15,
+        15
+      ],
+      "width": 4,
+      "ink": -2.5,
+      "op": "rectangle",
+      "mask_pixels": 144,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 144
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        5,
+        1,
+        15,
+        15
+      ],
+      "width": 4,
+      "ink": 7.25,
+      "op": "polygon",
+      "mask_pixels": 144,
+      "native": {
+        "matched": false,
+        "inside_mismatch": 144,
+        "outside_mismatch": 0,
+        "paint_pixels": 144
+      },
+      "repaired": true
+    },
+    {
+      "box": [
+        5,
+        1,
+        15,
+        15
+      ],
+      "width": 4,
+      "ink": 7.25,
+      "op": "rectangle",
+      "mask_pixels": 144,
+      "native": {
+        "matched": true,
+        "inside_mismatch": 0,
+        "outside_mismatch": 0,
+        "paint_pixels": 144
+      },
+      "repaired": true
+    }
+  ]
+}
