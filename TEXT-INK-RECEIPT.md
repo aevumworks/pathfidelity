@@ -60,3 +60,39 @@ pixel oracle. With Pillow, the additional real PNG cases cover bounds,
 low coverage, edge contact, blank, wrong digest, incompatible mode, and the
 native capture pair. The native CI replays both pinned releases and compares
 captured bytes.
+
+## Produce a padded crop instead of trusting the measured rectangle
+
+The companion cropper keeps the union of the declared rectangle and the
+measured actual ink, plus explicitly requested padding. It returns the source
+crop coordinates as well as translated declared and ink rectangles in the
+new image; it does not silently shift the label's original layout reference.
+
+```sh
+python -B text_ink_crop.py examples/text-ink/approved.json examples/text-ink/monochrome.png --require-approved-sha256 f771c7cea79b4164db2814a4e86a0cae79b1c1e2d0db457ee632e8191fb582c8 --padding 2 --out repaired.png
+```
+
+For the monochrome example, the source region is `[510,80,541,92]` and the
+output is 31 × 12 pixels; a straightforward crop to the originally measured
+box would discard real ink. The antialiased example yields 29 × 12. The adapter
+refuses a blank/edge-touching source or insufficient canvas padding. It does
+not invent/reconstruct pixels lost before the input arrived. An output PNG is
+encoded and decoded to verify exact grayscale pixels before staging, then
+linked to a new destination on a filesystem supporting hard links. Existing
+paths (including the source file) are never replaced; unsupported filesystems
+return unavailable rather than falling back to a potentially overwriting write.
+The selected pixel plane is preserved, not source PNG metadata or profiles.
+
+The same 384 native label renders were cropped using both the original measured
+rectangle and the expanded crop. The naive crop lost coverage in all 16
+observed 13.0.0 overflow cases. All 384 expanded/padded crops matched a native
+Pillow crop byte-for-byte and retained every nonzero source pixel after actual
+PNG encoding/decoding. The 11.3.0 originals needed no ink expansion.
+
+```sh
+python -B -m unittest test_text_ink_crop
+python -B text_ink_crop_replay.py
+```
+
+Additional 400 seeded independent pixel mapping comparisons and actual CLI
+output/no-overwrite controls are validated in CI.

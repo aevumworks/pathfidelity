@@ -14,3 +14,4 @@ examples/palette-context/* -text
 /text-ink-*-captured.json -text
 /examples/text-ink/approved.json -text
 /examples/text-ink/*.png -text
+/examples/text-ink/crop-*.json -text

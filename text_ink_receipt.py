@@ -64,7 +64,7 @@ def read(path, limit):
     return raw
 
 
-def verify(plan_path, image_path, pin):
+def load_plane(plan_path, image_path, pin):
     from PIL import Image
     plan_bytes = read(plan_path, 4096)
     if hashlib.sha256(plan_bytes).hexdigest() != pin:
@@ -82,8 +82,14 @@ def verify(plan_path, image_path, pin):
         if (im.mode != 'L' or im.size != (plan['width'], plan['height']) or
                 im.n_frames != 1 or 'transparency' in im.info):
             raise ValueError('single opaque 8-bit grayscale PNG of approved size required')
-        result = review(im.tobytes(), *im.size, plan['box'])
-    return {**result, 'approved_sha256': pin, 'image_sha256': hashlib.sha256(image_bytes).hexdigest()}
+        raw = im.tobytes()
+    return plan, raw, hashlib.sha256(image_bytes).hexdigest()
+
+
+def verify(plan_path, image_path, pin):
+    plan, raw, image_hash = load_plane(plan_path, image_path, pin)
+    return {**review(raw,plan['width'],plan['height'],plan['box']),
+            'approved_sha256': pin, 'image_sha256': image_hash}
 
 
 def main():
