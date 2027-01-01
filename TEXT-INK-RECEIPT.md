@@ -1,0 +1,62 @@
+# Text ink must fit its declared rectangle
+
+A typesetter can report sensible dimensions, yet a rendered label can extend
+outside the measured crop. This matters for subtitles, UI snapshots and image
+exports that crop or position independently rendered labels.
+
+## Native observations
+
+Motivation: [Pillow #11215](https://github.com/python-pillow/Pillow/issues/11215).
+On a 1024 × 160 grayscale canvas, render the default font at 10/12/18/24 px,
+six ASCII labels, two anchors (`la`, `mm`), text modes `1` and `L`, and stroke
+widths 0 and 1. Each run compares reported `textbbox` with actual nonzero
+pixel bounds obtained by scanning the raw rendered bytes. Native `getbbox`
+agrees with every independently scanned rectangle; no ink touches a canvas edge.
+
+| Native release (FreeType) | `L` contained | `1` contained | `1` extends outside |
+| --- | ---: | ---: | ---: |
+| Pillow 11.3.0 (2.13.3) | 96/96 | 96/96 | 0/96 |
+| Pillow 13.0.0 (2.14.3) | 96/96 | 80/96 | 16/96 |
+
+Maximum observed overshoot was five pixels in the newer release. These are
+384 actual isolated label renders and an independently measured pixel oracle,
+not a universal font/renderer regression claim. FreeType versions differ too.
+
+## Try actual PNGs
+
+With Python 3.10+ and Pillow installed, use the two included real 13.0.0
+renderings of “Hello” from the same canvas and measured rectangle. The
+antialiased result fits; the monochrome result extends two pixels to the right.
+
+```sh
+python -B text_ink_receipt.py examples/text-ink/approved.json examples/text-ink/antialiased.png --require-approved-sha256 f771c7cea79b4164db2814a4e86a0cae79b1c1e2d0db457ee632e8191fb582c8
+python -B text_ink_receipt.py examples/text-ink/approved.json examples/text-ink/monochrome.png --require-approved-sha256 f771c7cea79b4164db2814a4e86a0cae79b1c1e2d0db457ee632e8191fb582c8
+```
+
+The second command deliberately returns exit 1. Use an independently approved
+plan with `width`, `height`, and `box` (left, top, right, bottom; half-open pixel
+coordinates), preserving its byte digest. The reader decodes one opaque
+8-bit grayscale PNG with Pillow; independent standard-library scanning measures
+all nonzero coverage, including a value of 1. The receipt returns actual bounds,
+four outward overflow distances and hashes. It treats empty images or ink
+contacting the outer canvas as unavailable rather than claiming freedom from
+clipping. Inputs are unchanged. Limits: 8192 per dimension, 16 million pixels,
+32 MiB image bytes. Exit 0 = contained, 1 = outside, 2 = unavailable.
+
+Use an isolated black-background white-ink coverage plane; ordinary color
+images, arbitrary backgrounds, transparency, animations and text recognition
+are not supported. A contained result doesn't prove typographic correctness
+or that the whole intended phrase was rendered. To allocate a crop, measure
+actual ink on a generously padded canvas before clipping, not after delivery.
+
+```sh
+python -S -B -m unittest test_text_ink_receipt
+python -B -m unittest test_text_ink_receipt
+python -B text_ink_capture.py
+```
+
+The standard-library tests include 400 seeded comparisons to a brute-force
+pixel oracle. With Pillow, the additional real PNG cases cover bounds,
+low coverage, edge contact, blank, wrong digest, incompatible mode, and the
+native capture pair. The native CI replays both pinned releases and compares
+captured bytes.

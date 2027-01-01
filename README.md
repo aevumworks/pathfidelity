@@ -1,5 +1,7 @@
 # PathFidelity
 
+[Text ink containment receipt](TEXT-INK-RECEIPT.md): check actual isolated grayscale PNG pixels against a declared text rectangle; 384 native rendering observations across two Pillow versions.
+
 [ICC color-managed delivery receipt](ICC-COLOR-RECEIPT.md): distinguish correct profile conversion from relabeling unchanged pixels.
 
 [![Measured color conversion versus relabeling, six synthetic grids](examples/icc-profiles/swatches.svg)](ICC-COLOR-RECEIPT.md)

@@ -9,3 +9,8 @@ examples/palette-context/* -text
 /palette-capture-trial-observed.json -text
 
 /examples/svg-aria-ax/approved.json -text
+
+# Retain byte-pinned text ink plans and observations.
+/text-ink-*-captured.json -text
+/examples/text-ink/approved.json -text
+/examples/text-ink/*.png -text
