@@ -1,0 +1,26 @@
+[
+  {
+    "id": "nested",
+    "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"80\" viewBox=\"0 0 100 80\"><style><![CDATA[.a{fill:rgb(35,90,160);&:hover{fill:rgb(240,90,45)}}]]></style><rect id=\"swatch\" class=\"a\" width=\"100\" height=\"80\"/></svg>",
+    "minified": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"80\" viewBox=\"0 0 100 80\"><style>.a{fill:#235aa0}</style><rect id=\"swatch\" class=\"a\" width=\"100\" height=\"80\"/></svg>",
+    "preserved": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"80\" viewBox=\"0 0 100 80\"><style><![CDATA[.a{fill:rgb(35,90,160);&:hover{fill:rgb(240,90,45)}}]]></style><rect id=\"swatch\" class=\"a\" width=\"100\" height=\"80\"/></svg>"
+  },
+  {
+    "id": "range",
+    "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"80\" viewBox=\"0 0 100 80\"><style><![CDATA[.a{fill:rgb(35,90,160)} @media (width >= 300px){.a{fill:rgb(240,90,45)}}]]></style><rect id=\"swatch\" class=\"a\" width=\"100\" height=\"80\"/></svg>",
+    "minified": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"80\" viewBox=\"0 0 100 80\"><style><![CDATA[.a{fill:#235aa0}]]></style><rect id=\"swatch\" class=\"a\" width=\"100\" height=\"80\"/></svg>",
+    "preserved": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"80\" viewBox=\"0 0 100 80\"><style><![CDATA[.a{fill:rgb(35,90,160)} @media (width >= 300px){.a{fill:rgb(240,90,45)}}]]></style><rect id=\"swatch\" class=\"a\" width=\"100\" height=\"80\"/></svg>"
+  },
+  {
+    "id": "traditional",
+    "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"80\" viewBox=\"0 0 100 80\"><style><![CDATA[.a{fill:rgb(35,90,160)} @media (min-width:300px){.a{fill:rgb(240,90,45)}}]]></style><rect id=\"swatch\" class=\"a\" width=\"100\" height=\"80\"/></svg>",
+    "minified": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"80\" viewBox=\"0 0 100 80\"><style>.a{fill:#235aa0}@media (min-width:300px){.a{fill:#f05a2d}}</style><rect id=\"swatch\" class=\"a\" width=\"100\" height=\"80\"/></svg>",
+    "preserved": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"80\" viewBox=\"0 0 100 80\"><style><![CDATA[.a{fill:rgb(35,90,160)} @media (min-width:300px){.a{fill:rgb(240,90,45)}}]]></style><rect id=\"swatch\" class=\"a\" width=\"100\" height=\"80\"/></svg>"
+  },
+  {
+    "id": "ordinary",
+    "source": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"80\" viewBox=\"0 0 100 80\"><style><![CDATA[.a{fill:rgb(35,90,160)} .a:hover{fill:rgb(240,90,45)}]]></style><rect id=\"swatch\" class=\"a\" width=\"100\" height=\"80\"/></svg>",
+    "minified": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"80\" viewBox=\"0 0 100 80\"><style>.a{fill:#235aa0}.a:hover{fill:#f05a2d}</style><rect id=\"swatch\" class=\"a\" width=\"100\" height=\"80\"/></svg>",
+    "preserved": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"80\" viewBox=\"0 0 100 80\"><style><![CDATA[.a{fill:rgb(35,90,160)} .a:hover{fill:rgb(240,90,45)}]]></style><rect id=\"swatch\" class=\"a\" width=\"100\" height=\"80\"/></svg>"
+  }
+]

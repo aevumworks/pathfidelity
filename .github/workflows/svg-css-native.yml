@@ -1,0 +1,30 @@
+name: Native SVG CSS state replay
+on:
+  push:
+    paths: ['capture_svg_css.mjs','replay_svg_css.py','svg_css_state_receipt.py','test_svg_css_state_receipt.py','svg-css-*.json','SVG-CSS-STATE-RECEIPT.md','.github/workflows/svg-css-native.yml']
+  pull_request:
+    paths: ['capture_svg_css.mjs','replay_svg_css.py','svg_css_state_receipt.py','test_svg_css_state_receipt.py','svg-css-*.json','SVG-CSS-STATE-RECEIPT.md','.github/workflows/svg-css-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_svg_css_state_receipt
+      - run: |
+          npm install --prefix /tmp/svg-css --ignore-scripts --no-audit --no-fund svgo@4.1.0
+          node capture_svg_css.mjs /tmp/svg-css > actual-css.json
+          cmp actual-css.json svg-css-captured.json
+          python -m pip install playwright==1.62.0 Pillow==13.0.0
+          SVG_CHROME_PATH="$(command -v google-chrome)" python -B replay_svg_css.py > actual-render.json
+          cmp actual-render.json svg-css-render-observed.json
