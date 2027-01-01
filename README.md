@@ -2,6 +2,8 @@
 
 [ICC color-managed delivery receipt](ICC-COLOR-RECEIPT.md): distinguish correct profile conversion from relabeling unchanged pixels.
 
+[![Measured color conversion versus relabeling, six synthetic grids](examples/icc-profiles/swatches.svg)](ICC-COLOR-RECEIPT.md)
+
 [Formula SVG glyph sequence](MATHTEXT-SVG-GLYPHS.md): independently detect CJK dummy-glyph substitutions before delivering a bilingual mathematical figure.
 
 [Circle containment receipt](CIRCLE-CONTAINMENT-RECEIPT.md) checks every vertex against a proposed circle with exact rational arithmetic.

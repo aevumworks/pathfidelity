@@ -1,0 +1,44 @@
+[
+  {
+    "converted": "#04ff00",
+    "grid": "cube",
+    "max_channel_delta": 115,
+    "pixel_index": 2032,
+    "relabeled": "#77ff00"
+  },
+  {
+    "converted": "#ffff05",
+    "grid": "warm",
+    "max_channel_delta": 80,
+    "pixel_index": 4090,
+    "relabeled": "#ffff55"
+  },
+  {
+    "converted": "#04ff6e",
+    "grid": "cool",
+    "max_channel_delta": 115,
+    "pixel_index": 3824,
+    "relabeled": "#77ff80"
+  },
+  {
+    "converted": "#00d200",
+    "grid": "midtones",
+    "max_channel_delta": 90,
+    "pixel_index": 1264,
+    "relabeled": "#5acf30"
+  },
+  {
+    "converted": "#024000",
+    "grid": "near_black",
+    "max_channel_delta": 23,
+    "pixel_index": 1776,
+    "relabeled": "#193f00"
+  },
+  {
+    "converted": "#888888",
+    "grid": "neutral",
+    "max_channel_delta": 0,
+    "pixel_index": 2048,
+    "relabeled": "#888888"
+  }
+]

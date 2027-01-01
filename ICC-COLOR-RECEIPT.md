@@ -31,6 +31,10 @@ universal production tolerance.
 
 ## Actual native conversion and independent matrix check
 
+![Largest measured channel-code differences for the six invented grids](examples/icc-profiles/swatches.svg)
+
+The source figure chooses the largest observed difference in each entire grid (ties use the first pixel, or mid-grid for the neutral control). [Selected pixel records](examples/icc-profiles/swatches.json). Rebuild or verify with `python -B icc_color_swatches.py --check`; it recalculates the chosen samples from the pinned profiles and actual native transform. Rendered locally using Inkscape; the twelve center swatch pixels exactly matched their recorded sRGB codes. This illustration is not a claim about average or perceptual error.
+
 The [two CC0 fixture profiles](examples/icc-profiles/README.md) are pinned.
 Six invented 64×64 color grids: full RGB cube, warm, cool, midtones, near
 black, and neutral. Pillow 13.0.0 and ImageCms transform to sRGB, and a

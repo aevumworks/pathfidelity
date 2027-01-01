@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 510" role="img" aria-labelledby="title desc">
+<title id="title">ICC conversion versus relabeling</title>
+<desc id="desc">Largest observed code differences from six synthetic Display P3 grids, cube: converted #04ff00, relabeled #77ff00, difference 115, warm: converted #ffff05, relabeled #ffff55, difference 80, cool: converted #04ff6e, relabeled #77ff80, difference 115, midtones: converted #00d200, relabeled #5acf30, difference 90, near_black: converted #024000, relabeled #193f00, difference 23, neutral: converted #888888, relabeled #888888, difference 0</desc>
+<rect width="920" height="510" rx="18" fill="#111c2c"/>
+<g font-family="system-ui, sans-serif" fill="#edf5ff">
+<text x="28" y="42" font-size="29" font-weight="700">Assigning a profile is not converting colors.</text>
+<text x="28" y="70" font-size="15" fill="#b7c7df">Largest observed channel difference in each 4,096-pixel synthetic grid · sRGB target codes</text>
+<g font-size="14" fill="#b7c7df" font-weight="600"><text x="28" y="111">GRID</text><text x="210" y="111">CORRECT CONVERSION</text><text x="477" y="111">RELABEL ONLY</text><text x="760" y="111">MAX Δ CODE</text></g>
+<rect x="19" y="124" width="882" height="49" rx="7" fill="#19283d"/>
+<text x="28" y="155" font-size="18">cube</text>
+<rect x="210" y="131" width="68" height="35" rx="5" fill="#04ff00" stroke="#a7b4ca"/>
+<text x="291" y="155" font-size="17">#04FF00</text>
+<rect x="477" y="131" width="68" height="35" rx="5" fill="#77ff00" stroke="#a7b4ca"/>
+<text x="558" y="155" font-size="17">#77FF00</text>
+<text x="760" y="155" font-size="21" font-weight="700" fill="#f9cf85">115</text>
+<rect x="19" y="179" width="882" height="49" rx="7" fill="#111c2c"/>
+<text x="28" y="210" font-size="18">warm</text>
+<rect x="210" y="186" width="68" height="35" rx="5" fill="#ffff05" stroke="#a7b4ca"/>
+<text x="291" y="210" font-size="17">#FFFF05</text>
+<rect x="477" y="186" width="68" height="35" rx="5" fill="#ffff55" stroke="#a7b4ca"/>
+<text x="558" y="210" font-size="17">#FFFF55</text>
+<text x="760" y="210" font-size="21" font-weight="700" fill="#f9cf85">80</text>
+<rect x="19" y="234" width="882" height="49" rx="7" fill="#19283d"/>
+<text x="28" y="265" font-size="18">cool</text>
+<rect x="210" y="241" width="68" height="35" rx="5" fill="#04ff6e" stroke="#a7b4ca"/>
+<text x="291" y="265" font-size="17">#04FF6E</text>
+<rect x="477" y="241" width="68" height="35" rx="5" fill="#77ff80" stroke="#a7b4ca"/>
+<text x="558" y="265" font-size="17">#77FF80</text>
+<text x="760" y="265" font-size="21" font-weight="700" fill="#f9cf85">115</text>
+<rect x="19" y="289" width="882" height="49" rx="7" fill="#111c2c"/>
+<text x="28" y="320" font-size="18">midtones</text>
+<rect x="210" y="296" width="68" height="35" rx="5" fill="#00d200" stroke="#a7b4ca"/>
+<text x="291" y="320" font-size="17">#00D200</text>
+<rect x="477" y="296" width="68" height="35" rx="5" fill="#5acf30" stroke="#a7b4ca"/>
+<text x="558" y="320" font-size="17">#5ACF30</text>
+<text x="760" y="320" font-size="21" font-weight="700" fill="#f9cf85">90</text>
+<rect x="19" y="344" width="882" height="49" rx="7" fill="#19283d"/>
+<text x="28" y="375" font-size="18">near black</text>
+<rect x="210" y="351" width="68" height="35" rx="5" fill="#024000" stroke="#a7b4ca"/>
+<text x="291" y="375" font-size="17">#024000</text>
+<rect x="477" y="351" width="68" height="35" rx="5" fill="#193f00" stroke="#a7b4ca"/>
+<text x="558" y="375" font-size="17">#193F00</text>
+<text x="760" y="375" font-size="21" font-weight="700" fill="#f9cf85">23</text>
+<rect x="19" y="399" width="882" height="49" rx="7" fill="#111c2c"/>
+<text x="28" y="430" font-size="18">neutral</text>
+<rect x="210" y="406" width="68" height="35" rx="5" fill="#888888" stroke="#a7b4ca"/>
+<text x="291" y="430" font-size="17">#888888</text>
+<rect x="477" y="406" width="68" height="35" rx="5" fill="#888888" stroke="#a7b4ca"/>
+<text x="558" y="430" font-size="17">#888888</text>
+<text x="760" y="430" font-size="21" font-weight="700" fill="#8de0b1">0</text>
+<text x="28" y="482" font-size="14" fill="#b7c7df">Measured via pinned profiles + Pillow 13.0.0. Selected maxima, not averages or perceptual ΔE.</text>
+</g></svg>

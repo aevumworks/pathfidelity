@@ -31,21 +31,25 @@ def save(im,profile):
     else:im.save(f,format="PNG",icc_profile=profile)
     return f.getvalue()
 
+def grid_pixels(kind):
+    pixels=[]
+    for i in range(4096):
+        r=(i//256)*17;g=(i//16%16)*17;bl=(i%16)*17
+        if kind=="warm":r=128+r//2;bl=bl//2
+        if kind=="cool":bl=128+bl//2;r=r//2
+        if kind=="midtones":r=48+r*159//255;g=48+g*159//255;bl=48+bl*159//255
+        if kind=="near_black":r//=4;g//=4;bl//=4
+        if kind=="neutral":g=bl=r
+        pixels.append((r,g,bl))
+    return pixels
+
 def trial(magick=None):
     p3=P3.read_bytes();srgb=SRGB.read_bytes();assert sha(p3)==P3_PIN and sha(srgb)==RGB_PIN
     rows=[];oracle=[];native_extra=[]
     with tempfile.TemporaryDirectory() as td:
         d=Path(td);a=d/"approved.png";b=d/"candidate.png"
         for kind in ("cube","warm","cool","midtones","near_black","neutral"):
-            pixels=[]
-            for i in range(4096):
-                r=(i//256)*17;g=(i//16%16)*17;bl=(i%16)*17
-                if kind=="warm":r=128+r//2;bl=bl//2
-                if kind=="cool":bl=128+bl//2;r=r//2
-                if kind=="midtones":r=48+r*159//255;g=48+g*159//255;bl=48+bl*159//255
-                if kind=="near_black":r//=4;g//=4;bl//=4
-                if kind=="neutral":g=bl=r
-                pixels.append((r,g,bl))
+            pixels=grid_pixels(kind)
             im=Image.new("RGB",(64,64));im.putdata(pixels)
             original=save(im,p3);a.write_bytes(original)
             correct=ImageCms.profileToProfile(im,str(P3),str(SRGB),outputMode="RGB",renderingIntent=ImageCms.Intent.RELATIVE_COLORIMETRIC)

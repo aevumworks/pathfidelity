@@ -22,3 +22,4 @@ jobs:
       - run: |
           python -B icc_color_replay.py > actual.json
           cmp actual.json icc-color-observed.json
+          python -B icc_color_swatches.py --check
