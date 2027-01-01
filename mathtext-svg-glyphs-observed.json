@@ -1,0 +1,227 @@
+{
+  "matplotlib": "3.10.8",
+  "trials": 54,
+  "full_replay_sha256": "ae0b39136636583521bcad4f5dc981027cbc9fdbb714237c748235db046eb02d",
+  "font_noto_regular_ttc_sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+  "groups": [
+    {
+      "families": [
+        "DejaVu Sans Mono"
+      ],
+      "match": true,
+      "count": 3
+    },
+    {
+      "families": [
+        "DejaVu Sans Mono",
+        "Noto Sans CJK JP"
+      ],
+      "match": true,
+      "count": 3
+    },
+    {
+      "families": [
+        "Noto Sans CJK JP",
+        "DejaVu Sans Mono"
+      ],
+      "match": true,
+      "count": 18
+    },
+    {
+      "families": [
+        "DejaVu Sans Mono"
+      ],
+      "match": false,
+      "count": 15
+    },
+    {
+      "families": [
+        "DejaVu Sans Mono",
+        "Noto Sans CJK JP"
+      ],
+      "match": false,
+      "count": 15
+    }
+  ],
+  "representative": [
+    {
+      "expected": [
+        25968,
+        25454,
+        32,
+        120,
+        50
+      ],
+      "families": [
+        "DejaVu Sans Mono"
+      ],
+      "formula": "$x^2$",
+      "glyphs": [
+        {
+          "codepoint": 164,
+          "family": "STIXGeneral",
+          "glyph_exists": true
+        },
+        {
+          "codepoint": 164,
+          "family": "STIXGeneral",
+          "glyph_exists": true
+        },
+        {
+          "codepoint": 32,
+          "family": "DejaVu Sans Mono",
+          "glyph_exists": true
+        },
+        {
+          "codepoint": 120,
+          "family": "DejaVu Sans",
+          "glyph_exists": true
+        },
+        {
+          "codepoint": 50,
+          "family": "DejaVu Sans",
+          "glyph_exists": true
+        }
+      ],
+      "label": "数据",
+      "parser_match": false,
+      "receipt_match": false,
+      "reference_codes": [
+        164,
+        164,
+        32,
+        120,
+        50
+      ],
+      "references": [
+        "#STIXGeneral-Regular-a4",
+        "#STIXGeneral-Regular-a4",
+        "#DejaVuSansMono-20",
+        "#DejaVuSans-Oblique-78",
+        "#DejaVuSans-32"
+      ],
+      "references_resolve": true,
+      "svg_match": false
+    },
+    {
+      "expected": [
+        25968,
+        25454,
+        32,
+        120,
+        50
+      ],
+      "families": [
+        "DejaVu Sans Mono",
+        "Noto Sans CJK JP"
+      ],
+      "formula": "$x^2$",
+      "glyphs": [
+        {
+          "codepoint": 164,
+          "family": "STIXGeneral",
+          "glyph_exists": true
+        },
+        {
+          "codepoint": 164,
+          "family": "STIXGeneral",
+          "glyph_exists": true
+        },
+        {
+          "codepoint": 32,
+          "family": "DejaVu Sans Mono",
+          "glyph_exists": true
+        },
+        {
+          "codepoint": 120,
+          "family": "DejaVu Sans",
+          "glyph_exists": true
+        },
+        {
+          "codepoint": 50,
+          "family": "DejaVu Sans",
+          "glyph_exists": true
+        }
+      ],
+      "label": "数据",
+      "parser_match": false,
+      "receipt_match": false,
+      "reference_codes": [
+        164,
+        164,
+        32,
+        120,
+        50
+      ],
+      "references": [
+        "#STIXGeneral-Regular-a4",
+        "#STIXGeneral-Regular-a4",
+        "#DejaVuSansMono-20",
+        "#DejaVuSans-Oblique-78",
+        "#DejaVuSans-32"
+      ],
+      "references_resolve": true,
+      "svg_match": false
+    },
+    {
+      "expected": [
+        25968,
+        25454,
+        32,
+        120,
+        50
+      ],
+      "families": [
+        "Noto Sans CJK JP",
+        "DejaVu Sans Mono"
+      ],
+      "formula": "$x^2$",
+      "glyphs": [
+        {
+          "codepoint": 25968,
+          "family": "Noto Sans CJK JP",
+          "glyph_exists": true
+        },
+        {
+          "codepoint": 25454,
+          "family": "Noto Sans CJK JP",
+          "glyph_exists": true
+        },
+        {
+          "codepoint": 32,
+          "family": "Noto Sans CJK JP",
+          "glyph_exists": true
+        },
+        {
+          "codepoint": 120,
+          "family": "DejaVu Sans",
+          "glyph_exists": true
+        },
+        {
+          "codepoint": 50,
+          "family": "DejaVu Sans",
+          "glyph_exists": true
+        }
+      ],
+      "label": "数据",
+      "parser_match": true,
+      "receipt_match": true,
+      "reference_codes": [
+        25968,
+        25454,
+        32,
+        120,
+        50
+      ],
+      "references": [
+        "#NotoSansCJKjp-Regular-6570",
+        "#NotoSansCJKjp-Regular-636e",
+        "#NotoSansCJKjp-Regular-20",
+        "#DejaVuSans-Oblique-78",
+        "#DejaVuSans-32"
+      ],
+      "references_resolve": true,
+      "svg_match": true
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # PathFidelity
 
+[Formula SVG glyph sequence](MATHTEXT-SVG-GLYPHS.md): independently detect CJK dummy-glyph substitutions before delivering a bilingual mathematical figure.
+
 [Circle containment receipt](CIRCLE-CONTAINMENT-RECEIPT.md) checks every vertex against a proposed circle with exact rational arithmetic.
 
 [Raw BGRA overlay receipt](RAW-BGRA-RECEIPT.md) verifies exact opacity and premultiplied channels independently.
