@@ -17,3 +17,5 @@ examples/palette-context/* -text
 /examples/text-ink/crop-*.json -text
 
 /examples/text-ink/crop-comparison.svg -text
+
+/constant-intensity-*-observed.json -text

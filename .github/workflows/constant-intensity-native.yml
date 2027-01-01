@@ -1,0 +1,29 @@
+name: Native constant grayscale intensity
+on:
+  push:
+    paths: ['constant_intensity*.py','test_constant_intensity_receipt.py','constant-intensity-*.json','CONSTANT-INTENSITY-RECEIPT.md','.github/workflows/constant-intensity-native.yml']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '2.37.4', tag: '2374'}
+          - {version: '2.39.0', tag: '2390'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_constant_intensity_receipt
+      - run: python -m pip install numpy==2.3.5 pillow==13.0.0 imageio==${{ matrix.version }}
+      - run: |
+          python -B -m unittest constant_intensity_native_checks
+          python -B constant_intensity_native.py > actual.json
+          cmp actual.json constant-intensity-${{ matrix.tag }}-observed.json

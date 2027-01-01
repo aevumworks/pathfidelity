@@ -1233,3 +1233,5 @@ two-level tolerance.
 [Exact shaped font mask receipt](FONT-RASTER-RECEIPT.md): equal outlines and advances can still render different text.
 
 [SVG text-alternative reference receipt](SVG-ARIA-REFERENCE-REVIEW.md): actual SVGO 4.1.0 optimizer and Inkscape raster controls distinguish identical pixels from lost explicit ARIA references and roles. Static declarations only; browser AX was not observed.
+
+[Constant grayscale intensity](CONSTANT-INTENSITY-RECEIPT.md) · verify actual 8/16-bit PNG levels independently of conversion status; saturating adapter for constant code values.
