@@ -1,0 +1,24 @@
+name: Native ICC target-space color receipt
+on:
+  push:
+    paths: ['icc_color*.py','test_icc_color_receipt.py','ICC-COLOR-RECEIPT.md','icc-color-observed.json','examples/icc-profiles/**','.github/workflows/icc-color.yml']
+  pull_request:
+    paths: ['icc_color*.py','test_icc_color_receipt.py','ICC-COLOR-RECEIPT.md','icc-color-observed.json','examples/icc-profiles/**','.github/workflows/icc-color.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_icc_color_receipt
+      - run: python -m pip install Pillow==13.0.0
+      - run: |
+          python -B icc_color_replay.py > actual.json
+          cmp actual.json icc-color-observed.json

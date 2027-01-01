@@ -1,5 +1,7 @@
 # PathFidelity
 
+[ICC color-managed delivery receipt](ICC-COLOR-RECEIPT.md): distinguish correct profile conversion from relabeling unchanged pixels.
+
 [Formula SVG glyph sequence](MATHTEXT-SVG-GLYPHS.md): independently detect CJK dummy-glyph substitutions before delivering a bilingual mathematical figure.
 
 [Circle containment receipt](CIRCLE-CONTAINMENT-RECEIPT.md) checks every vertex against a proposed circle with exact rational arithmetic.
