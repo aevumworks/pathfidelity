@@ -1,0 +1,33 @@
+name: Native radial image grid acceptance
+on:
+  push:
+    paths: ['radial_lens*.py','try_radial_lens.py','test_radial_lens_receipt.py','render_radial_lens_figure.py','radial-lens*.json','examples/radial-lens/**','RADIAL-LENS-RECEIPT.md','.github/workflows/radial-lens-native.yml']
+  pull_request:
+    paths: ['radial_lens*.py','try_radial_lens.py','test_radial_lens_receipt.py','render_radial_lens_figure.py','radial-lens*.json','examples/radial-lens/**','RADIAL-LENS-RECEIPT.md','.github/workflows/radial-lens-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {version: '4.13.0.92', capture: '413'}
+          - {version: '5.1.0.95', capture: '51'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_radial_lens_receipt
+      - run: python -m pip install opencv-python-headless==${{ matrix.version }} numpy==2.6.0
+      - run: |
+          python -B radial_lens_native.py > actual.json
+          cmp actual.json radial-lens-${{ matrix.capture }}-observed.json
+          python -B radial_lens_native.py --demo > actual-demo.json
+          cmp actual-demo.json radial-lens-demo.json
+          python -S -B render_radial_lens_figure.py > actual.svg
+          cmp actual.svg examples/radial-lens/grid.svg

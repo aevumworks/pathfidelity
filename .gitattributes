@@ -28,3 +28,5 @@ examples/palette-context/* -text
 
 /clipped-pick-*-observed.json -text
 /examples/clipped-pick/*.json -text
+
+radial-lens-demo.json -text

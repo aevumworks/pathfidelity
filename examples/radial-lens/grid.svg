@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="410" viewBox="0 0 900 410" role="img" aria-label="Ideal and radially distorted image grids">
+<rect width="900" height="410" fill="#101827"/>
+<text x="28" y="34" font-family="sans-serif" font-size="20" font-weight="bold" fill="#f1f5f9">Same pixel grid, different lens mapping</text>
+<rect x="20" y="55" width="420" height="320" rx="10" fill="#1a283b" stroke="#334155"/>
+<text x="32" y="80" font-family="sans-serif" font-size="14" fill="#f8fafc">Ideal image coordinates</text>
+<polyline points="40.000,90.400 40.000,155.200 40.000,220.000 40.000,284.800 40.000,349.600" stroke="#8bbbf0" stroke-width="1.6" fill="none"/>
+<polyline points="131.800,90.400 131.800,155.200 131.800,220.000 131.800,284.800 131.800,349.600" stroke="#8bbbf0" stroke-width="1.6" fill="none"/>
+<polyline points="223.600,90.400 223.600,155.200 223.600,220.000 223.600,284.800 223.600,349.600" stroke="#8bbbf0" stroke-width="1.6" fill="none"/>
+<polyline points="315.400,90.400 315.400,155.200 315.400,220.000 315.400,284.800 315.400,349.600" stroke="#8bbbf0" stroke-width="1.6" fill="none"/>
+<polyline points="407.200,90.400 407.200,155.200 407.200,220.000 407.200,284.800 407.200,349.600" stroke="#8bbbf0" stroke-width="1.6" fill="none"/>
+<polyline points="40.000,90.400 131.800,90.400 223.600,90.400 315.400,90.400 407.200,90.400" stroke="#8bbbf0" stroke-width="1.6" fill="none"/>
+<polyline points="40.000,155.200 131.800,155.200 223.600,155.200 315.400,155.200 407.200,155.200" stroke="#8bbbf0" stroke-width="1.6" fill="none"/>
+<polyline points="40.000,220.000 131.800,220.000 223.600,220.000 315.400,220.000 407.200,220.000" stroke="#8bbbf0" stroke-width="1.6" fill="none"/>
+<polyline points="40.000,284.800 131.800,284.800 223.600,284.800 315.400,284.800 407.200,284.800" stroke="#8bbbf0" stroke-width="1.6" fill="none"/>
+<polyline points="40.000,349.600 131.800,349.600 223.600,349.600 315.400,349.600 407.200,349.600" stroke="#8bbbf0" stroke-width="1.6" fill="none"/>
+<circle cx="40.000" cy="90.400" r="3" fill="#8bbbf0"/>
+<circle cx="40.000" cy="155.200" r="3" fill="#8bbbf0"/>
+<circle cx="40.000" cy="220.000" r="3" fill="#8bbbf0"/>
+<circle cx="40.000" cy="284.800" r="3" fill="#8bbbf0"/>
+<circle cx="40.000" cy="349.600" r="3" fill="#8bbbf0"/>
+<circle cx="131.800" cy="90.400" r="3" fill="#8bbbf0"/>
+<circle cx="131.800" cy="155.200" r="3" fill="#8bbbf0"/>
+<circle cx="131.800" cy="220.000" r="3" fill="#8bbbf0"/>
+<circle cx="131.800" cy="284.800" r="3" fill="#8bbbf0"/>
+<circle cx="131.800" cy="349.600" r="3" fill="#8bbbf0"/>
+<circle cx="223.600" cy="90.400" r="3" fill="#8bbbf0"/>
+<circle cx="223.600" cy="155.200" r="3" fill="#8bbbf0"/>
+<circle cx="223.600" cy="220.000" r="3" fill="#8bbbf0"/>
+<circle cx="223.600" cy="284.800" r="3" fill="#8bbbf0"/>
+<circle cx="223.600" cy="349.600" r="3" fill="#8bbbf0"/>
+<circle cx="315.400" cy="90.400" r="3" fill="#8bbbf0"/>
+<circle cx="315.400" cy="155.200" r="3" fill="#8bbbf0"/>
+<circle cx="315.400" cy="220.000" r="3" fill="#8bbbf0"/>
+<circle cx="315.400" cy="284.800" r="3" fill="#8bbbf0"/>
+<circle cx="315.400" cy="349.600" r="3" fill="#8bbbf0"/>
+<circle cx="407.200" cy="90.400" r="3" fill="#8bbbf0"/>
+<circle cx="407.200" cy="155.200" r="3" fill="#8bbbf0"/>
+<circle cx="407.200" cy="220.000" r="3" fill="#8bbbf0"/>
+<circle cx="407.200" cy="284.800" r="3" fill="#8bbbf0"/>
+<circle cx="407.200" cy="349.600" r="3" fill="#8bbbf0"/>
+<rect x="460" y="55" width="420" height="320" rx="10" fill="#1a283b" stroke="#334155"/>
+<text x="472" y="80" font-family="sans-serif" font-size="14" fill="#f8fafc">Measured OpenCV radial mapping</text>
+<polyline points="497.857,103.005 491.633,159.306 489.430,220.000 491.633,280.694 497.857,336.995" stroke="#f4b768" stroke-width="1.6" fill="none"/>
+<polyline points="577.616,98.611 574.219,156.907 573.024,220.000 574.219,283.093 577.616,341.389" stroke="#f4b768" stroke-width="1.6" fill="none"/>
+<polyline points="663.600,97.056 663.600,156.064 663.600,220.000 663.600,283.936 663.600,342.944" stroke="#f4b768" stroke-width="1.6" fill="none"/>
+<polyline points="749.584,98.611 752.981,156.907 754.176,220.000 752.981,283.093 749.584,341.389" stroke="#f4b768" stroke-width="1.6" fill="none"/>
+<polyline points="829.343,103.005 835.567,159.306 837.770,220.000 835.567,280.694 829.343,336.995" stroke="#f4b768" stroke-width="1.6" fill="none"/>
+<polyline points="497.857,103.005 577.616,98.611 663.600,97.056 749.584,98.611 829.343,103.005" stroke="#f4b768" stroke-width="1.6" fill="none"/>
+<polyline points="491.633,159.306 574.219,156.907 663.600,156.064 752.981,156.907 835.567,159.306" stroke="#f4b768" stroke-width="1.6" fill="none"/>
+<polyline points="489.430,220.000 573.024,220.000 663.600,220.000 754.176,220.000 837.770,220.000" stroke="#f4b768" stroke-width="1.6" fill="none"/>
+<polyline points="491.633,280.694 574.219,283.093 663.600,283.936 752.981,283.093 835.567,280.694" stroke="#f4b768" stroke-width="1.6" fill="none"/>
+<polyline points="497.857,336.995 577.616,341.389 663.600,342.944 749.584,341.389 829.343,336.995" stroke="#f4b768" stroke-width="1.6" fill="none"/>
+<circle cx="497.857" cy="103.005" r="3" fill="#f4b768"/>
+<circle cx="491.633" cy="159.306" r="3" fill="#f4b768"/>
+<circle cx="489.430" cy="220.000" r="3" fill="#f4b768"/>
+<circle cx="491.633" cy="280.694" r="3" fill="#f4b768"/>
+<circle cx="497.857" cy="336.995" r="3" fill="#f4b768"/>
+<circle cx="577.616" cy="98.611" r="3" fill="#f4b768"/>
+<circle cx="574.219" cy="156.907" r="3" fill="#f4b768"/>
+<circle cx="573.024" cy="220.000" r="3" fill="#f4b768"/>
+<circle cx="574.219" cy="283.093" r="3" fill="#f4b768"/>
+<circle cx="577.616" cy="341.389" r="3" fill="#f4b768"/>
+<circle cx="663.600" cy="97.056" r="3" fill="#f4b768"/>
+<circle cx="663.600" cy="156.064" r="3" fill="#f4b768"/>
+<circle cx="663.600" cy="220.000" r="3" fill="#f4b768"/>
+<circle cx="663.600" cy="283.936" r="3" fill="#f4b768"/>
+<circle cx="663.600" cy="342.944" r="3" fill="#f4b768"/>
+<circle cx="749.584" cy="98.611" r="3" fill="#f4b768"/>
+<circle cx="752.981" cy="156.907" r="3" fill="#f4b768"/>
+<circle cx="754.176" cy="220.000" r="3" fill="#f4b768"/>
+<circle cx="752.981" cy="283.093" r="3" fill="#f4b768"/>
+<circle cx="749.584" cy="341.389" r="3" fill="#f4b768"/>
+<circle cx="829.343" cy="103.005" r="3" fill="#f4b768"/>
+<circle cx="835.567" cy="159.306" r="3" fill="#f4b768"/>
+<circle cx="837.770" cy="220.000" r="3" fill="#f4b768"/>
+<circle cx="835.567" cy="280.694" r="3" fill="#f4b768"/>
+<circle cx="829.343" cy="336.995" r="3" fill="#f4b768"/>
+<text x="28" y="397" font-family="sans-serif" font-size="12" fill="#cbd5e1">25 invented planar points · straight connectors are illustrative, not an actual image resampling</text></svg>
