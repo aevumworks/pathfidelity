@@ -1,0 +1,28 @@
+name: Native raster frame ownership
+on:
+  push:
+    paths: ['owned_raster_frames.py','raster_frame_native.py','test_owned_raster_frames.py','OWNED-RASTER-FRAMES.md','examples/owned-raster-frames/**','.github/workflows/owned-raster-frames.yml']
+  pull_request:
+    paths: ['owned_raster_frames.py','raster_frame_native.py','test_owned_raster_frames.py','OWNED-RASTER-FRAMES.md','examples/owned-raster-frames/**','.github/workflows/owned-raster-frames.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        pillow: ['12.2.0','13.0.0']
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_owned_raster_frames
+      - run: python -m pip install Pillow==${{ matrix.pillow }}
+      - run: |
+          python -B -m unittest -v test_owned_raster_frames
+          python -B raster_frame_native.py > actual.json
+          cmp actual.json examples/owned-raster-frames/pillow-${{ matrix.pillow }}.json

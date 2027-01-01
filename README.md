@@ -13,6 +13,8 @@
 [Opaque gradient midpoint receipt](GRADIENT-SAMPLE-REVIEW.md): six actual Inkscape gradient samples separate sRGB from linear-light interpolation under an independently approved color contract.
 [Recoloring interface receipt](PALETTE-CONTEXT-REVIEW.md): native multi-palette checks catch frozen colors and lost public context IDs.
 
+[Owned raster frames](OWNED-RASTER-FRAMES.md): retain per-frame edits across metadata reads and decoder seeks; validated on four formats and two Pillow releases.
+
 [Palette quantization receipt](QUANTIZATION-RECEIPT.md): 252 native Pillow cases distinguish assigned-pixel error from selected-palette loss without increasing the palette budget.
 
 **An SVG path can stay the same size and move by the same amount, yet lose a hole.**
