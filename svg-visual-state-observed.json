@@ -1,0 +1,856 @@
+[
+  {
+    "approved": [
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "280-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "280-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "400-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 400
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "400-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      }
+    ],
+    "id": "nested",
+    "observed": [
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "280-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": true,
+        "id": "280-True",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "400-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 400
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": true,
+        "id": "400-True",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 400
+      }
+    ],
+    "receipt": {
+      "approved_states": 4,
+      "differences": [
+        {
+          "different_fields": [
+            "fill",
+            "pixel"
+          ],
+          "hovered": true,
+          "id": "280-True",
+          "width": 280
+        },
+        {
+          "different_fields": [
+            "fill",
+            "pixel"
+          ],
+          "hovered": true,
+          "id": "400-True",
+          "width": 400
+        }
+      ],
+      "matched": false,
+      "observed_states": 4
+    },
+    "variant": "minified"
+  },
+  {
+    "approved": [
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "280-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "280-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "400-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 400
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "400-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      }
+    ],
+    "id": "nested",
+    "observed": [
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "280-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "280-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "400-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 400
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "400-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      }
+    ],
+    "receipt": {
+      "approved_states": 4,
+      "differences": [],
+      "matched": true,
+      "observed_states": 4
+    },
+    "variant": "preserved"
+  },
+  {
+    "approved": [
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "280-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": true,
+        "id": "280-True",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": false,
+        "id": "400-False",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "400-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      }
+    ],
+    "id": "range",
+    "observed": [
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "280-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": true,
+        "id": "280-True",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "400-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 400
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": true,
+        "id": "400-True",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 400
+      }
+    ],
+    "receipt": {
+      "approved_states": 4,
+      "differences": [
+        {
+          "different_fields": [
+            "fill",
+            "pixel"
+          ],
+          "hovered": false,
+          "id": "400-False",
+          "width": 400
+        },
+        {
+          "different_fields": [
+            "fill",
+            "pixel"
+          ],
+          "hovered": true,
+          "id": "400-True",
+          "width": 400
+        }
+      ],
+      "matched": false,
+      "observed_states": 4
+    },
+    "variant": "minified"
+  },
+  {
+    "approved": [
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "280-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": true,
+        "id": "280-True",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": false,
+        "id": "400-False",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "400-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      }
+    ],
+    "id": "range",
+    "observed": [
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "280-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": true,
+        "id": "280-True",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": false,
+        "id": "400-False",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "400-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      }
+    ],
+    "receipt": {
+      "approved_states": 4,
+      "differences": [],
+      "matched": true,
+      "observed_states": 4
+    },
+    "variant": "preserved"
+  },
+  {
+    "approved": [
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "280-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": true,
+        "id": "280-True",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": false,
+        "id": "400-False",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "400-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      }
+    ],
+    "id": "traditional",
+    "observed": [
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "280-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": true,
+        "id": "280-True",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": false,
+        "id": "400-False",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "400-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      }
+    ],
+    "receipt": {
+      "approved_states": 4,
+      "differences": [],
+      "matched": true,
+      "observed_states": 4
+    },
+    "variant": "minified"
+  },
+  {
+    "approved": [
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "280-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": true,
+        "id": "280-True",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": false,
+        "id": "400-False",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "400-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      }
+    ],
+    "id": "traditional",
+    "observed": [
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "280-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": true,
+        "id": "280-True",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": false,
+        "id": "400-False",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "400-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      }
+    ],
+    "receipt": {
+      "approved_states": 4,
+      "differences": [],
+      "matched": true,
+      "observed_states": 4
+    },
+    "variant": "preserved"
+  },
+  {
+    "approved": [
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "280-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "280-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "400-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 400
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "400-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      }
+    ],
+    "id": "ordinary",
+    "observed": [
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "280-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "280-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "400-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 400
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "400-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      }
+    ],
+    "receipt": {
+      "approved_states": 4,
+      "differences": [],
+      "matched": true,
+      "observed_states": 4
+    },
+    "variant": "minified"
+  },
+  {
+    "approved": [
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "280-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "280-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "400-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 400
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "400-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      }
+    ],
+    "id": "ordinary",
+    "observed": [
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "280-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "280-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 280
+      },
+      {
+        "fill": "rgb(35, 90, 160)",
+        "hovered": false,
+        "id": "400-False",
+        "pixel": [
+          35,
+          90,
+          160
+        ],
+        "width": 400
+      },
+      {
+        "fill": "rgb(240, 90, 45)",
+        "hovered": true,
+        "id": "400-True",
+        "pixel": [
+          240,
+          90,
+          45
+        ],
+        "width": 400
+      }
+    ],
+    "receipt": {
+      "approved_states": 4,
+      "differences": [],
+      "matched": true,
+      "observed_states": 4
+    },
+    "variant": "preserved"
+  }
+]
