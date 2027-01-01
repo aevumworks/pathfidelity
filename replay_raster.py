@@ -12,6 +12,53 @@ from replay_svgo import NODE, SOURCE_SHA256
 SIZES = (24, 96, 384, 1536)
 
 
+def _strip_components(frame, structure, diagonal, *, budget=262144):
+    """Count global components by reconciling adjacent strip boundaries."""
+    import numpy as np
+    from scipy.ndimage import label
+    width=frame.shape[1]
+    step=max(1,budget//width)
+    total=0
+    previous=None
+    for start in range(0,frame.shape[0],step):
+        tags,count=label(frame[start:start+step]>=128,structure)
+        total+=int(count)
+        offset=int(previous.max()) if previous is not None else 0
+        parent={}
+        def root(k):
+            while k in parent and parent[k]!=k:
+                parent[k]=parent.get(parent[k],parent[k])
+                k=parent[k]
+            return k
+        if previous is not None:
+            top=tags[0]
+            seams=[(previous,top)]
+            if diagonal:
+                seams.extend(((previous[:-1],top[1:]),(previous[1:],top[:-1])))
+            for a,b in seams:
+                present=(a!=0)&(b!=0)
+                if not np.any(present):continue
+                for left,right in np.unique(np.column_stack((a[present],b[present])),axis=0):
+                    x,y=root(int(left)),root(offset+int(right))
+                    if x!=y:
+                        parent[y]=x
+                        total-=1
+        if start+step>=frame.shape[0]:break
+        # Only components touching the bottom seam may meet a future strip.
+        # Compact their global equivalences; all other components are counted
+        # already and can be discarded, including previous-only roots.
+        unique,inverse=np.unique(tags[-1],return_inverse=True)
+        compact={}
+        codes=np.zeros(len(unique),dtype=np.int32)
+        for i,tag in enumerate(unique):
+            if tag:
+                k=root(offset+int(tag))
+                codes[i]=compact.setdefault(k,len(compact)+1)
+        previous=codes[inverse]
+        del tags
+    return total
+
+
 def alpha_metrics(before, after):
     import numpy as np
     from scipy.ndimage import label
@@ -20,8 +67,8 @@ def alpha_metrics(before, after):
     if not before.size:
         raise ValueError("zero-size array to reduction operation maximum which has no identity")
     # Tile both axes: a very wide single row must not allocate full-frame
-    # temporaries either. Threshold metrics remain pixelwise, while connected
-    # components still use the complete image (independent tiles would be wrong).
+    # temporaries either. Threshold metrics remain pixelwise; connected
+    # components reconcile strip seams to preserve the entire image's topology.
     budget = 262144
     width = min(before.shape[1], budget)
     rows = max(1, budget // width)
@@ -41,10 +88,14 @@ def alpha_metrics(before, after):
     eight = np.ones((3, 3))
     components4, components8 = [], []
     for frame in (before, after):
-        mask = frame >= 128
-        components4.append(label(mask, four)[1])
-        components8.append(label(mask, eight)[1])
-        del mask
+        if frame.size<=budget:
+            mask = frame >= 128
+            components4.append(label(mask, four)[1])
+            components8.append(label(mask, eight)[1])
+            del mask
+        else:
+            components4.append(_strip_components(frame,four,False,budget=budget))
+            components8.append(_strip_components(frame,eight,True,budget=budget))
     return {"alpha_difference_pixels": changed,
             "threshold_mask_difference_pixels": threshold_changed,
             "maximum_alpha_difference": maximum,

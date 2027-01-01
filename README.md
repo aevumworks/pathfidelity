@@ -166,6 +166,41 @@ path, compared to the original:
 | 1,536 px | 10,687 | 689 | 183 |
 
 The precision-three control has identical alpha values at all four sizes.
+
+### Connected components across large raster strips
+
+For large alpha masks the local metric evaluator now labels horizontal
+strips and reconciles their touching boundary components. Four-neighbor
+and eight-neighbor seams use their respective adjacency; a merge reduces
+the global count only when both components were previously distinct.
+The live frontier retains connections between bottom-row labels, so
+splits and rejoins across a strip boundary cannot be counted twice.
+Small masks use the previous full-image native label operation. The
+full alpha difference metrics and exact report schema are unchanged.
+
+Local native NumPy 2.3.5 / SciPy 1.17.0, two invented 4096×4096 alpha
+arrays with connected lines, isolated points, a noisy region and a
+sparse modification: complete reports matched the previous full-frame
+implementation byte-for-byte (84,092/84,959 four-neighbor, 7,947/8,820
+eight-neighbor components). Separate Linux processes measured peak RSS
+165,076 → 83,128 KiB (about 50% lower), while metric elapsed time
+was 1.09→1.33 s. This is a memory/time tradeoff on this fixture,
+not a universal speedup; each strip still holds at least one full
+row and its boundary identities.
+
+Reproduce against the trusted baseline at
+`a31e5b5f0a5a7e305a8755c330f1c025ee18ac5c`:
+
+```sh
+python -B benchmark_raster_components.py old /path/to/baseline/replay_raster.py
+python -B benchmark_raster_components.py new
+python -B -m unittest test_raster_metrics
+```
+
+The native regression compares 512 binary 3×3 masks across four strip
+budgets and both adjacency policies, plus randomized multi-strip
+rejoins and transposed/reversed views, to SciPy's full-frame label.
+
 Although precision two violates exact contour separation, the binary masks
 at 24 and 96 px are identical. At 384 and 1,536 px the thresholded original
 has one connected foreground component while precision two has two, using
