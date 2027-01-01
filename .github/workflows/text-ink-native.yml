@@ -1,9 +1,9 @@
 name: Native text ink bounds
 on:
   push:
-    paths: ['text_ink_receipt.py','text_ink_capture.py','test_text_ink_receipt.py','text_ink_crop.py','text_ink_crop_replay.py','test_text_ink_crop.py','text-ink-*-captured.json','examples/text-ink/**','TEXT-INK-RECEIPT.md','.github/workflows/text-ink-native.yml']
+    paths: ['text_ink_receipt.py','text_ink_capture.py','test_text_ink_receipt.py','text_ink_crop.py','text_ink_crop_replay.py','test_text_ink_crop.py','text_ink_figure.py','test_text_ink_figure.py','text-ink-*-captured.json','examples/text-ink/**','TEXT-INK-RECEIPT.md','.github/workflows/text-ink-native.yml']
   pull_request:
-    paths: ['text_ink_receipt.py','text_ink_capture.py','test_text_ink_receipt.py','text_ink_crop.py','text_ink_crop_replay.py','test_text_ink_crop.py','text-ink-*-captured.json','examples/text-ink/**','TEXT-INK-RECEIPT.md','.github/workflows/text-ink-native.yml']
+    paths: ['text_ink_receipt.py','text_ink_capture.py','test_text_ink_receipt.py','text_ink_crop.py','text_ink_crop_replay.py','test_text_ink_crop.py','text_ink_figure.py','test_text_ink_figure.py','text-ink-*-captured.json','examples/text-ink/**','TEXT-INK-RECEIPT.md','.github/workflows/text-ink-native.yml']
 permissions:
   contents: read
 jobs:
@@ -24,14 +24,16 @@ jobs:
       - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest -v test_text_ink_receipt test_text_ink_crop
+      - run: python -S -B -m unittest -v test_text_ink_receipt test_text_ink_crop test_text_ink_figure
       - run: python -m pip install Pillow==${{ matrix.pillow }}
       - run: |
-          python -B -m unittest -v test_text_ink_receipt test_text_ink_crop
+          python -B -m unittest -v test_text_ink_receipt test_text_ink_crop test_text_ink_figure
           python -B text_ink_capture.py > actual.json
           cmp actual.json text-ink-${{ matrix.capture }}-captured.json
           python -B text_ink_crop_replay.py > crop.json
           cmp crop.json examples/text-ink/crop-${{ matrix.capture }}.json
+          python -B text_ink_figure.py > figure.svg
+          cmp figure.svg examples/text-ink/crop-comparison.svg
   windows-file-delivery:
     runs-on: windows-latest
     timeout-minutes: 5
@@ -43,4 +45,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==13.0.0
-      - run: python -B -m unittest -v test_text_ink_receipt test_text_ink_crop
+      - run: python -B -m unittest -v test_text_ink_receipt test_text_ink_crop test_text_ink_figure

@@ -33,6 +33,10 @@ python -B text_ink_receipt.py examples/text-ink/approved.json examples/text-ink/
 python -B text_ink_receipt.py examples/text-ink/approved.json examples/text-ink/monochrome.png --require-approved-sha256 f771c7cea79b4164db2814a4e86a0cae79b1c1e2d0db457ee632e8191fb582c8
 ```
 
+![Actual monochrome pixels before and after the two crop methods](examples/text-ink/crop-comparison.svg)
+
+The measured crop alone discards six of the 68 nonzero source pixels. The padded crop retains all 68. The magnified figure is generated from the real PNG, not re-typeset text.
+
 The second command deliberately returns exit 1. Use an independently approved
 plan with `width`, `height`, and `box` (left, top, right, bottom; half-open pixel
 coordinates), preserving its byte digest. The reader decodes one opaque

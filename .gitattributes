@@ -15,3 +15,5 @@ examples/palette-context/* -text
 /examples/text-ink/approved.json -text
 /examples/text-ink/*.png -text
 /examples/text-ink/crop-*.json -text
+
+/examples/text-ink/crop-comparison.svg -text
