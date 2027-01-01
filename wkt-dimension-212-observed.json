@@ -1,0 +1,1038 @@
+{
+  "shapely": "2.1.2",
+  "geos": "3.13.1",
+  "rows": [
+    {
+      "source": "POINT (0 1)",
+      "z": "5",
+      "native": {
+        "wkt": "POINT Z (0 1 5)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            5.0,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "POINT Z (0 1 5)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            5.0,
+            null
+          ]
+        ]
+      },
+      "native_matches": true
+    },
+    {
+      "source": "POINT (0 1)",
+      "z": "0",
+      "native": {
+        "wkt": "POINT Z (0 1 0)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "POINT Z (0 1 0)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            null
+          ]
+        ]
+      },
+      "native_matches": true
+    },
+    {
+      "source": "POINT (0 1)",
+      "z": "-7.25",
+      "native": {
+        "wkt": "POINT Z (0 1 -7.25)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            -7.25,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "POINT Z (0 1 -7.25)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            -7.25,
+            null
+          ]
+        ]
+      },
+      "native_matches": true
+    },
+    {
+      "source": "POINT Z (0 1 10)",
+      "z": "5",
+      "native": {
+        "wkt": "POINT Z (0 1 10)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "POINT Z (0 1 10)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            null
+          ]
+        ]
+      },
+      "native_matches": true
+    },
+    {
+      "source": "POINT Z (0 1 10)",
+      "z": "0",
+      "native": {
+        "wkt": "POINT Z (0 1 10)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "POINT Z (0 1 10)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            null
+          ]
+        ]
+      },
+      "native_matches": true
+    },
+    {
+      "source": "POINT Z (0 1 10)",
+      "z": "-7.25",
+      "native": {
+        "wkt": "POINT Z (0 1 10)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "POINT Z (0 1 10)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            null
+          ]
+        ]
+      },
+      "native_matches": true
+    },
+    {
+      "source": "POINT M (0 1 30)",
+      "z": "5",
+      "native": {
+        "wkt": "POINT M (0 1 30)",
+        "has_z": false,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            null,
+            30.0
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "POINT ZM (0 1 5 30)",
+        "has_z": true,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            5.0,
+            30.0
+          ]
+        ]
+      },
+      "native_matches": false
+    },
+    {
+      "source": "POINT M (0 1 30)",
+      "z": "0",
+      "native": {
+        "wkt": "POINT M (0 1 30)",
+        "has_z": false,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            null,
+            30.0
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "POINT ZM (0 1 0 30)",
+        "has_z": true,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            30.0
+          ]
+        ]
+      },
+      "native_matches": false
+    },
+    {
+      "source": "POINT M (0 1 30)",
+      "z": "-7.25",
+      "native": {
+        "wkt": "POINT M (0 1 30)",
+        "has_z": false,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            null,
+            30.0
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "POINT ZM (0 1 -7.25 30)",
+        "has_z": true,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            -7.25,
+            30.0
+          ]
+        ]
+      },
+      "native_matches": false
+    },
+    {
+      "source": "POINT ZM (0 1 10 30)",
+      "z": "5",
+      "native": {
+        "wkt": "POINT Z (0 1 5)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            5.0,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "POINT ZM (0 1 10 30)",
+        "has_z": true,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            30.0
+          ]
+        ]
+      },
+      "native_matches": false
+    },
+    {
+      "source": "POINT ZM (0 1 10 30)",
+      "z": "0",
+      "native": {
+        "wkt": "POINT Z (0 1 0)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "POINT ZM (0 1 10 30)",
+        "has_z": true,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            30.0
+          ]
+        ]
+      },
+      "native_matches": false
+    },
+    {
+      "source": "POINT ZM (0 1 10 30)",
+      "z": "-7.25",
+      "native": {
+        "wkt": "POINT Z (0 1 -7.25)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            -7.25,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "POINT ZM (0 1 10 30)",
+        "has_z": true,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            30.0
+          ]
+        ]
+      },
+      "native_matches": false
+    },
+    {
+      "source": "LINESTRING (0 1, 2 4, -1 3)",
+      "z": "5",
+      "native": {
+        "wkt": "LINESTRING Z (0 1 5, 2 4 5, -1 3 5)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            5.0,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            5.0,
+            null
+          ],
+          [
+            -1.0,
+            3.0,
+            5.0,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "LINESTRING Z (0 1 5, 2 4 5, -1 3 5)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            5.0,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            5.0,
+            null
+          ],
+          [
+            -1.0,
+            3.0,
+            5.0,
+            null
+          ]
+        ]
+      },
+      "native_matches": true
+    },
+    {
+      "source": "LINESTRING (0 1, 2 4, -1 3)",
+      "z": "0",
+      "native": {
+        "wkt": "LINESTRING Z (0 1 0, 2 4 0, -1 3 0)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            0.0,
+            null
+          ],
+          [
+            -1.0,
+            3.0,
+            0.0,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "LINESTRING Z (0 1 0, 2 4 0, -1 3 0)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            0.0,
+            null
+          ],
+          [
+            -1.0,
+            3.0,
+            0.0,
+            null
+          ]
+        ]
+      },
+      "native_matches": true
+    },
+    {
+      "source": "LINESTRING (0 1, 2 4, -1 3)",
+      "z": "-7.25",
+      "native": {
+        "wkt": "LINESTRING Z (0 1 -7.25, 2 4 -7.25, -1 3 -7.25)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            -7.25,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            -7.25,
+            null
+          ],
+          [
+            -1.0,
+            3.0,
+            -7.25,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "LINESTRING Z (0 1 -7.25, 2 4 -7.25, -1 3 -7.25)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            -7.25,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            -7.25,
+            null
+          ],
+          [
+            -1.0,
+            3.0,
+            -7.25,
+            null
+          ]
+        ]
+      },
+      "native_matches": true
+    },
+    {
+      "source": "LINESTRING Z (0 1 10, 2 4 20, -1 3 -3)",
+      "z": "5",
+      "native": {
+        "wkt": "LINESTRING Z (0 1 10, 2 4 20, -1 3 -3)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            20.0,
+            null
+          ],
+          [
+            -1.0,
+            3.0,
+            -3.0,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "LINESTRING Z (0 1 10, 2 4 20, -1 3 -3)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            20.0,
+            null
+          ],
+          [
+            -1.0,
+            3.0,
+            -3.0,
+            null
+          ]
+        ]
+      },
+      "native_matches": true
+    },
+    {
+      "source": "LINESTRING Z (0 1 10, 2 4 20, -1 3 -3)",
+      "z": "0",
+      "native": {
+        "wkt": "LINESTRING Z (0 1 10, 2 4 20, -1 3 -3)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            20.0,
+            null
+          ],
+          [
+            -1.0,
+            3.0,
+            -3.0,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "LINESTRING Z (0 1 10, 2 4 20, -1 3 -3)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            20.0,
+            null
+          ],
+          [
+            -1.0,
+            3.0,
+            -3.0,
+            null
+          ]
+        ]
+      },
+      "native_matches": true
+    },
+    {
+      "source": "LINESTRING Z (0 1 10, 2 4 20, -1 3 -3)",
+      "z": "-7.25",
+      "native": {
+        "wkt": "LINESTRING Z (0 1 10, 2 4 20, -1 3 -3)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            20.0,
+            null
+          ],
+          [
+            -1.0,
+            3.0,
+            -3.0,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "LINESTRING Z (0 1 10, 2 4 20, -1 3 -3)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            20.0,
+            null
+          ],
+          [
+            -1.0,
+            3.0,
+            -3.0,
+            null
+          ]
+        ]
+      },
+      "native_matches": true
+    },
+    {
+      "source": "LINESTRING M (0 1 30, 2 4 40, -1 3 -8)",
+      "z": "5",
+      "native": {
+        "wkt": "LINESTRING M (0 1 30, 2 4 40, -1 3 -8)",
+        "has_z": false,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            null,
+            30.0
+          ],
+          [
+            2.0,
+            4.0,
+            null,
+            40.0
+          ],
+          [
+            -1.0,
+            3.0,
+            null,
+            -8.0
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "LINESTRING ZM (0 1 5 30, 2 4 5 40, -1 3 5 -8)",
+        "has_z": true,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            5.0,
+            30.0
+          ],
+          [
+            2.0,
+            4.0,
+            5.0,
+            40.0
+          ],
+          [
+            -1.0,
+            3.0,
+            5.0,
+            -8.0
+          ]
+        ]
+      },
+      "native_matches": false
+    },
+    {
+      "source": "LINESTRING M (0 1 30, 2 4 40, -1 3 -8)",
+      "z": "0",
+      "native": {
+        "wkt": "LINESTRING M (0 1 30, 2 4 40, -1 3 -8)",
+        "has_z": false,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            null,
+            30.0
+          ],
+          [
+            2.0,
+            4.0,
+            null,
+            40.0
+          ],
+          [
+            -1.0,
+            3.0,
+            null,
+            -8.0
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "LINESTRING ZM (0 1 0 30, 2 4 0 40, -1 3 0 -8)",
+        "has_z": true,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            30.0
+          ],
+          [
+            2.0,
+            4.0,
+            0.0,
+            40.0
+          ],
+          [
+            -1.0,
+            3.0,
+            0.0,
+            -8.0
+          ]
+        ]
+      },
+      "native_matches": false
+    },
+    {
+      "source": "LINESTRING M (0 1 30, 2 4 40, -1 3 -8)",
+      "z": "-7.25",
+      "native": {
+        "wkt": "LINESTRING M (0 1 30, 2 4 40, -1 3 -8)",
+        "has_z": false,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            null,
+            30.0
+          ],
+          [
+            2.0,
+            4.0,
+            null,
+            40.0
+          ],
+          [
+            -1.0,
+            3.0,
+            null,
+            -8.0
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "LINESTRING ZM (0 1 -7.25 30, 2 4 -7.25 40, -1 3 -7.25 -8)",
+        "has_z": true,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            -7.25,
+            30.0
+          ],
+          [
+            2.0,
+            4.0,
+            -7.25,
+            40.0
+          ],
+          [
+            -1.0,
+            3.0,
+            -7.25,
+            -8.0
+          ]
+        ]
+      },
+      "native_matches": false
+    },
+    {
+      "source": "LINESTRING ZM (0 1 10 30, 2 4 20 40, -1 3 -3 -8)",
+      "z": "5",
+      "native": {
+        "wkt": "LINESTRING Z (0 1 5, 2 4 5, -1 3 5)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            5.0,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            5.0,
+            null
+          ],
+          [
+            -1.0,
+            3.0,
+            5.0,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "LINESTRING ZM (0 1 10 30, 2 4 20 40, -1 3 -3 -8)",
+        "has_z": true,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            30.0
+          ],
+          [
+            2.0,
+            4.0,
+            20.0,
+            40.0
+          ],
+          [
+            -1.0,
+            3.0,
+            -3.0,
+            -8.0
+          ]
+        ]
+      },
+      "native_matches": false
+    },
+    {
+      "source": "LINESTRING ZM (0 1 10 30, 2 4 20 40, -1 3 -3 -8)",
+      "z": "0",
+      "native": {
+        "wkt": "LINESTRING Z (0 1 0, 2 4 0, -1 3 0)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            0.0,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            0.0,
+            null
+          ],
+          [
+            -1.0,
+            3.0,
+            0.0,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "LINESTRING ZM (0 1 10 30, 2 4 20 40, -1 3 -3 -8)",
+        "has_z": true,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            30.0
+          ],
+          [
+            2.0,
+            4.0,
+            20.0,
+            40.0
+          ],
+          [
+            -1.0,
+            3.0,
+            -3.0,
+            -8.0
+          ]
+        ]
+      },
+      "native_matches": false
+    },
+    {
+      "source": "LINESTRING ZM (0 1 10 30, 2 4 20 40, -1 3 -3 -8)",
+      "z": "-7.25",
+      "native": {
+        "wkt": "LINESTRING Z (0 1 -7.25, 2 4 -7.25, -1 3 -7.25)",
+        "has_z": true,
+        "has_m": false,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            -7.25,
+            null
+          ],
+          [
+            2.0,
+            4.0,
+            -7.25,
+            null
+          ],
+          [
+            -1.0,
+            3.0,
+            -7.25,
+            null
+          ]
+        ]
+      },
+      "control": {
+        "wkt": "LINESTRING ZM (0 1 10 30, 2 4 20 40, -1 3 -3 -8)",
+        "has_z": true,
+        "has_m": true,
+        "coordinates": [
+          [
+            0.0,
+            1.0,
+            10.0,
+            30.0
+          ],
+          [
+            2.0,
+            4.0,
+            20.0,
+            40.0
+          ],
+          [
+            -1.0,
+            3.0,
+            -3.0,
+            -8.0
+          ]
+        ]
+      },
+      "native_matches": false
+    }
+  ]
+}
