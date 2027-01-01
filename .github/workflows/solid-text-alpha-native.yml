@@ -1,0 +1,30 @@
+name: Native solid text straight alpha
+on:
+  push:
+    paths: ['solid_text_alpha*.py','test_solid_text_alpha_receipt.py','solid-text-alpha-*-observed.json','SOLID-TEXT-ALPHA-RECEIPT.md','examples/solid-text-alpha/**','.github/workflows/solid-text-alpha-native.yml']
+  pull_request:
+    paths: ['solid_text_alpha*.py','test_solid_text_alpha_receipt.py','solid-text-alpha-*-observed.json','SOLID-TEXT-ALPHA-RECEIPT.md','examples/solid-text-alpha/**','.github/workflows/solid-text-alpha-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - {pillow: '12.2.0', capture: '1220'}
+          - {pillow: '13.0.0', capture: '1300'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_solid_text_alpha_receipt
+      - run: python -m pip install Pillow==${{ matrix.pillow }}
+      - run: |
+          python -B -m unittest test_solid_text_alpha_receipt
+          python -B solid_text_alpha_native.py > actual.json
+          cmp actual.json solid-text-alpha-${{ matrix.capture }}-observed.json

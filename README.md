@@ -11,6 +11,7 @@
 [Circle containment receipt](CIRCLE-CONTAINMENT-RECEIPT.md) checks every vertex against a proposed circle with exact rational arithmetic.
 
 [Raw BGRA overlay receipt](RAW-BGRA-RECEIPT.md) verifies exact opacity and premultiplied channels independently.
+[Solid text straight-alpha receipt](SOLID-TEXT-ALPHA-RECEIPT.md) checks and produces verified monochrome transparent labels from approved coverage.
 
 [Opaque gradient midpoint receipt](GRADIENT-SAMPLE-REVIEW.md): six actual Inkscape gradient samples separate sRGB from linear-light interpolation under an independently approved color contract.
 [Recoloring interface receipt](PALETTE-CONTEXT-REVIEW.md): native multi-palette checks catch frozen colors and lost public context IDs.

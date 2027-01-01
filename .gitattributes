@@ -30,3 +30,5 @@ examples/palette-context/* -text
 /examples/clipped-pick/*.json -text
 
 radial-lens-demo.json -text
+
+/examples/solid-text-alpha/*.png binary
