@@ -18,8 +18,7 @@ code values), 48 native converted images per build have incorrect
 intensity, all 15 pixels in each. Direct saturation controls preserve
 the approved value in every file and leave source arrays unchanged.
 96/176 wrong native PNG files and 1,440 wrong pixels are observed,
-with all 176 saturation controls accepted. Output header depth and
-native Pillow decoded pixel values are checked separately.
+with all 176 saturation controls accepted. Output header depth and decoded pixel values are checked separately.
 
 ## Apply to your constant image
 
@@ -39,7 +38,7 @@ inspect the actual PNG without modifying it:
 python -B constant_intensity_receipt.py plan.json delivered.png --plan-sha256 APPROVED_SHA256
 ```
 
-It uses the PNG header and Pillow readback, not a displayed preview,
+It uses the PNG header and decoded sample readback, not a displayed preview,
 and returns 0 match, 1 difference, 2 unavailable. Scope is bounded
 single-frame opaque grayscale PNG, not color-space interpretation.
 
@@ -47,4 +46,34 @@ single-frame opaque grayscale PNG, not color-space interpretation.
 python -S -B -m unittest test_constant_intensity_receipt
 python -B -m unittest constant_intensity_native_checks
 python -B constant_intensity_native.py
+```
+
+## No-install acceptance using actual PNGs
+
+The reader now decodes the supported grayscale PNG scanlines with Python's
+standard library (all five standard row filters, bounded output) and no
+Pillow installation. The 352 native/control files from the two original
+imageio replays match an independent Pillow decoder in every reported
+sample count and extrema. Only the conversion adapter requires NumPy.
+
+Four actual synthetic files from imageio 2.39.0 plus the explicitly
+approved scalar plans are available in `examples/constant-intensity-demo`:
+one native and one saturated image for each of 8 and 16 bits. In particular,
+the 8-bit 300-code input wraps to 44 under native conversion but is
+correctly saturated to 255 in the control. The 16-bit 70,000 input wraps
+to 4,464 instead of 65,535. Use:
+
+```sh
+python -S -B -m unittest test_constant_png_decode
+```
+
+No dependencies or image writes. This tests actual file CLI exit statuses
+and independently constructed ordinary valid scanlines for each filter.
+
+For example, these two commands report the actual wrapped and corrected
+8-bit deliveries, exiting 1 and 0 respectively:
+
+```sh
+python -S -B constant_intensity_receipt.py examples/constant-intensity-demo/plan-8.json examples/constant-intensity-demo/native-8.png --plan-sha256 a8ee86e524438ab2881e10e8d00bfb376107941cfe236850cf27ea0a5ce9cb51
+python -S -B constant_intensity_receipt.py examples/constant-intensity-demo/plan-8.json examples/constant-intensity-demo/saturated-8.png --plan-sha256 a8ee86e524438ab2881e10e8d00bfb376107941cfe236850cf27ea0a5ce9cb51
 ```

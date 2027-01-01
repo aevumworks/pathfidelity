@@ -1,5 +1,5 @@
 """Review a constant code-value grayscale PNG against an independently approved level."""
-import argparse,hashlib,io,json,math,struct
+import argparse,hashlib,json,math,struct,zlib
 from pathlib import Path
 from png_colour_receipt import inventory,bounded
 
@@ -9,21 +9,46 @@ def expected_level(value,bitdepth):
     # Explicit code-value contract, not image normalization or range inference.
     return int(max(0,min((1<<bitdepth)-1,value)))
 
-def review(raw,width,height,bitdepth,value):
-    from PIL import Image
-    target=expected_level(value,bitdepth)
-    if any(type(v) is not int or not 1<=v<=4096 for v in (width,height)) or width*height>1_048_576:raise ValueError('bounded dimensions required')
+def paeth(a,b,c):
+    p=a+b-c;da,db,dc=abs(p-a),abs(p-b),abs(p-c)
+    return a if da<=db and da<=dc else b if db<=dc else c
+
+def decoded_stats(raw,target):
     meta=inventory(raw)
     w,h,d,colour,comp,filt,inter=struct.unpack('>IIBBBBB',raw[16:29])
-    if min(w,h)<1 or w*h>1_048_576 or (colour,comp,filt,inter)!=(0,0,0,0) or d not in (8,16) or meta['palette_transparency']:raise ValueError('opaque noninterlaced grayscale PNG required')
-    with Image.open(io.BytesIO(raw),formats=['PNG']) as im:
-        if im.n_frames!=1 or im.size!=(w,h) or im.mode not in ('L','I;16','I'):raise ValueError('unsupported decoded image')
-        extrema=im.getextrema()
-        if not isinstance(extrema,tuple) or len(extrema)!=2:raise ValueError('invalid grayscale extrema')
-        samples=im.get_flattened_data() if hasattr(im,'get_flattened_data') else im.getdata()
-        mismatches=sum(1 for sample in samples if sample!=target)
+    if not 1<=w<=4096 or not 1<=h<=4096 or w*h>1_048_576 or (colour,comp,filt,inter)!=(0,0,0,0) or d not in (8,16) or meta['palette_transparency']:raise ValueError('opaque noninterlaced grayscale PNG required')
+    bpp=d//8;stride=w*bpp;expected=h*(stride+1)
+    decoder=zlib.decompressobj();data=bytearray();pos=8
+    while pos<len(raw):
+        size,kind=struct.unpack_from('>I4s',raw,pos)
+        if kind==b'IDAT':
+            data.extend(decoder.decompress(raw[pos+8:pos+8+size],expected-len(data)+1))
+            if len(data)>expected or decoder.unconsumed_tail or decoder.unused_data:raise ValueError('unexpected decoded PNG sample extent')
+        pos+=size+12
+    if not decoder.eof or len(data)!=expected:raise ValueError('unexpected decoded PNG sample extent')
+    prev=bytearray(stride);lo=(1<<d)-1;hi=0;mismatch=0
+    for y in range(h):
+        off=y*(stride+1);kind=data[off];row=bytearray(data[off+1:off+1+stride])
+        if kind>4:raise ValueError('unsupported PNG row filter')
+        if kind:
+            for i in range(stride):
+                left=row[i-bpp] if i>=bpp else 0;up=prev[i];corner=prev[i-bpp] if i>=bpp else 0
+                pred=left if kind==1 else up if kind==2 else (left+up)//2 if kind==3 else paeth(left,up,corner)
+                row[i]=(row[i]+pred)&255
+        if bpp==1:
+            lo=min(lo,min(row));hi=max(hi,max(row));mismatch+=w-(row.count(target) if 0<=target<=255 else 0)
+        else:
+            for (sample,) in struct.iter_unpack('>H',row):
+                lo=min(lo,sample);hi=max(hi,sample);mismatch+=int(sample!=target)
+        prev=row
+    return w,h,d,lo,hi,mismatch
+
+def review(raw,width,height,bitdepth,value):
+    target=expected_level(value,bitdepth)
+    if any(type(v) is not int or not 1<=v<=4096 for v in (width,height)) or width*height>1_048_576:raise ValueError('bounded dimensions required')
+    w,h,d,lo,hi,mismatches=decoded_stats(raw,target)
     return {'accepted':(w,h,d)==(width,height,bitdepth) and mismatches==0,'expected_level':target,
-            'observed_size':[w,h],'observed_bitdepth':d,'observed_min':extrema[0],'observed_max':extrema[1],
+            'observed_size':[w,h],'observed_bitdepth':d,'observed_min':lo,'observed_max':hi,
             'different_pixels':mismatches,'output_sha256':hashlib.sha256(raw).hexdigest()}
 
 def saturate_constant(array,bitdepth):
@@ -49,6 +74,6 @@ def main():
         plan=json.loads(raw,object_pairs_hook=unique)
         if type(plan) is not dict or set(plan)!={'width','height','bitdepth','value'}:raise ValueError('explicit code-level plan required')
         r=review(bounded(a.png),**plan)
-    except (OSError,ValueError,TypeError,ImportError,KeyError,struct.error,RecursionError):print(json.dumps({'status':'unavailable'}));return 2
+    except (OSError,ValueError,TypeError,ImportError,KeyError,struct.error,zlib.error,RecursionError):print(json.dumps({'status':'unavailable'}));return 2
     print(json.dumps(r,sort_keys=True));return int(not r['accepted'])
 if __name__=='__main__':raise SystemExit(main())
