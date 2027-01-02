@@ -41,3 +41,10 @@ radial-lens-demo.json -text
 /diagram-gate-demo/* -text
 /diagram-gate-kit.zip binary
 /LICENSE -text
+
+# Preserve the actual portable SVG/PPTX kit's exact source and artifact bytes.
+/svg_pptx_polygon.py -text
+/pptx_polygon_receipt.py -text
+/svg-pptx-demo/mountain.svg -text
+/svg-pptx-demo/mountain.pptx binary
+/svg-pptx-kit.zip binary

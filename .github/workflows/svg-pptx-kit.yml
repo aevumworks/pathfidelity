@@ -1,9 +1,9 @@
 name: Portable SVG PowerPoint receipt kit
 on:
   push:
-    paths: ['svg_pptx_polygon.py','pptx_polygon_receipt.py','build_svg_pptx_kit.py','test_svg_pptx_kit.py','test_svg_pptx_polygon.py','test_pptx_polygon_receipt.py','svg-pptx-demo/**','svg-pptx-kit.zip','SVG-PPTX-POLYGON.md','.github/workflows/svg-pptx-kit.yml']
+    paths: ['svg_pptx_polygon.py','pptx_polygon_receipt.py','build_svg_pptx_kit.py','test_svg_pptx_kit.py','test_svg_pptx_polygon.py','test_pptx_polygon_receipt.py','svg-pptx-demo/**','svg-pptx-kit.zip','SVG-PPTX-POLYGON.md','.gitattributes','.github/workflows/svg-pptx-kit.yml']
   pull_request:
-    paths: ['svg_pptx_polygon.py','pptx_polygon_receipt.py','build_svg_pptx_kit.py','test_svg_pptx_kit.py','test_svg_pptx_polygon.py','test_pptx_polygon_receipt.py','svg-pptx-demo/**','svg-pptx-kit.zip','SVG-PPTX-POLYGON.md','.github/workflows/svg-pptx-kit.yml']
+    paths: ['svg_pptx_polygon.py','pptx_polygon_receipt.py','build_svg_pptx_kit.py','test_svg_pptx_kit.py','test_svg_pptx_polygon.py','test_pptx_polygon_receipt.py','svg-pptx-demo/**','svg-pptx-kit.zip','SVG-PPTX-POLYGON.md','.gitattributes','.github/workflows/svg-pptx-kit.yml']
 permissions:
   contents: read
 jobs:
