@@ -1,5 +1,7 @@
 # A bounded TV-L1 reference with a numerical certificate
 
+[Produce and verify actual PNG outputs](TVL1-PNG-DELIVERY.md) with approved frame hashes, a stored feasible numerical witness, and a decoded-pixel gap threshold.
+
 [OpenCV #32114](https://github.com/opencv/opencv/issues/32114) reports
 an unstable multi-observation denoise_TVL1 iteration. For constant
 images with one zero outlier and at least two 128 observations, the

@@ -28,7 +28,7 @@ def objective(x,frames,weight):
     return float(np.sqrt((g*g).sum(axis=0)).sum()+weight*np.abs(x-frames).sum())
 
 
-def solve(observations,weight=1.0,iterations=500):
+def solve(observations,weight=1.0,iterations=500,*,return_dual=False):
     import numpy as np
     raw=np.asarray(observations)
     if (raw.ndim!=3 or raw.dtype!=np.uint8 or not 1<=raw.shape[0]<=64
@@ -60,6 +60,7 @@ def solve(observations,weight=1.0,iterations=500):
     a=adjoint(p)+q.sum(axis=0)
     upper=objective(x,f,weight)
     lower=float(-(q*f).sum()+np.minimum(a,0).sum())
-    return x,{"initial_objective":initial,"primal":upper,"dual_lower_bound":lower,
-              "gap":upper-lower,"step_product_bound":step*step*(8+len(f)),
-              "iterations":iterations}
+    report={"initial_objective":initial,"primal":upper,"dual_lower_bound":lower,
+            "gap":upper-lower,"step_product_bound":step*step*(8+len(f)),
+            "iterations":iterations}
+    return (x,report,p,q) if return_dual else (x,report)
