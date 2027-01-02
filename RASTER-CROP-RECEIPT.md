@@ -31,3 +31,26 @@ python -S -B -m unittest test_raster_crop_receipt
 
 The recorded native output is `raster-crop-71143.json`. Offline CI checks
 the actual included files, not a new installation of ImageMagick.
+
+## Produce and verify a new RGB PNG
+
+For actual local PNG images, the optional Pillow adapter uses the same
+explicit geometry plan and accepts only a single 8-bit truecolor RGB PNG
+without transparency (at most 512×512). It decodes RGB pixels, computes
+explicit integral bounds, crops with Pillow, then independently verifies
+the candidate and the newly written file against source row slices.
+It creates a new output exclusively; existing files are never replaced.
+A failed write may leave a partial file, which must not be accepted
+without the independent check. Source and plan SHA256 pins are mandatory.
+
+```sh
+python -B raster_crop_png.py produce plan.json PLAN_SHA source.png SOURCE_SHA new.png
+python -B raster_crop_png.py accept plan.json PLAN_SHA source.png SOURCE_SHA new.png
+```
+
+The check is exact decoded RGB pixel identity, not file-byte identity,
+metadata, ICC interpretation, transparency, visual equivalence, or
+resampling. The native test uses real synthetic PNG files and compares
+the intended crop with a same-size shifted crop, rejects a wrong pin
+and existing destination, and confirms source bytes unchanged. Both
+Pillow 12.2.0 and 13.0.0 are tested.
