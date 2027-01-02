@@ -1,0 +1,31 @@
+name: Native Mermaid Gantt date preflight
+on:
+  push:
+    paths: ['gantt_date*.py','gantt_date_native.mjs','test_gantt_date_preflight.py','gantt-date-*-observed.json','GANTT-DATE-PREFLIGHT.md','.github/workflows/gantt-date-native.yml']
+  pull_request:
+    paths: ['gantt_date*.py','gantt_date_native.mjs','test_gantt_date_preflight.py','gantt-date-*-observed.json','GANTT-DATE-PREFLIGHT.md','.github/workflows/gantt-date-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -S -B -m unittest test_gantt_date_preflight
+      - run: |
+          npm install --prefix /tmp/mermaid-fixture --no-audit --no-fund mermaid@13.0.0
+          TZ=UTC node gantt_date_native.mjs /tmp/mermaid-fixture > utc.json
+          TZ=Asia/Kolkata node gantt_date_native.mjs /tmp/mermaid-fixture > kolkata.json
+          TZ=America/New_York node gantt_date_native.mjs /tmp/mermaid-fixture > new-york.json
+          cmp utc.json gantt-date-utc-observed.json
+          cmp kolkata.json gantt-date-kolkata-observed.json
+          cmp new-york.json gantt-date-new-york-observed.json

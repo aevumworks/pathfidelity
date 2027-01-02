@@ -1,5 +1,7 @@
 # PathFidelity
 
+[Gantt calendar preflight](GANTT-DATE-PREFLIGHT.md): reject impossible dates before a time-zone-dependent SVG render.
+
 [TV-L1 numerical reference](TVL1-REFERENCE.md): bounded grayscale denoising with exact gradient adjoint and a numerical primal-dual gap.
 
 [Text ink containment receipt](TEXT-INK-RECEIPT.md): check actual isolated grayscale PNG pixels against a declared text rectangle; 384 native rendering observations across two Pillow versions.

@@ -1,0 +1,60 @@
+{
+  "version": "13.0.0",
+  "tz": "America/New_York",
+  "records": [
+    {
+      "anchor": "2023-02-27",
+      "target": "2023-02-28",
+      "valid": true,
+      "gate": 0,
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "relativeDays": 1.002
+    },
+    {
+      "anchor": "2023-02-27",
+      "target": "2023-02-29",
+      "valid": false,
+      "gate": 1,
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "relativeDays": 1.795
+    },
+    {
+      "anchor": "2023-02-27",
+      "target": "2023-02-30",
+      "valid": false,
+      "gate": 1,
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "relativeDays": 2.788
+    },
+    {
+      "anchor": "2024-02-27",
+      "target": "2024-02-29",
+      "valid": true,
+      "gate": 0,
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "relativeDays": 2
+    },
+    {
+      "anchor": "2024-04-27",
+      "target": "2024-04-30",
+      "valid": true,
+      "gate": 0,
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "relativeDays": 3
+    },
+    {
+      "anchor": "2024-04-27",
+      "target": "2024-04-31",
+      "valid": false,
+      "gate": 1,
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "relativeDays": 3.837
+    }
+  ]
+}
