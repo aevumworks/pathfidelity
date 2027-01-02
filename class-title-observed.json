@@ -1,0 +1,415 @@
+{
+  "version": "13.0.0",
+  "cases": 24,
+  "wrong": 12,
+  "rows": [
+    {
+      "generic": "T",
+      "kind": "relation",
+      "referenceFirst": true,
+      "parsed": "",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "changed": [
+          {
+            "id": "Repository",
+            "expected": "Repository<T>",
+            "actual": "Repository"
+          }
+        ]
+      }
+    },
+    {
+      "generic": "T",
+      "kind": "relation",
+      "referenceFirst": false,
+      "parsed": "T",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "changed": []
+      }
+    },
+    {
+      "generic": "T",
+      "kind": "member",
+      "referenceFirst": true,
+      "parsed": "",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "changed": [
+          {
+            "id": "Repository",
+            "expected": "Repository<T>",
+            "actual": "Repository"
+          }
+        ]
+      }
+    },
+    {
+      "generic": "T",
+      "kind": "member",
+      "referenceFirst": false,
+      "parsed": "T",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "changed": []
+      }
+    },
+    {
+      "generic": "T",
+      "kind": "bare",
+      "referenceFirst": true,
+      "parsed": "",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "changed": [
+          {
+            "id": "Repository",
+            "expected": "Repository<T>",
+            "actual": "Repository"
+          }
+        ]
+      }
+    },
+    {
+      "generic": "T",
+      "kind": "bare",
+      "referenceFirst": false,
+      "parsed": "T",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "changed": []
+      }
+    },
+    {
+      "generic": "T",
+      "kind": "namespace",
+      "referenceFirst": true,
+      "parsed": "",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "changed": [
+          {
+            "id": "Repository",
+            "expected": "Repository<T>",
+            "actual": "Repository"
+          }
+        ]
+      }
+    },
+    {
+      "generic": "T",
+      "kind": "namespace",
+      "referenceFirst": false,
+      "parsed": "T",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "changed": []
+      }
+    },
+    {
+      "generic": "Item",
+      "kind": "relation",
+      "referenceFirst": true,
+      "parsed": "",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "changed": [
+          {
+            "id": "Repository",
+            "expected": "Repository<Item>",
+            "actual": "Repository"
+          }
+        ]
+      }
+    },
+    {
+      "generic": "Item",
+      "kind": "relation",
+      "referenceFirst": false,
+      "parsed": "Item",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "changed": []
+      }
+    },
+    {
+      "generic": "Item",
+      "kind": "member",
+      "referenceFirst": true,
+      "parsed": "",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "changed": [
+          {
+            "id": "Repository",
+            "expected": "Repository<Item>",
+            "actual": "Repository"
+          }
+        ]
+      }
+    },
+    {
+      "generic": "Item",
+      "kind": "member",
+      "referenceFirst": false,
+      "parsed": "Item",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "changed": []
+      }
+    },
+    {
+      "generic": "Item",
+      "kind": "bare",
+      "referenceFirst": true,
+      "parsed": "",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "changed": [
+          {
+            "id": "Repository",
+            "expected": "Repository<Item>",
+            "actual": "Repository"
+          }
+        ]
+      }
+    },
+    {
+      "generic": "Item",
+      "kind": "bare",
+      "referenceFirst": false,
+      "parsed": "Item",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "changed": []
+      }
+    },
+    {
+      "generic": "Item",
+      "kind": "namespace",
+      "referenceFirst": true,
+      "parsed": "",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "changed": [
+          {
+            "id": "Repository",
+            "expected": "Repository<Item>",
+            "actual": "Repository"
+          }
+        ]
+      }
+    },
+    {
+      "generic": "Item",
+      "kind": "namespace",
+      "referenceFirst": false,
+      "parsed": "Item",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "changed": []
+      }
+    },
+    {
+      "generic": "Value",
+      "kind": "relation",
+      "referenceFirst": true,
+      "parsed": "",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "changed": [
+          {
+            "id": "Repository",
+            "expected": "Repository<Value>",
+            "actual": "Repository"
+          }
+        ]
+      }
+    },
+    {
+      "generic": "Value",
+      "kind": "relation",
+      "referenceFirst": false,
+      "parsed": "Value",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "changed": []
+      }
+    },
+    {
+      "generic": "Value",
+      "kind": "member",
+      "referenceFirst": true,
+      "parsed": "",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "changed": [
+          {
+            "id": "Repository",
+            "expected": "Repository<Value>",
+            "actual": "Repository"
+          }
+        ]
+      }
+    },
+    {
+      "generic": "Value",
+      "kind": "member",
+      "referenceFirst": false,
+      "parsed": "Value",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "changed": []
+      }
+    },
+    {
+      "generic": "Value",
+      "kind": "bare",
+      "referenceFirst": true,
+      "parsed": "",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "changed": [
+          {
+            "id": "Repository",
+            "expected": "Repository<Value>",
+            "actual": "Repository"
+          }
+        ]
+      }
+    },
+    {
+      "generic": "Value",
+      "kind": "bare",
+      "referenceFirst": false,
+      "parsed": "Value",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "changed": []
+      }
+    },
+    {
+      "generic": "Value",
+      "kind": "namespace",
+      "referenceFirst": true,
+      "parsed": "",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": false,
+        "missing": [],
+        "unexpected": [],
+        "changed": [
+          {
+            "id": "Repository",
+            "expected": "Repository<Value>",
+            "actual": "Repository"
+          }
+        ]
+      }
+    },
+    {
+      "generic": "Value",
+      "kind": "namespace",
+      "referenceFirst": false,
+      "parsed": "Value",
+      "prepareWarnings": 0,
+      "renderWarnings": 0,
+      "receipt": {
+        "matched": true,
+        "missing": [],
+        "unexpected": [],
+        "changed": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+name: Native Mermaid class title receipt
+on:
+  push:
+    paths: ['class_title*.py','class_title_native.mjs','test_class_title_receipt.py','class-title-observed.json','class-title-demo/**','CLASS-TITLE-RECEIPT.md','.github/workflows/class-title-native.yml']
+  pull_request:
+    paths: ['class_title*.py','class_title_native.mjs','test_class_title_receipt.py','class-title-observed.json','class-title-demo/**','CLASS-TITLE-RECEIPT.md','.github/workflows/class-title-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -S -B -m unittest test_class_title_receipt
+      - run: |
+          npm install --prefix /tmp/mermaid-fixture --no-audit --no-fund mermaid@13.0.0
+          node class_title_native.mjs /tmp/mermaid-fixture > actual.json
+          cmp actual.json class-title-observed.json

@@ -1,5 +1,7 @@
 # PathFidelity
 
+[Class title receipt](CLASS-TITLE-RECEIPT.md): verify generic types in actual Mermaid SVG files, with install-free examples.
+
 [Gantt calendar preflight](GANTT-DATE-PREFLIGHT.md): reject impossible dates before a time-zone-dependent SVG render.
 
 [TV-L1 numerical reference](TVL1-REFERENCE.md): bounded grayscale denoising with exact gradient adjoint and a numerical primal-dual gap.
