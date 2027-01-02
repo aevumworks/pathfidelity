@@ -15,3 +15,21 @@ All checks are read-only, pinned independently, limited to 64 entries
 and 4 MiB per input. Only stable trusted local directories supported;
 no rendering or installation required. Calendar rules follow
 [Gantt date preflight](GANTT-DATE-PREFLIGHT.md).
+
+## Download one portable kit
+
+[Download diagram-gate-kit.zip](diagram-gate-kit.zip) (18.2 KiB,
+SHA-256 `7a313038a8de21da2151251bec9f11d5f7e2757aa3776f72778e06912dfec568`).
+Extract it and run the command in TRY.txt using Python 3.10+.
+The standalone zipapp contains only the three selected standard-library
+modules; its samples include actual generated SVGs and pinned calendar
+sources. No repository checkout, model account or package installation.
+
+```sh
+python -S -B build_diagram_gate.py new-kit.zip
+python -S -B -m unittest test_diagram_gate_kit
+```
+
+The build is deterministic and the test executes the extracted app in a
+separate temporary working directory, requiring expected whole-delivery
+and stale-file exit codes. No packaging timestamps depend on the host.

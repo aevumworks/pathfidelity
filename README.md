@@ -1,5 +1,7 @@
 # PathFidelity
 
+[Download the portable diagram acceptance kit](DIAGRAM-GATE.md#download-one-portable-kit): one command, four actual examples, no dependencies.
+
 [Class title receipt](CLASS-TITLE-RECEIPT.md): verify generic types in actual Mermaid SVG files, with install-free examples.
 
 [Gantt calendar preflight](GANTT-DATE-PREFLIGHT.md): reject impossible dates before a time-zone-dependent SVG render.

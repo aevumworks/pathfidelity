@@ -34,7 +34,7 @@ def run(root,manifest):
                 report=titles(pinned(root,row["file"],row["sha256"]),plan)
             else:raise ValueError("unsupported check")
             reports.append({"id":row["id"],"status":0 if report["matched"] else 1,"report":report})
-        except (ValueError,KeyError,TypeError,OSError,ParseError) as exc:
+        except (ValueError,KeyError,TypeError,OSError,ParseError,RecursionError) as exc:
             reports.append({"id":row["id"],"status":2,"error":str(exc)})
     return max(r["status"] for r in reports),reports
 def main():
@@ -43,6 +43,6 @@ def main():
         if not stat.S_ISDIR(a.root.lstat().st_mode):raise ValueError("real directory required")
         status,rows=run(a.root,json.loads(pinned(a.root,a.manifest,a.manifest_sha256),object_pairs_hook=unique))
         print(json.dumps({"checks":rows,"status":status},ensure_ascii=True));return status
-    except (ValueError,TypeError,OSError) as exc:
+    except (ValueError,TypeError,OSError,RecursionError) as exc:
         print(json.dumps({"error":str(exc)}));return 2
 if __name__=="__main__":sys.exit(main())

@@ -32,3 +32,12 @@ examples/palette-context/* -text
 radial-lens-demo.json -text
 
 /examples/solid-text-alpha/*.png binary
+
+# Reproducible diagram gate kit inputs and exact approved file digests.
+/diagram_gate.py -text
+/class_title_receipt.py -text
+/gantt_date_preflight.py -text
+/class-title-demo/* -text
+/diagram-gate-demo/* -text
+/diagram-gate-kit.zip binary
+/LICENSE -text

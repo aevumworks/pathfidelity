@@ -1,0 +1,24 @@
+name: Portable diagram delivery gate
+on:
+  push:
+    paths: ['diagram_gate*.py','build_diagram_gate.py','test_diagram_gate*.py','diagram-gate-demo/**','class-title-demo/**','class_title_receipt.py','gantt_date_preflight.py','diagram-gate-kit.zip','DIAGRAM-GATE.md','.github/workflows/diagram-gate-kit.yml']
+  pull_request:
+    paths: ['diagram_gate*.py','build_diagram_gate.py','test_diagram_gate*.py','diagram-gate-demo/**','class-title-demo/**','class_title_receipt.py','gantt_date_preflight.py','diagram-gate-kit.zip','DIAGRAM-GATE.md','.github/workflows/diagram-gate-kit.yml']
+permissions:
+  contents: read
+jobs:
+  portable:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10','3.12']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -S -B -m unittest test_diagram_gate_kit test_diagram_gate test_gantt_date_preflight test_class_title_receipt
