@@ -1,0 +1,29 @@
+name: Native PDF vertex delivery
+on:
+  push:
+    paths: ['pdf_vertex*.py','test_pdf_vertex_receipt.py','pdf-vertices-*.json','PDF-VERTEX-RECEIPT.md','.github/workflows/pdf-vertices-native.yml']
+  pull_request:
+    paths: ['pdf_vertex*.py','test_pdf_vertex_receipt.py','pdf-vertices-*.json','PDF-VERTEX-RECEIPT.md','.github/workflows/pdf-vertices-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        include:
+          - version: '6.21.4'
+            capture: '6214'
+          - version: '7.4.2'
+            capture: '742'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_pdf_vertex_receipt
+      - run: python -m pip install pypdf==${{ matrix.version }}
+      - run: python -B pdf_vertex_native.py > actual.json && cmp actual.json pdf-vertices-${{ matrix.capture }}.json
