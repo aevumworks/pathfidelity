@@ -123,3 +123,23 @@ matched per-pixel iteration exactly. One local Python 3.12 run took
 0.014 s versus 0.371 s for the simple Python enumeration; actual time
 depends on the mask and runtime. This is a supplementary diagnostic of
 the existing crop receipt, not a new renderer or upstream fix.
+
+## Measure the requested glyph mode before allocating the crop
+
+An explicit-mode preflight is now available for callers who still control the
+font and the rasterization. On both pinned releases, the helper measures the
+font's explicit glyph mode using `font.getbbox(mode=...)`, separately renders
+the ink on a padded scratch image, and scans the raw pixel bounds. This is
+a preventive companion to the crop receipt, not a replacement for final-file
+acceptance. A further 108 runs per release (6 labels, 3 sizes, 3 anchors, 2
+glyph modes) show 14 underestimating advertised boxes in 13.0.0 and zero
+in 11.3.0; all 216 explicit-mode boxes contain the independently scanned ink.
+The size-10 “Hello, world” monochrome example at anchor lt has advertised
+right edge 175, actual 180, and explicit-mode 181. Empty ink, edge contact,
+or insufficient padding is refused. Trusted FreeType fonts, grayscale
+single-line text and the listed anchors/modes only; no general shaping claim.
+
+```sh
+python -B text_ink_preflight.py
+python -B -m unittest native_text_ink_checks
+```
