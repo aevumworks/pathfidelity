@@ -1252,3 +1252,5 @@ two-level tolerance.
 - [Camera-clipped picking](CLIPPED-PICK-RECEIPT.md): finite near-to-far mesh ray and independent ordered selection receipt.
 
 [SVG CSS state receipt](SVG-CSS-STATE-RECEIPT.md) compares captured viewport and hover colors with actual browser pixels; modern nesting and range syntax can be lost during minification.
+
+- [Exact PowerPoint polygon delivery](PPTX-POLYGON-RECEIPT.md): create and verify slide-space integer EMU vertices without rounding or coordinate-unit ambiguity.

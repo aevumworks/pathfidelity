@@ -1,0 +1,41 @@
+name: Native PPTX polygon
+on:
+  push:
+    paths: ['pptx_polygon*.py','test_pptx_polygon_receipt.py','pptx-polygon-*-observed.json','pptx-polygon-demo/**','PPTX-POLYGON-RECEIPT.md','.github/workflows/pptx-polygon-native.yml']
+  pull_request:
+    paths: ['pptx_polygon*.py','test_pptx_polygon_receipt.py','pptx-polygon-*-observed.json','pptx-polygon-demo/**','PPTX-POLYGON-RECEIPT.md','.github/workflows/pptx-polygon-native.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: '0.6.22'
+            capture: 'p0622'
+          - version: '1.0.2'
+            capture: 'p102'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_pptx_polygon_receipt
+      - run: |
+          python -m pip install Pillow lxml XlsxWriter typing_extensions
+          python -m pip install --no-deps python-pptx==${{ matrix.version }}
+      - run: |
+          python -B pptx_polygon_native.py > actual.json
+          cmp actual.json pptx-polygon-${{ matrix.capture }}-observed.json
+      - run: |
+          pin=135d58d334cfc848b66acd92f6b211114210d95389ed0bd2c7ceac72396124a0
+          python -B pptx_polygon_native.py --plan pptx-polygon-demo/plan.json --output polygon.pptx --plan-sha256 "$pin"
+          python -S -B pptx_polygon_receipt.py pptx-polygon-demo/plan.json polygon.pptx --plan-sha256 "$pin"
+          code=0
+          python -B pptx_polygon_native.py --plan pptx-polygon-demo/plan.json --output polygon.pptx --plan-sha256 "$pin" || code=$?
+          test "$code" = 2
