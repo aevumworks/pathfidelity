@@ -1,5 +1,7 @@
 # PathFidelity
 
+[TV-L1 numerical reference](TVL1-REFERENCE.md): bounded grayscale denoising with exact gradient adjoint and a numerical primal-dual gap.
+
 [Text ink containment receipt](TEXT-INK-RECEIPT.md): check actual isolated grayscale PNG pixels against a declared text rectangle; 384 native rendering observations across two Pillow versions.
 
 [ICC color-managed delivery receipt](ICC-COLOR-RECEIPT.md): distinguish correct profile conversion from relabeling unchanged pixels.
