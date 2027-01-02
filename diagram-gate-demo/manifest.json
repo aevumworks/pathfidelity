@@ -1,0 +1,30 @@
+[
+  {
+    "id": "valid",
+    "kind": "gantt",
+    "file": "diagram-gate-demo/valid.mmd",
+    "sha256": "222459ce79cbe8797203cef96cbaba0efe71b3df9e8bc645fe2b060fb6afb02f"
+  },
+  {
+    "id": "invalid",
+    "kind": "gantt",
+    "file": "diagram-gate-demo/invalid.mmd",
+    "sha256": "956e8e53f6b794bb8a813edc9da176aa2ec23cd259b47508e198cf03c9b9a73f"
+  },
+  {
+    "id": "correct",
+    "kind": "class",
+    "file": "class-title-demo/correct.svg",
+    "sha256": "c25dc4a72e26d9755f51bbecd90cb8fc969ca5938cd99c4d425f97a28b9d3b91",
+    "plan": "class-title-demo/approved.json",
+    "plan_sha256": "70cee4185568af7157c7138c4e426c1bc19d12321c7d459371d6d1a4ea2b0006"
+  },
+  {
+    "id": "wrong",
+    "kind": "class",
+    "file": "class-title-demo/wrong.svg",
+    "sha256": "d1ecefc1efed3453508cc91a0d41985f6fef4ff12f69eb408341fff3779ee4c3",
+    "plan": "class-title-demo/approved.json",
+    "plan_sha256": "70cee4185568af7157c7138c4e426c1bc19d12321c7d459371d6d1a4ea2b0006"
+  }
+]
