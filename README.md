@@ -1254,3 +1254,5 @@ two-level tolerance.
 [SVG CSS state receipt](SVG-CSS-STATE-RECEIPT.md) compares captured viewport and hover colors with actual browser pixels; modern nesting and range syntax can be lost during minification.
 
 - [Exact PowerPoint polygon delivery](PPTX-POLYGON-RECEIPT.md): create and verify slide-space integer EMU vertices without rounding or coordinate-unit ambiguity.
+
+- [Editable SVG polygon layers in PowerPoint](SVG-PPTX-POLYGON.md): exact centered vector conversion, independent geometry and color review, actual downloadable PPTX example.

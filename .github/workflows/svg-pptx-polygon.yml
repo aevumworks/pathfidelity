@@ -1,0 +1,41 @@
+name: SVG to editable PPTX polygon
+on:
+  push:
+    paths: ['svg_pptx_polygon*.py','test_svg_pptx_polygon.py','svg-pptx-*-observed.json','svg-pptx-demo/**','SVG-PPTX-POLYGON.md','pptx_polygon*.py','.github/workflows/svg-pptx-polygon.yml']
+  pull_request:
+    paths: ['svg_pptx_polygon*.py','test_svg_pptx_polygon.py','svg-pptx-*-observed.json','svg-pptx-demo/**','SVG-PPTX-POLYGON.md','pptx_polygon*.py','.github/workflows/svg-pptx-polygon.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: '0.6.22'
+            capture: 'p0622'
+          - version: '1.0.2'
+            capture: 'p102'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_svg_pptx_polygon
+      - run: |
+          python -m pip install Pillow lxml XlsxWriter typing_extensions
+          python -m pip install --no-deps python-pptx==${{ matrix.version }}
+      - run: |
+          python -B svg_pptx_polygon_native.py > actual.json
+          cmp actual.json svg-pptx-${{ matrix.capture }}-observed.json
+      - run: |
+          pin=83f4ee81487033cdb5c659274355cf47f307c48a586cddbe78beec307b374ec4
+          python -B svg_pptx_polygon.py svg-pptx-demo/mountain.svg editable.pptx --svg-sha256 "$pin" --create
+          python -S -B svg_pptx_polygon.py svg-pptx-demo/mountain.svg editable.pptx --svg-sha256 "$pin"
+          code=0
+          python -B svg_pptx_polygon.py svg-pptx-demo/mountain.svg editable.pptx --svg-sha256 "$pin" --create || code=$?
+          test "$code" = 2

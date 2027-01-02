@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -45 160 90">
+  <polygon id="sky" points="-80,-45 80,-45 80,45 -80,45" fill="#102A43" stroke="none"/>
+  <polygon id="moon" points="35,-33 45,-35 54,-29 56,-18 47,-10 36,-10 28,-19" fill="#F8CE86" stroke="none"/>
+  <polygon id="far" points="-80,20 -35,-18 2,12 38,-9 80,23 80,45 -80,45" fill="#47788F" stroke="none"/>
+  <polygon id="peak" points="-80,45 -26,-9 17,38 48,9 80,45" fill="#B3D1DB" stroke="none"/>
+  <polygon id="foreground" points="-80,35 -23,22 18,35 80,26 80,45 -80,45" fill="#203F51" stroke="none"/>
+</svg>
