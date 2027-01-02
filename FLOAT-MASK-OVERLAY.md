@@ -15,3 +15,25 @@ python -B float_mask_overlay_native.py
 python -S -B -m unittest test_float_mask_overlay
 python -B -m unittest test_float_mask_overlay
 ```
+
+## Multiple overlapping layers
+
+A successful per-layer draw does not prove the final raster's overlap order.
+For actual local TIFF/PNG files use the read-only stack verifier:
+
+```sh
+python -B float_mask_overlay_stack.py source.tif SOURCE_SHA256 delivered.tif \
+  --layer bottom.png BOTTOM_SHA256 -2.5 \
+  --layer middle.png MIDDLE_SHA256 7.25 \
+  --layer top.png TOP_SHA256 -0.0
+```
+
+Layer order is independently approved, bottom to top. The verifier checks each
+mask digest and records the final owner of every pixel (index 0 is background).
+It verifies final float32 bits, including negative zero, and reports mismatch
+counts by final owner. Empty masks are permitted in this ordered plan. Bounds:
+1 million pixels, at most 32 binary masks, single aligned images. The caller
+must supply the complete approved order; no inference of drawing geometry,
+alpha blending, metadata identity, or producer execution history.
+The tests use 160 seeded independent overlays plus actual TIFF/PNG files with
+reversed overlap order, omitted layer and altered untouched signed zero.

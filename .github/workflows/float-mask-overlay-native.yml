@@ -1,9 +1,9 @@
 name: Native float raster mask replacement
 on:
   push:
-    paths: ['float_mask_overlay*.py','test_float_mask_overlay.py','float-mask-overlay-observed.json','FLOAT-MASK-OVERLAY.md','.github/workflows/float-mask-overlay-native.yml']
+    paths: ['float_mask_overlay*.py','test_float_mask_overlay.py','test_float_mask_overlay_stack.py','float-mask-overlay-observed.json','FLOAT-MASK-OVERLAY.md','.github/workflows/float-mask-overlay-native.yml']
   pull_request:
-    paths: ['float_mask_overlay*.py','test_float_mask_overlay.py','float-mask-overlay-observed.json','FLOAT-MASK-OVERLAY.md','.github/workflows/float-mask-overlay-native.yml']
+    paths: ['float_mask_overlay*.py','test_float_mask_overlay.py','test_float_mask_overlay_stack.py','float-mask-overlay-observed.json','FLOAT-MASK-OVERLAY.md','.github/workflows/float-mask-overlay-native.yml']
 permissions:
   contents: read
 jobs:
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -S -B -m unittest test_float_mask_overlay
+      - run: python -S -B -m unittest test_float_mask_overlay test_float_mask_overlay_stack
       - run: python -m pip install Pillow==${{ matrix.pillow }}
-      - run: python -B -m unittest test_float_mask_overlay
+      - run: python -B -m unittest test_float_mask_overlay test_float_mask_overlay_stack
       - run: python -B float_mask_overlay_native.py > actual.json && cmp actual.json float-mask-overlay-observed.json
