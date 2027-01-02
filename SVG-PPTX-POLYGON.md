@@ -43,3 +43,17 @@ The square viewBox test checks centered fit and fractional input
 coordinates. Four standard-library tests, plus native captures
 replayed in CI. No visual-renderer or actual Microsoft PowerPoint
 UI claim.
+
+## Portable read-only trial
+
+[Download the 44.3 KiB ZIP](svg-pptx-kit.zip), extract, and follow
+`TRY.txt`. It includes the editable five-layer PowerPoint, original
+SVG, deliberately different-color approval SVG and a dependency-free
+`verify.pyz`. Three CLI outcomes: matching source (0), changed moon
+color with the same five correct geometries (1), and invalid pin (2).
+Python 3.10+ only; no third-party modules, Office or API. The zipapp
+cannot create or edit files and verifies actual stored geometry.
+
+ZIP SHA-256: `8846cfec06a9037bd106fda2ca48a79464e511961ff3ecacac8a031a9acf4b71`.
+The deterministic builder uses the fixed source and PPTX pins; tests
+rebuild the same bytes and execute an isolated extracted copy.

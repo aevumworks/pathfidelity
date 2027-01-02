@@ -1,0 +1,25 @@
+name: Portable SVG PowerPoint receipt kit
+on:
+  push:
+    paths: ['svg_pptx_polygon.py','pptx_polygon_receipt.py','build_svg_pptx_kit.py','test_svg_pptx_kit.py','test_svg_pptx_polygon.py','test_pptx_polygon_receipt.py','svg-pptx-demo/**','svg-pptx-kit.zip','SVG-PPTX-POLYGON.md','.github/workflows/svg-pptx-kit.yml']
+  pull_request:
+    paths: ['svg_pptx_polygon.py','pptx_polygon_receipt.py','build_svg_pptx_kit.py','test_svg_pptx_kit.py','test_svg_pptx_polygon.py','test_pptx_polygon_receipt.py','svg-pptx-demo/**','svg-pptx-kit.zip','SVG-PPTX-POLYGON.md','.github/workflows/svg-pptx-kit.yml']
+permissions:
+  contents: read
+jobs:
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10','3.12']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -S -B -m unittest test_svg_pptx_kit test_svg_pptx_polygon test_pptx_polygon_receipt
