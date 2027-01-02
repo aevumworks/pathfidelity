@@ -1,0 +1,28 @@
+name: Fractional raster offset receipt
+on:
+  push:
+    paths: ['raster_offset*.py','test_raster_offset_receipt.py','raster-offset-*.json','RASTER-OFFSET-RECEIPT.md','examples/raster-offset/**','.github/workflows/raster-offset-receipt.yml']
+  pull_request:
+    paths: ['raster_offset*.py','test_raster_offset_receipt.py','raster-offset-*.json','RASTER-OFFSET-RECEIPT.md','examples/raster-offset/**','.github/workflows/raster-offset-receipt.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_raster_offset_receipt
+      - run: |
+          pin=ebb9e630f14cedcaf31ca5524c90514840a02bd4d18551cfc7e88ff19d848569
+          set +e
+          python -S -B raster_offset_receipt.py examples/raster-offset/plan.json "$pin" examples/raster-offset/fractional.ppm
+          result=$?
+          set -e
+          test "$result" = 1
+          python -S -B raster_offset_receipt.py examples/raster-offset/plan.json "$pin" examples/raster-offset/explicit.ppm
