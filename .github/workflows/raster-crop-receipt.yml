@@ -1,0 +1,27 @@
+name: Exact raster crop delivery
+on:
+  push:
+    paths: ['raster_crop*.py','test_raster_crop_receipt.py','raster-crop-*.json','RASTER-CROP-RECEIPT.md','examples/raster-crop/**','.github/workflows/raster-crop-receipt.yml']
+  pull_request:
+    paths: ['raster_crop*.py','test_raster_crop_receipt.py','raster-crop-*.json','RASTER-CROP-RECEIPT.md','examples/raster-crop/**','.github/workflows/raster-crop-receipt.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_raster_crop_receipt
+      - run: |
+          set +e
+          python -S -B raster_crop_receipt.py examples/raster-crop/plan.json b8a56585aeff9f014ddbcd353683ec32d6f5c83712b6b7a11de7969863ade1f0 examples/raster-crop/source.ppm 52beb21ad4f0dc5fc1b4dd2877add279af4e3d8894446ebad9860d428bc91a5b examples/raster-crop/fractional.ppm
+          result=$?
+          set -e
+          test "$result" = 1
+          python -S -B raster_crop_receipt.py examples/raster-crop/plan.json b8a56585aeff9f014ddbcd353683ec32d6f5c83712b6b7a11de7969863ade1f0 examples/raster-crop/source.ppm 52beb21ad4f0dc5fc1b4dd2877add279af4e3d8894446ebad9860d428bc91a5b examples/raster-crop/explicit.ppm
